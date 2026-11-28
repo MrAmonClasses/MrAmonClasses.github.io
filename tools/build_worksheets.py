@@ -72,6 +72,7 @@ h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;margin:0;t
 .parts li{display:flex;gap:6px}
 .parts b{color:var(--soft);font-weight:800}
 .sp{display:none}
+.cp{display:none}
 table.fill{border-collapse:collapse;margin-top:8px;width:100%;max-width:520px}
 table.fill th,table.fill td{border:1.5px solid #b9b3a6;padding:6px 10px;text-align:center;height:34px}
 table.fill th{background:#efebe2;font-weight:800}
@@ -108,7 +109,10 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
   .printonly{display:block}
   .nameline{display:flex;gap:30px;margin:8px 0 2px;font-weight:700}
   .nameline span{flex:1;border-bottom:1pt solid var(--ink);height:18pt}
-  .js .steps li.hid{display:list-item!important}.js .ans.hid{display:block!important}
+  /* printed worked example: question only, ruled space to copy the working from the board */
+  .we .steps,.we .ans{display:none!important}
+  .cp{display:block;margin-top:4px}
+  .cp .cpl{font-weight:700;font-size:9.5pt;margin:0 0 2px}
   .we,.yt{border:1pt solid var(--line);padding:8px 12px;margin-bottom:8px;break-inside:auto}
   .we{break-inside:avoid}
   .part{margin-top:14px} .phead{break-after:avoid}
@@ -236,6 +240,7 @@ def build_worksheet(ws):
 <div class="phead"><span class="pl">Part {L}</span><h2>{p["title"]}</h2><a href="chapter-1.html#{p["slide"]}">Slide {p["slide"]}</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">{fmt(we["q"])}</p>{svg}
 <ol class="steps">{steps}</ol><p class="ans">{fmt(we["ans"])}</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p>{'<i class="ln"></i>' * min(16, len(we["steps"]) + 1 + sum(x.count("<li>") for x in we["steps"]) // 2)}</div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> {fmt(p["tip"])}</p>
 <div class="yt"><p class="tag">Your turn</p>""")
