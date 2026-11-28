@@ -54,6 +54,7 @@ h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;margin:0;t
 .parts li{display:flex;gap:6px}
 .parts b{color:var(--soft);font-weight:800}
 .sp{display:none}
+.cp{display:none}
 table.fill{border-collapse:collapse;margin-top:8px;width:100%;max-width:520px}
 table.fill th,table.fill td{border:1.5px solid #b9b3a6;padding:6px 10px;text-align:center;height:34px}
 table.fill th{background:#efebe2;font-weight:800}
@@ -90,7 +91,10 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
   .printonly{display:block}
   .nameline{display:flex;gap:30px;margin:8px 0 2px;font-weight:700}
   .nameline span{flex:1;border-bottom:1pt solid var(--ink);height:18pt}
-  .js .steps li.hid{display:list-item!important}.js .ans.hid{display:block!important}
+  /* printed worked example: question only, ruled space to copy the working from the board */
+  .we .steps,.we .ans{display:none!important}
+  .cp{display:block;margin-top:4px}
+  .cp .cpl{font-weight:700;font-size:9.5pt;margin:0 0 2px}
   .we,.yt{border:1pt solid var(--line);padding:8px 12px;margin-bottom:8px;break-inside:auto}
   .we{break-inside:avoid}
   .part{margin-top:14px} .phead{break-after:avoid}
@@ -145,6 +149,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part A</span><h2>Adding and subtracting decimals</h2><a href="chapter-1.html#11">Slide 11</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">Calculate 12.5 + 3.75 + 108.2</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: the total</li><li>Three decimals to add</li><li>Line up the decimal points and fill gaps with zeros</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: 10 + 5 + 110 = 125</li><li><table class="col"><tr><td class="op"></td><td>12.50</td></tr><tr><td class="op"></td><td>3.75</td></tr><tr><td class="op">+</td><td>108.20</td></tr><tr class="res"><td class="op"></td><td>124.45</td></tr></table></li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 124.45 is close to 125</li><li>Did I perform the appropriate steps? Decimal points lined up</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> 12.5 + 3.75 + 108.2 = 124.45.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Line up the decimal points, not the last digits. Estimate first: 13 + 4 + 108 = 125.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -156,6 +161,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part B</span><h2>Money and change</h2><a href="chapter-1.html#12">Slide 12</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">You buy items for $14.95, $6.40 and $23.50, and pay with $50. How much change do you get?</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: the change from $50</li><li>Add the three prices first</li><li>Then take the total away from $50</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: $15 + $5 + $25 = $45, so about $5 change</li><li><table class="col"><tr><td class="op"></td><td>14.95</td></tr><tr><td class="op"></td><td>6.40</td></tr><tr><td class="op">+</td><td>23.50</td></tr><tr class="res"><td class="op"></td><td>44.85</td></tr></table></li><li><table class="col"><tr><td class="op"></td><td>50.00</td></tr><tr><td class="op">−</td><td>44.85</td></tr><tr class="res"><td class="op"></td><td>5.15</td></tr></table></li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $5.15 is close to $5</li><li>How can I double-check? $44.85 + $5.15 = $50.00</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> You get $5.15 change.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Estimate first, then check your answer is close.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -169,6 +175,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part C</span><h2>Adding fractions</h2><a href="chapter-1.html#13">Slide 13</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> &nbsp;&nbsp; b) 2 <span class="fr"><span>1</span><span>4</span></span> + 1 <span class="fr"><span>3</span><span>4</span></span></p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: each total</li><li>Same bottom number (denominator), so add the tops</li><li>Change improper fractions to mixed numbers</li></ul></li><li><b>2 Act on and use maths:</b> Estimate: a) <span class="fr"><span>3</span><span>8</span></span> is under a half and <span class="fr"><span>7</span><span>8</span></span> is nearly 1, so a bit over 1  b) about 2 + 2 = 4</li><li>a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> = <span class="fr"><span>10</span><span>8</span></span></li><li><span class="fr"><span>10</span><span>8</span></span> = 1 <span class="fr"><span>2</span><span>8</span></span></li><li>1 <span class="fr"><span>2</span><span>8</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span></li><li>b) wholes: 2 + 1 = 3</li><li>parts: <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>4</span><span>4</span></span> = 1</li><li>3 + 1 = 4</li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) 1 <span class="fr"><span>1</span><span>4</span></span> is a bit over 1  b) 4 matches</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span>  b) 2 <span class="fr"><span>1</span><span>4</span></span> + 1 <span class="fr"><span>3</span><span>4</span></span> = 4.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> When the bottom numbers (denominators) are the same, add or subtract the tops. Simplify at the end.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -181,6 +188,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part D</span><h2>Negative numbers</h2><a href="chapter-1.html#14">Slide 14</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">a) At 6 am it is −4 °C. By noon it is 11 degrees warmer. What is the temperature? &nbsp; b) Your bank balance is −$35. You deposit $120, then spend $64. What is your balance?</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: a) the noon temperature b) the final balance</li><li>Going up or depositing means +</li><li>Spending means −</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: a) −5 + 10 = 5  b) −40 + 120 = 80, then 80 − 60 = 20</li><li>a) −4 + 11: up 4 to 0, then 7 more = 7</li><li>b) −35 + 120 is the same as 120 − 35</li><li><table class="col"><tr><td class="op"></td><td>120</td></tr><tr><td class="op">−</td><td>35</td></tr><tr class="res"><td class="op"></td><td>85</td></tr></table></li><li><table class="col"><tr><td class="op"></td><td>85</td></tr><tr><td class="op">−</td><td>64</td></tr><tr class="res"><td class="op"></td><td>21</td></tr></table></li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) 7 is close to 5  b) 21 is close to 20</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> a) It is 7 °C at noon.  b) The balance is $21.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Adding moves you up the number line. Subtracting moves you down. Draw a number line if it helps.</p>
 <div class="yt"><p class="tag">Your turn</p>

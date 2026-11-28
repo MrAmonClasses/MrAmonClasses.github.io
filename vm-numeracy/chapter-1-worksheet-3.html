@@ -54,6 +54,7 @@ h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;margin:0;t
 .parts li{display:flex;gap:6px}
 .parts b{color:var(--soft);font-weight:800}
 .sp{display:none}
+.cp{display:none}
 table.fill{border-collapse:collapse;margin-top:8px;width:100%;max-width:520px}
 table.fill th,table.fill td{border:1.5px solid #b9b3a6;padding:6px 10px;text-align:center;height:34px}
 table.fill th{background:#efebe2;font-weight:800}
@@ -90,7 +91,10 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
   .printonly{display:block}
   .nameline{display:flex;gap:30px;margin:8px 0 2px;font-weight:700}
   .nameline span{flex:1;border-bottom:1pt solid var(--ink);height:18pt}
-  .js .steps li.hid{display:list-item!important}.js .ans.hid{display:block!important}
+  /* printed worked example: question only, ruled space to copy the working from the board */
+  .we .steps,.we .ans{display:none!important}
+  .cp{display:block;margin-top:4px}
+  .cp .cpl{font-weight:700;font-size:9.5pt;margin:0 0 2px}
   .we,.yt{border:1pt solid var(--line);padding:8px 12px;margin-bottom:8px;break-inside:auto}
   .we{break-inside:avoid}
   .part{margin-top:14px} .phead{break-after:avoid}
@@ -145,6 +149,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part A</span><h2>Multiplying larger numbers</h2><a href="chapter-1.html#16">Slide 16</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">Calculate 38 × 24</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: 38 × 24 without a calculator</li><li>Split 24 into 20 + 4</li><li>Multiply each part, then add</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: 40 × 25 = 1000</li><li>38 × 20 = 760</li><li>38 × 4 = 152</li><li><table class="col"><tr><td class="op"></td><td>760</td></tr><tr><td class="op">+</td><td>152</td></tr><tr class="res"><td class="op"></td><td>912</td></tr></table></li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 912 is a bit under 1000, which makes sense: I rounded both numbers up</li><li>How can I double-check? Use a calculator</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> 38 × 24 = 912.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Split the second number into tens and ones, multiply each part, then add.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -156,6 +161,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part B</span><h2>Multiplying money</h2><a href="chapter-1.html#17">Slide 17</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">a) 6 coffees at $4.80 each &nbsp;&nbsp; b) 2.5 kg of chicken at $12.40 per kg</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: each total cost</li><li>a) split $4.80 into $4 + $0.80</li><li>b) split 2.5 into 2 + 0.5</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: a) 6 × $5 = $30  b) 2.5 × $12 = $30</li><li>a) 6 × $4 = $24</li><li>6 × $0.80 = $4.80</li><li>$24 + $4.80 = $28.80</li><li>b) 2 × $12.40 = $24.80</li><li>0.5 × $12.40 = $6.20</li><li>$24.80 + $6.20 = $31.00</li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) $28.80 is a bit under $30: I rounded up  b) $31.00 is close to $30</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> a) 6 coffees cost $28.80.  b) The chicken costs $31.00.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Split into easy parts: dollars and cents, or whole kilograms and half a kilogram.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -167,6 +173,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part C</span><h2>Division with a remainder</h2><a href="chapter-1.html#18">Slide 18</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">a) Rows hold 6 seats. How many rows do 158 people need? &nbsp; b) How many full cartons of 6 can you fill with 158 eggs?</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: a) rows needed b) full cartons</li><li>Divide 158 by 6</li><li>Decide: round up or round down?</li></ul></li><li><b>2 Act on and use maths:</b> Estimate with easy numbers: 150 ÷ 6 = 25, so about 26</li><li>158 ÷ 6 = 26 remainder 2</li><li>Check: 26 × 6 = 156, and 156 + 2 = 158</li><li>a) 2 people left over need a row: 26 + 1 = 27</li><li>b) 2 eggs can’t fill a carton: 26</li><li><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 26 is close to 25</li><li>Does my answer seem correct? Nobody stands, and every carton is full</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> a) 158 people need 27 rows.  b) 158 eggs fill 26 cartons.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Ask: does the remainder still need something? Round up. Is it left over? Round down.</p>
 <div class="yt"><p class="tag">Your turn</p>
@@ -181,6 +188,7 @@ footer{padding:26px 0 40px;font-size:14px;color:var(--soft)}
 <div class="phead"><span class="pl">Part D</span><h2>Multiplying and dividing negatives</h2><a href="chapter-1.html#19">Slide 19</a></div>
 <div class="we"><p class="tag">Worked example</p><p class="q">a) −6 × 4 &nbsp;&nbsp; b) −30 ÷ −5 &nbsp;&nbsp; c) 9 × −3</p>
 <ol class="steps"><li><b>1 Identify the maths:</b><ul><li>Find: each answer</li><li>Same signs give a positive answer</li><li>Different signs give a negative answer</li></ul></li><li><b>2 Act on and use maths:</b> Estimate the size first, then decide the sign</li><li>a) 6 × 4 = 24, different signs, so −24</li><li>b) 30 ÷ 5 = 6, same signs, so +6</li><li>c) 9 × 3 = 27, different signs, so −27</li><li><b>3 Evaluate and reflect:</b><ul><li>Did I apply the correct tools? Check each sign with the rule</li><li>How can I double-check? Use the (−) key on a calculator</li></ul></li></ol><p class="ans"><b>4 Communicate &amp; report:</b> a) −6 × 4 = −24  b) −30 ÷ −5 = 6  c) 9 × −3 = −27.</p>
+<div class="cp"><p class="cpl">Copy the working from the board:</p><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i><i class="ln"></i></div>
 <div class="ctrl"><button class="next main">Show first step</button><button class="all">Show all</button></div></div>
 <p class="tip"><b>Tip:</b> Work out the number first, then decide the sign.</p>
 <div class="yt"><p class="tag">Your turn</p>
