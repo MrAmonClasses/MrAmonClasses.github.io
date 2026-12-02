@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Problem Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/shelf.css">
+</head>
+<body data-page="type" data-type="fermi">
+<header class="band hero"><div class="wrap">
+  <a class="crumb" href="../">← The Problem Shelf</a>
+  <h1 id="title"></h1>
+  <p class="lead" id="blurb"></p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="filters">
+    <div class="frow" id="strands" role="group" aria-label="Filter by strand"></div>
+    <div class="frow" id="years" role="group" aria-label="Filter by year level"></div>
+  </div>
+  <div class="list" id="list"></div>
+</div></main>
+
+<div class="proj" id="proj" role="dialog" aria-modal="true" aria-label="Problem shown to the class"></div>
+
+<script src="../assets/problems.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
