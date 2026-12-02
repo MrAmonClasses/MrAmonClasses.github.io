@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Problem Shelf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shelf.css">
+</head>
+<body data-page="landing">
+<header class="band hero"><div class="wrap">
+  <a class="crumb" href="../">← All classes</a>
+  <h1>The Problem Shelf</h1>
+  <p class="lead">Interesting maths problems, sorted by type. Open a type, then choose a strand to see problems with suggested year levels, curriculum codes and teacher notes.</p>
+  <div class="tabs" id="tabs" aria-hidden="true"></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <h2>Choose a type of problem</h2>
+  <p class="sub">Each type is organised by the six strands of the Victorian Curriculum F–10 Version 2.0 Mathematics.</p>
+  <div class="types" id="types"></div>
+</div></main>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="foot">Where a problem comes from a book or website, the source is credited on its card. Curriculum content descriptions © VCAA, used under CC BY-NC.</p>
+</div></section>
+
+<script src="assets/problems.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
