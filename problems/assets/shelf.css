@@ -1,0 +1,106 @@
+/* VOICE: a teacher's well-kept problem shelf; pick a type, pick a strand, take a problem to class.
+   IDEA: library index cards. Every problem is a card with a coloured tab for its strand.
+   PICTURE: the six strand tabs across the first screen; each card carries its strand colour down its left edge.
+   COLOUR and TYPE: plum #2e1a2b header, amber #ffb547 accent, paper ground; one colour per VCAA strand; Oswald titles, Nunito Sans text.
+   LAYOUT: title band, then type tiles (landing) or strand and year filters above a column of problem cards (type pages). */
+:root{color-scheme:light;--bg:#f6f3ee;--ink:#22191f;--mu:#62575e;--plum:#2e1a2b;--panel:#ffffff;--line:#e2dad3;--amber:#ffb547;
+  --number:#2f6fb0;--algebra:#7349b0;--measurement:#1d7f52;--space:#b6410f;--statistics:#b0255a;--probability:#0b7480}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:Oswald,'Arial Narrow',sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;color:#fff}
+h2{font-size:28px;line-height:1.15}
+.hero{background:var(--plum);color:#fff}
+.crumb{font:800 13px 'Nunito Sans',sans-serif;color:var(--amber);text-decoration:none;display:inline-block;margin-bottom:12px}
+.crumb:hover{text-decoration:underline}
+.lead{color:#e3d3dc;max-width:62ch;margin:12px 0 0;font-size:17px}
+.tabs{display:flex;gap:6px;margin-top:26px;flex-wrap:wrap}
+.tabs span{font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;padding:6px 12px 5px;border-radius:8px 8px 0 0}
+.sub{color:var(--mu);margin:6px 0 18px;max-width:70ch}
+
+/* landing: type tiles */
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.type{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.type:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(46,26,43,.12)}
+.type:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.type .top{background:var(--plum);color:#fff;padding:20px 22px 18px;display:flex;gap:16px;align-items:center}
+.type .mark{flex:none;width:56px;height:56px;border-radius:12px;background:var(--amber);color:var(--plum);display:flex;align-items:center;justify-content:center;font:600 30px Oswald,sans-serif}
+.type h2{font-size:25px;color:#fff}
+.type .body{padding:16px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.type .what{margin:0;color:var(--mu)}
+.type .count{display:flex;gap:6px;flex-wrap:wrap}
+.type .go{margin-top:auto;font-weight:800}
+.type.soon{background:none;border-style:dashed}
+.type.soon .top{background:#e9e2dc;color:var(--mu)}
+.type.soon h2{color:var(--ink)}
+.type.soon .mark{background:#d9cfc7;color:var(--mu)}
+
+/* strand tag */
+.tag{display:inline-block;font:800 12px 'Nunito Sans',sans-serif;letter-spacing:.03em;color:#fff;background:var(--c);border-radius:6px;padding:2px 8px}
+.yr{display:inline-block;font:700 13px 'Nunito Sans',sans-serif;color:var(--mu)}
+.cds{display:inline-flex;gap:6px;flex-wrap:wrap}
+.cds abbr{font:800 12px 'Nunito Sans',sans-serif;text-decoration:none;color:var(--plum);border:1px solid var(--line);border-radius:6px;padding:1px 7px;cursor:help}
+
+/* filters */
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.frow .lbl{font:800 13px 'Nunito Sans',sans-serif;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;width:5.5em}
+.chip{font:700 14px 'Nunito Sans',sans-serif;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip:hover{border-color:var(--c,var(--plum))}
+.chip:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.chip .n{font-weight:800;font-size:12px;color:var(--mu)}
+.chip[aria-pressed=true]{background:var(--c,var(--plum));border-color:var(--c,var(--plum));color:#fff}
+.chip[aria-pressed=true] .n{color:rgba(255,255,255,.85)}
+.chip.empty{opacity:.55}
+
+/* problem cards */
+.list{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:22px 24px;scroll-margin-top:20px}
+.card.flash{box-shadow:0 0 0 3px var(--amber)}
+.card .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.card h3{font-size:24px;line-height:1.2}
+.q{font-size:20px;line-height:1.5;margin:10px 0 0;max-width:68ch;font-weight:700}
+.fig{margin:16px 0 4px;max-width:560px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14px;color:var(--mu);margin-top:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 6px}
+.btn{font:800 14px 'Nunito Sans',sans-serif;border:1.5px solid var(--plum);background:var(--panel);color:var(--plum);border-radius:8px;padding:6px 14px;cursor:pointer}
+.btn:hover{background:var(--plum);color:#fff}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:10px 0 2px}
+details:last-of-type{padding-bottom:0}
+summary{cursor:pointer;font:600 18px Oswald,sans-serif;list-style:none;display:flex;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';flex:none;width:22px;height:22px;border-radius:6px;background:#f0e9e3;color:var(--plum);display:flex;align-items:center;justify-content:center;font:800 16px 'Nunito Sans',sans-serif}
+details[open] summary::before{content:'−'}
+summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px;border-radius:4px}
+.dbody{padding:8px 0 6px 32px;max-width:76ch}
+.dbody ul{margin:0;padding-left:20px}
+.dbody li{margin:4px 0}
+.dbody p{margin:6px 0}
+.codes{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.codes li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;margin:0}
+.codes b{font:800 13px 'Nunito Sans',sans-serif;color:var(--plum);padding-top:2px}
+.src{color:var(--mu);font-size:15px}
+.src a{color:var(--plum);font-weight:700}
+.empty-note{border:1px dashed var(--line);border-radius:14px;padding:28px;color:var(--mu)}
+.foot{color:var(--mu);font-size:14px;max-width:75ch;margin:0}
+.foot a{color:var(--plum);font-weight:700}
+
+/* projector view */
+.proj{position:fixed;inset:0;background:var(--plum);color:#fff;z-index:10;display:none;flex-direction:column;justify-content:center;padding:6vh 8vw;overflow:auto}
+.proj.on{display:flex}
+.proj .ptag{font:800 clamp(14px,1.6vw,20px) 'Nunito Sans',sans-serif;color:var(--amber);text-transform:uppercase;letter-spacing:.06em}
+.proj h2{font-size:clamp(30px,4vw,56px);color:#fff;margin:10px 0 0}
+.proj p{font:700 clamp(26px,3.4vw,50px)/1.35 'Nunito Sans',sans-serif;margin:24px 0 0;max-width:30ch}
+.proj .fig{max-width:min(900px,80vw);background:#fff;border-radius:12px;padding:12px}
+.proj .fig figcaption{color:var(--mu)}
+.proj .x{position:absolute;top:18px;right:22px;font:800 15px 'Nunito Sans',sans-serif;background:var(--amber);color:var(--plum);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+
+@media (max-width:600px){.codes li{grid-template-columns:1fr;gap:0}.dbody{padding-left:0}.frow .lbl{width:100%}}
+@media (prefers-reduced-motion:reduce){.type{transition:none}}
+@media print{.hero{background:none;color:var(--ink)}.hero h1,.lead{color:var(--ink)}.filters,.acts,.crumb{display:none}details{display:block}.card{break-inside:avoid}}
