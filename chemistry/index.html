@@ -6,54 +6,61 @@
 <title>VCE Chemistry Units 1 and 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm class home page; students arrive, find the chapter, click.
    IDEA: the periodic table itself. Each chapter is an element-style tile; the hero is the table's outline.
    PICTURE: the periodic table outline drawn with cells, elements 1 to 20 lit in teal.
-   COLOUR and TYPE: the decks' deep teal ground, mint #5eead4 accent, amber #fbb040 for Virtual Labs; Space Grotesk titles, Inter text.
+   COLOUR and TYPE: matches the decks (Permanganate x Lab Notebook): violet ground on faint graph paper, mint #6ee7b7 accent, sky #93c5fd for Virtual Labs; Fraunces titles, Atkinson Hyperlegible text.
    LAYOUT: title and table on the first screen, then chapter tiles, then the numbered Virtual Labs grid. */
-:root{color-scheme:dark;--bg:#0f1d1b;--panel:#16302d;--line:#24504b;--ink:#e6fffb;--mu:#9cc9c3;--mint:#5eead4;--amber:#fbb040}
+:root{color-scheme:dark;--bg:#231830;--panel:#2c2140;--line:#4a3866;--ink:#fef3ff;--mu:#c5ade3;--mint:#6ee7b7;--amber:#93c5fd}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Atkinson Hyperlegible',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-variation-settings:'SOFT' 100,'WONK' 1;margin:0;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,50px);line-height:1.05}
 h2{font-size:28px;line-height:1.15;margin-bottom:6px}
 .lead{color:var(--mu);max-width:56ch;margin:12px 0 0;font-size:17px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
 .pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
-.pt i{aspect-ratio:1;border-radius:3px;background:#1d3a37}
-.pt i.on{background:var(--mint);box-shadow:0 0 12px rgba(94,234,212,.35)}
+.pt i{aspect-ratio:1;border-radius:3px;background:#382a4f}
+.pt i.on{background:var(--mint);box-shadow:0 0 12px rgba(110,231,183,.35)}
 .pt i.gap{background:none}
 .pt-key{color:var(--mu);font-size:13px;margin-top:10px}
 .pt-key b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--mint);vertical-align:-1px;margin-right:6px}
 .chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
-.ch{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .ch .top{display:flex;gap:16px;align-items:flex-start}
-.ch .num{flex:none;width:68px;height:68px;border:2px solid var(--mint);border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 34px 'Space Grotesk';color:var(--mint)}
+.ch .num{flex:none;width:68px;height:68px;border:2px solid var(--mint);border-radius:10px;display:flex;align-items:center;justify-content:center;font:700 34px 'Fraunces';color:var(--mint)}
 .ch h3{font-size:22px;line-height:1.2}
 .ch .unit{color:var(--mu);font-size:14px;margin-top:2px}
-.open{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--mint);color:#06201c;font:700 17px 'Space Grotesk';text-decoration:none}
-.open:hover{background:#99f6e4}
+.open{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:4px;background:var(--mint);box-shadow:3px 3px 0 rgba(0,0,0,.35);color:#1a1128;font:700 17px 'Fraunces';text-decoration:none}
+.open:hover{background:#a7f3d0}
 .open:focus-visible,.sec a:focus-visible,.lab:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .sec{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.sec a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;background:#1b3835;text-decoration:none}
-.sec a:hover{background:#245049}
-.sec b{color:var(--mint);font:700 15px 'Space Grotesk';min-width:28px}
+.sec a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:6px;background:#30244a;text-decoration:none}
+.sec a:hover{background:#3d2e58}
+.sec b{color:var(--mint);font:700 15px 'Fraunces';min-width:28px}
 .ch.soon{border-style:dashed;background:none;color:var(--mu);justify-content:center;min-height:180px}
 .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:20px}
-.lab{display:flex;gap:14px;align-items:center;min-height:64px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
+.lab{display:flex;gap:14px;align-items:center;min-height:64px;padding:12px 14px;border-radius:6px;background:var(--panel);border:1px solid var(--line);text-decoration:none}
 .lab:hover{border-color:var(--amber)}
-.lab .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amber);color:#241500;display:flex;align-items:center;justify-content:center;font:700 19px 'Space Grotesk'}
+.lab .n{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amber);color:#1a1128;display:flex;align-items:center;justify-content:center;font:700 19px 'Fraunces'}
 .lab small{display:block;color:var(--mu);font-size:13px}
 .how{color:var(--mu);font-size:15px;max-width:70ch}
-.how kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
+.how kbd{font:700 13px 'Atkinson Hyperlegible';border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--ink)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:no-preference){.pt i.on{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 2px rgba(94,234,212,.1)}}}
+@media (prefers-reduced-motion:no-preference){.pt i.on{animation:glow 3s ease-in-out infinite alternate}@keyframes glow{to{box-shadow:0 0 2px rgba(110,231,183,.1)}}}
+
+/* Lab Notebook look: faint graph paper and a thin margin line, as in the decks */
+body{background-image:linear-gradient(rgba(240,171,252,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(240,171,252,.055) 1px,transparent 1px);background-size:30px 30px}
+body:before{content:"";position:fixed;left:14px;top:0;bottom:0;width:3px;background:var(--mint);opacity:.9}
+.ch{background:rgba(44,33,64,.85)}
+.ch .num{border-radius:4px;font-weight:600}
+.lab{background:rgba(44,33,64,.85)}
 </style>
 </head>
 <body>
