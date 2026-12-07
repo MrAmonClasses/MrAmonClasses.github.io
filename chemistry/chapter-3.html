@@ -1089,6 +1089,9 @@ h1,h2,h3,.ct,.title h1,.mode,.tm,.li .n{font-variation-settings:'SOFT' 100,'WONK
   <tr><td>Worksheet 3B–1 Determining the reactivity of metals using experimental data</td><td>All of it</td></tr><tr><td>Textbook: Section 3B questions (end of 3B)</td><td>Q1 to Q4</td></tr></table>
  <p class="task">Rank metals from the <b>evidence</b>: what reacted, and how fast. Then write each equation in <b>three steps</b>.</p>
 </section>
+<section class="slide" data-mode="watch" data-pracn="3B–1" data-prac="Reactivity of metals" data-href="" data-do="Coming up: a practical">
+ <div class="prac"><small>Practical 3B–1</small>Reactivity of metals<p>Drop Cu, Fe, Mg and Zn into hydrochloric acid and sulfuric acid.<br>Watch the bubbles of hydrogen gas to rank the metals from least to most reactive.<br>Safety: gloves on. Rinse straight away if any chemical touches your skin.</p></div>
+</section>
 <section class="slide" data-mode="practise" data-t="60" data-part="Exit ticket" data-tag="Chapter 3 review Q4 · 3B.2" data-do="Exit ticket (1 of 2). In your workbook, on your own.">
  <div class="pwb wkb"><div class="mq s">As a general rule, the reactivity of metals</div><div class="mo v sm2"><div><b>A<i class='st ring'></i></b><span>increases down a group.</span></div><div><b>B</b><span>decreases down a group.</span></div><div><b>C</b><span>is the same for all metals in the same group.</span></div><div><b>D</b><span>mostly depends on the other reagent involved in the reaction.</span></div></div><div class="ma s st">A.</div></div>
 </section>
@@ -1354,7 +1357,7 @@ if(brkSlide){const gb=el('button','brkgo','Break');gb.type='button';gb.onclick=(
 // ---------- contents page: a Labs column (real practicals); each line opens the student practical sheet
 {const pr=S.filter(s=>s.dataset.pracn);if(pr.length){
   const col=el('div','tsec plabs');const h=el('button','sh2',`<b>L</b><span class="nm">Labs</span>`);h.onclick=()=>show(S.indexOf(pr[0]));col.append(h);
-  pr.forEach(s=>{const n=S.indexOf(s);const a=el('a','pl',`<span class="lp">${s.dataset.pracn}</span><span class="nm">${s.dataset.prac} ↗</span><i>${n+1}</i>`);a.href=s.dataset.href;a.target='_blank';a.rel='noopener';a.title='Open the practical sheet (slide '+(n+1)+')';col.append(a)});
+  pr.forEach(s=>{const n=S.indexOf(s);const a=el('a','pl',`<span class="lp">${s.dataset.pracn}</span><span class="nm">${s.dataset.prac} ↗</span><i>${n+1}</i>`);if(s.dataset.href){a.href=s.dataset.href;a.target='_blank';a.rel='noopener';a.title='Open the practical sheet (slide '+(n+1)+')'}else{a.href='#';a.onclick=ev=>{ev.preventDefault();show(n)};a.title='Go to the practical (slide '+(n+1)+')'};col.append(a)});
   $('.toc',toc).append(col)}}
 
 // ---------- links by name: #lab-6, #lesson-2, #sec-1B; a plain number is still a slide number
