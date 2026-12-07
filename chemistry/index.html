@@ -93,6 +93,11 @@ body:before{content:"";position:fixed;left:14px;top:0;bottom:0;width:3px;backgro
       <a class="open" href="chapter-3.html#1">Open Chapter 3 slides</a>
       <ul class="sec" id="sec3"></ul>
     </article>
+    <article class="ch">
+      <div class="top"><div class="num">5</div><div><h3>Separating and identifying compounds in mixtures</h3><div class="unit">Unit 1 · Area of Study 1</div></div></div>
+      <a class="open" href="chapter-5.html#1">Open Chapter 5 slides</a>
+      <ul class="sec" id="sec5"></ul>
+    </article>
     <div class="ch soon"><p>More chapters will appear here as they are made.</p></div>
   </div>
 </div></section>
@@ -117,11 +122,15 @@ const SECS2=[['2A','Representing covalent compounds',3],['2B','Molecular shapes 
 document.getElementById('sec2').innerHTML=SECS2.map(([c,t])=>`<li><a href="chapter-2.html#sec-${c}"><b>${c}</b><span>${t}</span></a></li>`).join('');
 const SECS3=[['3A','Structure and properties of metals',3],['3B','Reactivity of metals',41],['3C','Metal recycling',74]];
 document.getElementById('sec3').innerHTML=SECS3.map(([c,t])=>`<li><a href="chapter-3.html#sec-${c}"><b>${c}</b><span>${t}</span></a></li>`).join('');
+const SECS5=[['5A','Polarity',4]];
+document.getElementById('sec5').innerHTML=SECS5.map(([c,t])=>`<li><a href="chapter-5.html#sec-${c}"><b>${c}</b><span>${t}</span></a></li>`).join('');
 const LABS=[['Element or compound?',10],['Build an atom',14],['Atom, ion or isotope?',31],['Relative atomic mass',39],['Hydrogen emission spectrum',61],['Configuration builder',84],['Configuration to table position',89],['Core charge',123],['Periodic trends',140],['Which is bigger, and why?',146],['Which critical element is it?',165],['Recovering tin',170],['Linear or circular supply',172]];
 // Chapter 2 continues Chapter 1's numbering: Virtual Labs 14 to 17
 const LABS2=[['Sharing electrons',10],['Bond length and energy',38],['Build a shape',63],['Heat them up',100]];
 const LABS3=[['Metals in water',56],['Metals in acid',60]];
-document.getElementById('labs').innerHTML=[...LABS.map(([t])=>[t,1]),...LABS2.map(([t])=>[t,2]),...LABS3.map(([t])=>[t,3])].map(([t,ch],i)=>`<a class="lab" href="chapter-${ch}.html#lab-${i+1}"><span class="n">${i+1}</span><span>${t}<small>Chapter ${ch}</small></span></a>`).join('');
+// Chapter 5 was built before Chapter 4: its Virtual Lab is 20 for now and moves along when Chapter 4's labs are added
+const LABS5=[['Dissolving, molecule by molecule',25]];
+document.getElementById('labs').innerHTML=[...LABS.map(([t])=>[t,1]),...LABS2.map(([t])=>[t,2]),...LABS3.map(([t])=>[t,3]),...LABS5.map(([t])=>[t,5])].map(([t,ch],i)=>`<a class="lab" href="chapter-${ch}.html#lab-${i+1}"><span class="n">${i+1}</span><span>${t}<small>Chapter ${ch}</small></span></a>`).join('');
 // periodic table outline: [row, col] of each cell in rows 1 to 7 (main block)
 const cells=[];const row=(r,cols)=>cols.forEach(c=>cells.push([r,c]));
 const R=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
