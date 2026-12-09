@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Year Planner 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a teacher's planning wall; glance, find the week, see the lesson.
+   IDEA: the laminated year planner in the staffroom: one strip per week, one card per lesson.
+   PICTURE: the week strips themselves, each class keeping its colour from the launch pad.
+   COLOUR and TYPE: charcoal header and paper ground like the launch pad; subject colours on tabs and card edges; Oswald titles, Nunito Sans text.
+   LAYOUT: title band with tabs, then a class summary, then terms of week strips. "This week" shows every class side by side. */
+:root{color-scheme:light;--bg:#f4f2ec;--ink:#1f2326;--mu:#5b6267;--line:#dcd7cc;--card:#fff;--c:#1f2326;--ci:#fff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:#1f2326;color:#f4f2ec;padding-top:clamp(22px,3vw,40px)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:600 clamp(30px,4.5vw,46px)/1.05 Oswald,'Arial Narrow',sans-serif;margin:0}
+.lead{color:#c9cfd3;margin:8px 0 0;max-width:68ch}
+.back{color:#c9cfd3;font-weight:700;font-size:14px;text-decoration:none}
+.back:hover{color:#fff}
+.tabs{display:flex;gap:6px;margin-top:22px;overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;border:0;border-radius:10px 10px 0 0;padding:10px 16px 12px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;background:#33393d;color:#c9cfd3;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:48px}
+.tab small{font-weight:700;font-size:12px;opacity:.85}
+.tab:hover{background:#40474c;color:#fff}
+.tab[aria-selected=true]{background:var(--tc,#f4f2ec);color:var(--ti,#1f2326)}
+.tab:focus-visible{outline:3px solid #f2a65a;outline-offset:-3px}
+main{padding:24px 0 60px}
+.panel[hidden]{display:none}
+h2{font:600 30px/1.1 Oswald,sans-serif;margin:0}
+h3{font:600 22px/1.15 Oswald,sans-serif;margin:0}
+.sum{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;border-top:6px solid var(--c)}
+.sum p{margin:6px 0 0;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:13px;font-weight:800;background:#f0ede4;border-radius:999px;padding:3px 10px}
+.units{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+.units li{background:#f7f5ef;border-radius:8px;padding:8px 12px;font-size:14px}
+.units b{display:block}
+.warn{background:#fff4e0;border:1px solid #f0c27a;border-radius:8px;padding:8px 12px;font-size:14px;margin-top:10px}
+.warn b{color:#8a4b00}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font:800 14px 'Nunito Sans',sans-serif;cursor:pointer;min-height:40px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.card a:focus-visible{outline:3px solid #1f7a6e;outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mu);margin-left:auto}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.term{margin-top:26px}
+.term h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.term h3 small{font:700 14px 'Nunito Sans',sans-serif;color:var(--mu)}
+.weeks{display:grid;gap:8px;margin-top:10px}
+.wk{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.wk.now{border:2px solid var(--c);box-shadow:0 0 0 4px rgba(242,166,90,.35)}
+.wkl b{font:600 18px Oswald,sans-serif;display:block}
+.wkl span{color:var(--mu);font-size:13px;display:block}
+.wkl .red{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;background:#fff4e0;color:#8a4b00;border-radius:6px;padding:1px 7px}
+.wkl .nowtag{display:inline-block;margin-top:4px;font-size:12px;font-weight:800;background:var(--c);color:var(--ci);border-radius:6px;padding:1px 7px}
+.cells{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.notes{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:12px;font-weight:700;color:var(--mu);background:#f4f2ec;border-radius:6px;padding:2px 8px}
+.note.est{border:1px dashed #b9b2a2}
+.card{position:relative;border-radius:9px;padding:8px 10px 9px 13px;background:#fff;border:1px solid var(--line);min-height:76px;display:flex;flex-direction:column;gap:2px}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:9px 0 0 9px;background:var(--c)}
+.card .h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.card .no{font:600 15px Oswald,sans-serif;background:var(--c);color:var(--ci);border-radius:5px;padding:0 6px}
+.card .code{font-weight:800;font-size:13px}
+.card .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;border-radius:4px;padding:0 5px}
+.card .t{font-size:14px;line-height:1.3}
+.card a{margin-top:auto;font-size:13px;font-weight:800;color:#1f5f8a;text-decoration:none;padding-top:4px}
+.card a:hover{text-decoration:underline}
+.k-prac{background:#e9f7f1}.k-prac .tag{background:#1f7a6e;color:#fff}
+.k-assess{background:#fdeceb;border-color:#e6a29c}.k-assess .tag{background:#b3261e;color:#fff}
+.k-review{background:#f5f2e8}.k-review .tag{background:#6b6250;color:#fff}
+.k-task{background:#f0ebfb}.k-task .tag{background:#5b3fa8;color:#fff}
+.k-intro{background:#eaf3fb}.k-intro .tag{background:#1f5f8a;color:#fff}
+.k-flex{background:transparent;border:1px dashed #b9b2a2;color:var(--mu)}
+.k-flex:before{display:none}
+.k-lost{background:repeating-linear-gradient(-45deg,#eeebe3 0 6px,#e6e2d8 6px 12px);border-color:transparent;color:var(--mu);font-size:13px;justify-content:center}
+.k-lost:before{display:none}
+.hol{color:var(--mu);font-size:13px;font-weight:700;text-align:center;padding:6px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-top:22px}
+.over{margin-top:22px}
+/* This week view */
+.wnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.wnav select{font:700 14px 'Nunito Sans',sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);min-height:40px;max-width:100%}
+.wtitle{font:600 26px/1.1 Oswald,sans-serif;margin:0}
+.wsub{color:var(--mu);margin:4px 0 0}
+.crow{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;border-left:8px solid var(--c)}
+.crow .who b{font:600 18px Oswald,sans-serif;display:block}
+.crow .who span{color:var(--mu);font-size:13px;display:block}
+.copied{font-size:12px;color:#1f7a6e;font-weight:800;min-height:1em;display:block}
+.foot{color:var(--mu);font-size:14px;max-width:80ch;margin-top:34px}
+.foot code{background:#ebe7dd;border-radius:4px;padding:0 4px}
+@media(max-width:760px){
+  .sum{grid-template-columns:minmax(0,1fr)}
+  .wk{grid-template-columns:minmax(0,1fr)}
+  .notes{grid-column:1}
+  .cells{grid-template-columns:minmax(0,1fr)}
+  .crow{grid-template-columns:minmax(0,1fr)}
+  .key{margin-left:0}
+}
+@media print{
+  header{background:none;color:#000;padding:0}.tabs,.tools,.wnav,.back,.btn{display:none!important}
+  .lead{color:#333}.wk,.crow{break-inside:avoid}body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Year Planner 2027</h1>
+      <p class="lead">Every class, week by week. Each card is one lesson, numbered in order for the year. Weeks with a public holiday or student-free day lose a lesson, and everything after it moves along.</p>
+    </div>
+    <a class="back" href="../">← All classes</a>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Classes" id="tabs"></div>
+</div></header>
+
+<main><div class="wrap" id="panels"></div></main>
+
+<script src="plan.js"></script>
+<script>
+{
+const P=window.PLAN;
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KIND={prac:'Prac',assess:'Assessment',review:'Review',task:'Task',intro:'Intro'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>add(d,-((d.getDay()+6)%7));
+const dm=d=>d.getDate()+' '+MN[d.getMonth()];
+const range=(a,b)=>a.getMonth()===b.getMonth()?a.getDate()+'–'+dm(b):dm(a)+' – '+dm(b);
+
+/* ---------- which classes an event applies to */
+const applies=(ev,code)=>{
+  if(ev.who==='all'||!ev.who)return true;
+  const list=[].concat(ev.who).flatMap(w=>P.groups[w]||[w]);
+  return list.includes(code);
+};
+
+/* ---------- the school weeks */
+const WEEKS=[];
+P.terms.forEach(t=>{
+  const from=D(t.from),to=D(t.to);let m=monday(from),n=1;
+  while(m<=to){
+    const days=[0,1,2,3,4].map(i=>add(m,i));
+    WEEKS.push({term:t.n,n:n++,mon:m,fri:days[4],days,from,to,key:iso(m)});
+    m=add(m,7);
+  }
+});
+const studentStart=D(P.studentStart);
+
+/* ---------- lessons each class gets in a week, and why some are lost */
+function weekFor(w,code,perWeek){
+  const lost=[],reasons=[],notes=[];
+  const why=(label,est)=>{if(!reasons.some(r=>r.label===label))reasons.push({label,est})};
+  const evs=P.events.filter(ev=>applies(ev,code)&&D(ev.to||ev.from)>=w.mon&&D(ev.from)<=w.fri);
+  w.days.forEach(d=>{
+    const day=DN[d.getDay()]+' '+dm(d);
+    const ev=evs.find(ev=>ev.block!==false&&!ev.days&&d>=D(ev.from)&&d<=D(ev.to||ev.from));
+    if(ev){lost.push(ev.label+(ev.to?'':' · '+day));why(ev.label,!!ev.est);return}
+    if(d<w.from||d<studentStart){lost.push('No students · '+day);why('Students start '+DN[(studentStart>w.from?studentStart:w.from).getDay()]+' '+dm(studentStart>w.from?studentStart:w.from),false);return}
+    if(d>w.to){lost.push('Holidays · '+day);why('Term ends '+DN[w.to.getDay()]+' '+dm(w.to),false)}
+  });
+  evs.forEach(ev=>{
+    if(ev.block===false){notes.push({label:ev.label,est:!!ev.est});return}
+    if(ev.days){for(let i=0;i<ev.days;i++)lost.push(ev.label.replace(/ \(.*\)$/,''));why(ev.label,!!ev.est)}
+  });
+  const max=Math.min(perWeek,P.maxPerWeek||3);
+  return {n:Math.max(0,max-lost.length),max,off:lost.length,lost,reasons,notes};
+}
+
+/* ---------- lay a class's sequence onto its weeks */
+function build(cl){
+  const per=cl.perWeek||3;
+  const weeks=WEEKS.map(w=>({w,...weekFor(w,cl.code,per),cards:[]}));
+  const slots=[];weeks.forEach(x=>{for(let i=0;i<x.n;i++){const s={wk:x,item:null};x.cards.push(s);slots.push(s)}});
+  let i=0,no=0,unit=null;const units=[],overflow=[],warns=[];
+  const anchor=k=>monday(D(k==='sem2'?P.semester2:k));
+  for(const it of cl.seq){
+    if(!Array.isArray(it)){
+      if(it.from){
+        const a=anchor(it.from);
+        if(i<slots.length&&slots[i].wk.w.mon<a){while(i<slots.length&&slots[i].wk.w.mon<a){slots[i].flex=true;slots[i].unit=unit;i++}}
+        else if(unit){const late=slots.filter(s=>s.unit===unit&&s.wk.w.mon>=a).length;if(late)warns.push(`${unit.name.split(' · ')[0]} runs ${late} lesson${late>1?'s':''} into Semester 2. Trim it or move lessons, and ${it.unit.split(' · ')[0]} starts on time.`)}
+      }
+      unit={name:it.unit,first:null,last:null,flex:0};units.push(unit);continue;
+    }
+    const [code,title,kind,link,note]=it;
+    const item={code,title,kind:kind||'lesson',link:link?(cl.base||'')+link:'',note};
+    if(i>=slots.length){overflow.push(item);continue}
+    const s=slots[i++];s.item=item;s.no=++no;s.unit=unit;
+    if(unit){unit.first=unit.first||s;unit.last=s}
+  }
+  while(i<slots.length){slots[i].flex=true;slots[i].unit=unit;i++}
+  units.forEach(u=>u.flex=slots.filter(s=>s.unit===u&&s.flex).length);
+  if(overflow.length)warns.push(`${overflow.length} lesson${overflow.length>1?'s don’t':' doesn’t'} fit in 2027. They are listed at the bottom of this tab.`);
+  const total=slots.length,taught=no,flex=slots.filter(s=>s.flex).length;
+  return {cl,weeks,slots,units,overflow,warns,total,taught,flex};
+}
+const BUILT=P.classes.map(build);
+
+/* ---------- today */
+const today=new Date();today.setHours(0,0,0,0);
+function nowWeek(){
+  const m=monday(today);
+  let w=WEEKS.find(w=>w.mon.getTime()===m.getTime());
+  if(!w)w=WEEKS.find(w=>w.mon>m)||WEEKS[WEEKS.length-1];
+  return w;
+}
+const NOW=nowWeek();
+const isNow=w=>monday(today).getTime()===w.mon.getTime();
+
+/* ---------- rendering */
+const cardHTML=(s,cl)=>{
+  if(s.lost)return `<div class="card k-lost">${esc(s.lost)}</div>`;
+  if(s.flex)return `<div class="card k-flex"><div class="t">Flex / catch-up</div></div>`;
+  const it=s.item;
+  return `<div class="card k-${it.kind}">
+    <div class="h"><span class="no">L${s.no}</span><span class="code">${esc(it.code)}</span>${KIND[it.kind]?`<span class="tag">${KIND[it.kind]}</span>`:''}</div>
+    <div class="t">${esc(it.title)}</div>${it.note?`<div class="t" style="color:var(--mu);font-size:13px">${esc(it.note)}</div>`:''}
+    ${it.link?`<a href="${esc(it.link)}" target="_blank" rel="noopener">Open slides ↗</a>`:''}
+  </div>`;
+};
+const lostCards=x=>{
+  const out=[];
+  for(let i=x.n;i<x.max;i++)out.push({lost:x.lost[i-x.n]||'No lesson'});
+  return out;
+};
+const noteHTML=x=>[...x.reasons,...x.notes].map(r=>`<span class="note${r.est?' est':''}" title="${r.est?'Estimated from the 2026 school calendar':''}">${esc(r.label)}${r.est?' (est.)':''}</span>`).join('');
+
+function classPanel(b){
+  const cl=b.cl;
+  const unitsHTML=b.units.map(u=>u.first?`<li><b>${esc(u.name)}</b>L${u.first.no}–L${u.last.no} · Term ${u.first.wk.w.term} Week ${u.first.wk.w.n} to Term ${u.last.wk.w.term} Week ${u.last.wk.w.n}${u.flex?` · ${u.flex} flex`:''}</li>`:`<li><b>${esc(u.name)}</b>Not placed</li>`).join('');
+  let h=`<section class="sum" style="--c:${cl.c}">
+    <div><h2>${esc(cl.code)} · ${esc(cl.name)}</h2>
+      <p>${esc(cl.note||'')}</p>
+      <div class="chips"><span class="chip">${cl.perWeek} a week · usually ${esc(cl.usual||'')}</span><span class="chip">${b.total} lessons in 2027</span><span class="chip">${b.taught} planned</span><span class="chip">${b.flex} flex</span></div>
+      ${b.warns.map(w=>`<div class="warn"><b>Check:</b> ${esc(w)}</div>`).join('')}
+    </div>
+    <ul class="units">${unitsHTML}</ul>
+  </section>
+  <div class="tools">
+    <button class="btn" data-jump="${cl.code}">Jump to this week</button>
+    ${cl.home?`<a class="btn" href="${esc(cl.home)}">Class page ↗</a>`:''}
+    <div class="key"><span><i style="background:#fff"></i>Lesson</span><span><i style="background:#e9f7f1"></i>Prac</span><span><i style="background:#fdeceb"></i>Assessment</span><span><i style="background:#f5f2e8"></i>Review</span><span><i style="background:#f0ebfb"></i>Task</span><span><i style="background:repeating-linear-gradient(-45deg,#eeebe3 0 3px,#e6e2d8 3px 6px)"></i>Lost lesson</span></div>
+  </div>`;
+  let term=0;
+  b.weeks.forEach((x,idx)=>{
+    const w=x.w;
+    if(w.term!==term){
+      if(term){const prev=P.terms[term-1],next=P.terms[w.term-1];h+=`</div></section><div class="hol">Holidays · ${range(add(D(prev.to),1),add(D(next.from),-1))}</div>`}
+      term=w.term;const t=P.terms[term-1];
+      const n=b.weeks.filter(y=>y.w.term===term).reduce((a,y)=>a+y.n,0);
+      h+=`<section class="term"><h3>Term ${term} <small>${range(D(t.from),D(t.to))} · ${n} lesson${n===1?'':'s'}</small></h3><div class="weeks">`;
+    }
+    const cards=[...x.cards,...lostCards(x)];
+    h+=`<div class="wk${isNow(w)?' now':''}" id="${cl.code}-${w.key}" style="--c:${cl.c};--ci:${cl.ink}">
+      <div class="wkl"><b>Week ${w.n}</b><span>${range(w.mon,w.fri)}</span>${isNow(w)?'<span class="nowtag">This week</span>':''}${x.n<x.max?`<span class="red">${x.n} of ${x.max}</span>`:''}</div>
+      <div class="cells" style="--n:${x.max}">${cards.map(s=>cardHTML(s,cl)).join('')}</div>
+      ${(x.reasons.length||x.notes.length)?`<div class="notes">${noteHTML(x)}</div>`:''}
+    </div>`;
+  });
+  h+=`</div></section>`;
+  if(b.overflow.length)h+=`<section class="over"><h3>Doesn’t fit in 2027</h3><div class="cells" style="--n:3;margin-top:10px">${b.overflow.map(it=>cardHTML({item:it,no:'?'},cl)).join('')}</div></section>`;
+  return h;
+}
+
+function weekPanel(){
+  const opts=WEEKS.map(w=>`<option value="${w.key}">Term ${w.term} Week ${w.n} · ${range(w.mon,w.fri)}</option>`).join('');
+  return `<div class="wnav">
+    <button class="btn" id="wprev" aria-label="Previous week">← Prev</button>
+    <select id="wsel" aria-label="Choose a week">${opts}</select>
+    <button class="btn" id="wnext" aria-label="Next week">Next →</button>
+    <button class="btn" id="wnow">This week</button>
+  </div><div id="wbody"></div>`;
+}
+function weekBody(key){
+  const w=WEEKS.find(x=>x.key===key);
+  let h=`<h2 class="wtitle">Term ${w.term} · Week ${w.n}${isNow(w)?' · this week':''}</h2><p class="wsub">${range(w.mon,w.fri)}</p>`;
+  BUILT.forEach(b=>{
+    const x=b.weeks.find(y=>y.w===w),cl=b.cl;
+    const cards=[...x.cards,...lostCards(x)];
+    h+=`<div class="crow" style="--c:${cl.c};--ci:${cl.ink}">
+      <div class="who"><b>${esc(cl.code)}</b><span>${esc(cl.name)}</span><span>${x.n} of ${x.max} lessons</span></div>
+      <div><div class="cells" style="--n:${Math.max(1,x.max)}">${cards.map(s=>cardHTML(s,cl)).join('')}</div>${(x.reasons.length||x.notes.length)?`<div class="notes" style="margin-top:8px">${noteHTML(x)}</div>`:''}</div>
+      <div><button class="btn" data-copy="${cl.code}" data-week="${w.key}">Copy for Classroom</button><span class="copied" aria-live="polite"></span></div>
+    </div>`;
+  });
+  return h;
+}
+function copyText(code,key){
+  const b=BUILT.find(x=>x.cl.code===code),x=b.weeks.find(y=>y.w.key===key);
+  const lines=x.cards.filter(s=>s.item).map(s=>`• ${s.item.code}: ${s.item.title}`);
+  if(!lines.length)return `${code}: no lessons this week.`;
+  return `This week in ${code} (Term ${x.w.term}, Week ${x.w.n}):\n`+lines.join('\n');
+}
+
+/* ---------- tabs */
+const TABS=[{id:'week',label:'This week',sub:'All classes',c:'#f4f2ec',ink:'#1f2326'},...P.classes.map(c=>({id:c.code,label:c.code,sub:c.name.replace(/^Year \d+ /,''),c:c.c,ink:c.ink}))];
+const tabsEl=document.getElementById('tabs'),panelsEl=document.getElementById('panels');
+tabsEl.innerHTML=TABS.map(t=>`<button class="tab" role="tab" id="tab-${t.id}" aria-controls="panel-${t.id}" aria-selected="false" tabindex="-1" style="--tc:${t.c};--ti:${t.ink}">${esc(t.label)}<small>${esc(t.sub)}</small></button>`).join('');
+panelsEl.innerHTML=TABS.map(t=>`<div class="panel" role="tabpanel" id="panel-${t.id}" aria-labelledby="tab-${t.id}" hidden></div>`).join('');
+const done=new Set();
+function show(id,push){
+  if(!TABS.some(t=>t.id===id))id='week';
+  TABS.forEach(t=>{const on=t.id===id,tb=document.getElementById('tab-'+t.id);tb.setAttribute('aria-selected',on);tb.tabIndex=on?0:-1;document.getElementById('panel-'+t.id).hidden=!on});
+  const p=document.getElementById('panel-'+id);
+  if(!done.has(id)){
+    done.add(id);
+    if(id==='week'){p.innerHTML=weekPanel();const sel=p.querySelector('#wsel');const go=k=>{sel.value=k;p.querySelector('#wbody').innerHTML=weekBody(k)};
+      go(NOW.key);
+      sel.onchange=()=>go(sel.value);
+      p.querySelector('#wprev').onclick=()=>{const i=WEEKS.findIndex(w=>w.key===sel.value);if(i>0)go(WEEKS[i-1].key)};
+      p.querySelector('#wnext').onclick=()=>{const i=WEEKS.findIndex(w=>w.key===sel.value);if(i<WEEKS.length-1)go(WEEKS[i+1].key)};
+      p.querySelector('#wnow').onclick=()=>go(NOW.key);
+    } else p.innerHTML=classPanel(BUILT.find(b=>b.cl.code===id));
+  }
+  if(push!==false&&location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+}
+tabsEl.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.id.slice(4))});
+tabsEl.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  const ids=TABS.map(t=>t.id),cur=ids.indexOf(document.activeElement.id.slice(4));
+  let n=e.key==='Home'?0:e.key==='End'?ids.length-1:(cur+(e.key==='ArrowRight'?1:-1)+ids.length)%ids.length;
+  show(ids[n]);document.getElementById('tab-'+ids[n]).focus();e.preventDefault();
+});
+panelsEl.addEventListener('click',e=>{
+  const j=e.target.closest('[data-jump]');
+  if(j){const el=document.getElementById(j.dataset.jump+'-'+NOW.key);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const c=e.target.closest('[data-copy]');
+  if(c){const txt=copyText(c.dataset.copy,c.dataset.week),msg=c.nextElementSibling;
+    const ok=()=>{msg.textContent='Copied';setTimeout(()=>msg.textContent='',2000)};
+    const fallback=()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.append(ta);ta.select();try{document.execCommand('copy');ok()}catch(_){msg.textContent='Copy failed'}ta.remove()};
+    try{navigator.clipboard.writeText(txt).then(ok,fallback)}catch(_){fallback()}}
+});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'week',false);
+}
+</script>
+<footer class="wrap foot">
+  <p>Lesson numbers and dates come from <code>year-planner/plan.js</code>. Change a lesson there, or add a student-free day, and the whole year re-flows. Events marked “est.” are guessed from the 2026 school calendar; replace them with the 2027 dates when the school planner comes out.</p>
+</footer>
+</body>
+</html>
