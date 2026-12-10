@@ -57,9 +57,11 @@ def li_slide(sid, sec, eyebrow, title, intention, criteria):
 <p class="backlink"><a href="#1">← Chapter 1 contents</a></p>''', title, sec=sec, li=True, dark=True)
 
 
-def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", fs=38, svg="", calc=()):
+def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", fs=38, svg="", calc=(), rule=""):
     """ref / yref: where students write it in the coursebook. rest: what is left of that section ("" = no bar).
-    calc: the same question typed as divisions in brackets, for calculators with no fraction option."""
+    calc: the same question typed as divisions in brackets, for calculators with no fraction option.
+    rule: the one method to remember, shown above the question on both sides' shared heading."""
+    rl = f'<p class="rule">{fx(rule)}</p>\n' if rule else ""
     bar = f'<p class="youdo"><b>Continue with</b> {rest}</p>\n' if rest else ""
     qs = "".join(f'<p class="q">{fx(x)}</p>\n' for x in q)
     st = "".join(f'<div class="step">{col(*x)}</div>\n' if isinstance(x, tuple) else f'<p class="step">{fx(x)}</p>\n' for x in steps)
@@ -71,7 +73,7 @@ def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", 
     many = "s" if "|" in answers else ""
     add(sid, f'''<p class="eyebrow">{eyebrow}</p>
 <h2>{title}</h2>
-<div class="pair">
+{rl}<div class="pair">
 <div class="we wk" style="--wfs:{fs}px">
 <p class="tag">Worked example {n}<span class="bk">Fill in {ref.replace("p. ", "p.&nbsp;")}</span></p>
 {qs}{svg}{st}<p class="cue">Click or press → for the next step</p>
@@ -86,7 +88,12 @@ def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", 
 
 
 
-def task(sid, lesson, kind, title, q, facts, ext, answers, table=None):
+# Google Drive files. /copy makes Google ask "Make a copy?", so each student works in their own file.
+BBQ_COPY = "https://docs.google.com/spreadsheets/d/1VUnpUdRXWQ0S95s_GBr507wObgXANXjN7uisGiYY7Ew/copy"
+AT1_DOC = "https://docs.google.com/document/d/1OPHjTy639-ADEdSDriSvuEtW4mMeE7WrzHPgaDKYOPc/edit"
+
+
+def task(sid, lesson, kind, title, q, facts, ext, answers, table=None, link=None):
     """A Fermi, research or problem slide. facts: every condition and number students need, so nobody has to
     hunt for it. The cycle is never listed here: students use the printed double page."""
     qs = "".join(f'<p class="q">{fx(x)}</p>' for x in q)
@@ -96,12 +103,13 @@ def task(sid, lesson, kind, title, q, facts, ext, answers, table=None):
         tb = ('<table class="ft"><tr>' + "".join(f"<th>{x}</th>" for x in h) + "</tr>"
               + "".join("<tr>" + "".join(f"<td>{fx(x)}</td>" for x in row) + "</tr>" for row in rows) + "</table>")
     fl = "<ul>" + "".join(f"<li>{fx(x)}</li>" for x in facts) + "</ul>"
+    lk = f'<a class="gfile" href="{link[2]}" target="_blank" rel="noopener"><b>{link[0]}</b><span>{link[1]} ↗</span></a>\n' if link else ""
     add(sid, f'''<p class="eyebrow">{lesson} · {kind}</p>
 <h2>{title}</h2>
 <div class="task">
 <div class="tq">{qs}<div class="ext"><h3>Extension</h3>{"".join(f"<p>{fx(x)}</p>" for x in ext)}</div></div>
 <div class="tf"><div class="facts"><h3>What you need to know</h3>{tb}{fl}</div>
-<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
+{lk}<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">{fx(answers)}</p>''', f"{lesson.split(' ')[0]} {kind}: {title}")
 
@@ -319,49 +327,52 @@ task("l10-charts", "L10 · Example 3 (p. 18)", "Part 2: make the charts", "Show 
 E = "L11 · Percentages of amounts"
 li_slide("s5-li", "sec-5", "L11 to L13 · Book pp. 20–23 · Activities 1K, 1L", "Percentages",
          "We are learning to calculate percentages of amounts and percentage change.",
-         ["I can match a percentage to its fraction and decimal", "I can use the 10% rule to work out other percentages",
-          "I can use percentages with BODMAS", "I can calculate a percentage increase or decrease"])
+         ["I can match a percentage to its fraction and decimal", "I can turn a percentage into a decimal, then multiply",
+          "I can use percentages with BODMAS", "I can use difference ÷ start to find a percentage change"])
 PIE = '''<svg aria-label="A circle cut into 8 equal parts with 1 part coloured" width="290" height="290" viewBox="-105 -105 210 210" style="position:absolute;right:50px;bottom:170px"><circle r="100" fill="#fffdf8" stroke="#1f2326" stroke-width="3"/><path d="M0 0 L0 -100 A100 100 0 0 1 70.7 -70.7 Z" fill="#1f7a6e"/><path d="M0 -100V100M-100 0H100M-70.7 -70.7L70.7 70.7M-70.7 70.7L70.7 -70.7" stroke="#1f2326" stroke-width="3"/></svg>'''
 we("s5-we1", E, "Percentages as parts of a shape", 1, "1K Q1 d, p. 21", ["d) Colour 12.5% of the circle"],
    ["12.5 ÷ 100 = 0.125", "{1/8} = 1 ÷ 8 = 0.125", "Cut it into 8 equal parts", "Colour 1 part" + PIE], "12.5% = 1 part out of 8",
    "1K Q1 a, e, p. 21", ["a) Colour 25% of the square", "e) Colour 40% of the rectangle"],
    "a) 1 part out of 4 | e) 2 parts out of 5", "The rest of 1K Q1: b, c, f", 40)
-we("s5-we2", E, "The 10% rule", 2, "1K Q2, the 250 row, p. 21", ["10%, 20%, 5%, 2.5% and 7.5% of 250"],
-   ["10%: 250 ÷ 10 = 25", "20%: 25 × 2 = 50", "5%: 25 ÷ 2 = 12.5", "2.5%: 12.5 ÷ 2 = 6.25", "7.5%: 12.5 + 6.25 = 18.75"], "25, 50, 12.5, 6.25 and 18.75",
+OF = "<b>“Of” means ×.</b> Turn the percentage into a decimal, then multiply."
+we("s5-we2", E, "Percentage of an amount", 2, "1K Q2, the 250 row, p. 21", ["10% of 250", "7.5% of 250"],
+   ["10 ÷ 100 = 0.1", "0.1 × 250 = 25", "7.5 ÷ 100 = 0.075", "0.075 × 250 = 18.75"], "25 and 18.75",
    "1K Q2, the 500 row, p. 21", ["10%, 5%, 7.5% and 40% of 500"],
-   "10%: 50 | 5%: 25 | 7.5%: 37.5 | 40%: 200", "The rest of the 1K Q2 table", 42)
+   "10%: 50 | 5%: 25 | 7.5%: 37.5 | 40%: 200", "The rest of the 1K Q2 table", 42, rule=OF)
 task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to your party?",
      ["a) How many people will actually come?", "b) How many of them will be vegetarian?"],
-     ["You invite 50 people", "Not everyone will come. Choose a percentage and say why", "Assume about 1 in 8 people is vegetarian",
+     ["You invite 50 people", "Not everyone will come. Choose a percentage and say why", "Assume about 1 in 8 people is vegetarian", "“Of” means ×. 60% of 50 is 0.6 × 50",
       "Round to whole people", "No searching"],
      ["Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?"],
-     "One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.")
+     "One good answer: 0.8 × 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 0.6 × 50 = 30 and 30 × $25 = $750. 0.9 × 50 = 45 and 45 × $25 = $1,125.")
 E = "L12 · Percentage change"
 we("s5-we3", E, "Percentage off and percentage on", 1, "1L Q1 c, p. 23", ["c) $40,000 − 25%"],
-   ["25% of 40,000 = 10,000", "40,000 − 10,000", "= 30,000"], "= $30,000",
+   ["25 ÷ 100 = 0.25", "0.25 × 40,000 = 10,000", "40,000 − 10,000", "= 30,000"], "= $30,000",
    "1L Q1 a, k, p. 23", ["a) 75% of $500", "k) $100 + 100%"],
-   "a) $375 | k) $200", "1L Q1 b, j, l, m", 44)
+   "a) $375 | k) $200", "1L Q1 b, j, l, m", 44, rule=OF)
 we("s5-we4", E, "Percentages with BODMAS", 2, "1L Q1 e, p. 23", ["e) $6,000 ÷ 50 + 22.5% of $1,000"],
-   ["= 120 + 22.5% of 1,000", "= 120 + 225", "= 345"], "= $345",
+   ["22.5 ÷ 100 = 0.225", "6,000 ÷ 50 + 0.225 × 1,000", "= 120 + 0.225 × 1,000", "= 120 + 225", "= 345"], "= $345",
    "1L Q1 d, g, p. 23", ["d) 10 × $50 + 20% of $150", "g) $75 × 15% × 25"],
-   "d) $530 | g) $281.25", "The rest of 1L Q1: f, h, i", 44)
+   "d) $530 | g) $281.25", "The rest of 1L Q1: f, h, i", 42, rule=OF)
 we("s5-we5", E, "Percentage change", 3, "1L Q2 b, p. 23", ["b) A wage was $12 an hour in 2023 and $18 in 2024"],
-   ["(end − start) ÷ start × 100", "= (18 − 12) ÷ 12 × 100", "= 6 ÷ 12 × 100", "= 0.5 × 100", "= 50"], "50% increase",
+   ["Difference = 18 − 12 = 6", "Start = 12", "6 ÷ 12 × 100", "= 0.5 × 100", "= 50"], "It went up: 50% increase",
    "1L Q2 c, e, p. 23", ["c) Height goes from 140 cm to 200 cm", "e) House value goes from $770,000 to $700,000"],
-   "c) 42.9% increase | e) 9.1% decrease", "The rest of 1L Q2: a, d, f", 42)
+   "c) 42.9% increase | e) 9.1% decrease", "The rest of 1L Q2: a, d, f", 40,
+   rule="<b>Percentage change = difference ÷ start × 100.</b> Difference = highest − lowest. Start = the first amount.")
 task("l12-task", "L12 · 1C problems c and d (p. 7)", "Research question", "How long to save for a car?",
      ["a) How many weeks would it take you to save for the car?", "b) What changes would you need to make?", "c) Which days and times would you work, and why?"],
      ["You work three 4-hour shifts a week", "Find a real hourly rate for a job you could get now", "Find the real price of a car you would buy",
-      "Choose what percentage of your pay you will save", "Ignore tax, and assume your pay and the price stay the same"],
+      "Choose what percentage of your pay you will save. “Of” means ×", "Ignore tax, and assume your pay and the price stay the same"],
      ["The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car."],
-     "Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no, it is 90% × 110% = 99% of the first price.")
+     "Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no. A $10,000 car drops 0.1 × 10,000 = 1,000 to $9,000, then rises 0.1 × 9,000 = 900 to $9,900. That is 100 ÷ 10,000 × 100 = 1% less than the start.")
 task("l13-task", "L13 · Practice for AT1", "Problem-solving task", "BBQ for 100",
      ["a) How many meat and how many vegetarian meals do you need?", "b) Scale both recipes up to feed everyone.",
       "c) Write a shopping list with prices.", "d) Find the total cost and the cost per head."],
-     ["You are feeding 100 people, one meal each", "10% of them are vegetarian", "Choose one meat recipe and one vegetarian recipe",
+     ["You are feeding 100 people, one meal each", "10% of them are vegetarian. “Of” means ×", "Choose one meat recipe and one vegetarian recipe",
       "Each recipe has at least five ingredients", "Use real prices from a local store, and buy whole packets", "For sauces and pickles, estimate how many bottles you need"],
-     ["The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?"],
-     "Check: 10 vegetarian and 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.")
+     ["The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost? Use difference ÷ start × 100."],
+     "Check: 0.1 × 100 = 10 vegetarian and 100 − 10 = 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.",
+     link=("We’re making this in Google Sheets", "Get your own copy of the costing sheet", BBQ_COPY))
 
 # ------------------------------------------------------------------ section 6 (L14-L16)
 E = "L14 · Rounding"
@@ -414,12 +425,13 @@ task("l16-task", "L16 · Applied (p. 27)", "Problem-solving task", "Jum’s kitc
 # ------------------------------------------------------------------ AT1
 add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
 <h1>Party by the Numbers</h1>
-<div class="row" style="margin-top:48px;">
+<div class="row" style="margin-top:24px;">
 <div class="box"><h3>What you will do</h3><ul>
-<li><b>Part A:</b> predict your guests and their dietary needs, then estimate</li>
-<li><b>Part B:</b> calculate food, drinks and other items, per person and in total</li>
-<li><b>Part C:</b> plan cupcakes, pass the parcel, the dance-off and one activity of your own</li>
-<li><b>Part D:</b> get three quotes (catering, drinks, entertainment) and compare them with doing it yourself</li></ul></div>
+<li><b>Part A:</b> predict your guests, then estimate</li>
+<li><b>Part B:</b> work out the food, drinks and total cost</li>
+<li><b>Part C:</b> plan four party activities</li>
+<li><b>Part D:</b> get three quotes and compare them with doing it yourself</li></ul>
+<p class="opentask"><a class="gfile" href="''' + AT1_DOC + '''" target="_blank" rel="noopener"><b>Open the AT1 task sheet ↗</b><span>Everything to do, hand in and how you are marked</span></a></p></div>
 <div class="box"><h3>Hand in</h3><ul>
 <li>Your costing spreadsheet</li><li>A point-form summary with all working</li><li>The four stages of the problem-solving cycle</li><li>The Problem-Solving &amp; Toolkit page (p. 32)</li></ul>
 <h3 style="margin-top:26px">Before L17</h3><ul><li>Have your L11 guest numbers ready</li><li>Ask for emailed quotes by L16. Say it is a school project and don’t book anything</li></ul></div>
@@ -495,6 +507,11 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 #l10-charts .facts{padding-top:20px}#l10-charts .facts li{font-size:29px;margin-bottom:6px}#l10-charts .tq .q{font-size:34px}
 #l10-charts>.yt-ans{top:190px;padding:16px 24px;z-index:2}
 .slide.sa#l10-charts .psc,body.answers #l10-charts .psc{visibility:hidden}
+.rule{background:var(--orange);color:var(--ink);border-radius:14px;padding:12px 28px;margin:0 0 18px;font-size:34px;align-self:flex-start}
+.gfile{display:flex;flex-direction:column;gap:2px;background:#e7f2ef;border:4px solid var(--teal);border-radius:14px;padding:14px 28px;color:var(--ink);text-decoration:none}
+.gfile b{font-size:32px;color:var(--teal)}.gfile span{font-size:28px;text-decoration:underline}
+.gfile:hover{background:#d3e8e2}.gfile:focus-visible{outline:6px solid var(--orange);outline-offset:3px}
+.opentask{margin:26px 0 0}.opentask .gfile{display:inline-flex}.opentask .gfile span{text-decoration:none}
 .psc{background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:2px}
 .psc b{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:38px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
 .psc span{font-size:29px}
