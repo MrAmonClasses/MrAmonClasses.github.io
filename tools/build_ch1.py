@@ -339,9 +339,9 @@ we("s5-we2", E, "Percentage of an amount", 2, "1K Q2, the 250 row, p. 21", ["10%
    ["10 ÷ 100 = 0.1", "0.1 × 250 = 25", "7.5 ÷ 100 = 0.075", "0.075 × 250 = 18.75"], "25 and 18.75",
    "1K Q2, the 500 row, p. 21", ["10%, 5%, 7.5% and 40% of 500"],
    "10%: 50 | 5%: 25 | 7.5%: 37.5 | 40%: 200", "The rest of the 1K Q2 table", 42, rule=OF)
-task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to your party?",
+task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to your 21st?",
      ["a) How many people will actually come?", "b) How many of them will be vegetarian?"],
-     ["You invite 50 people", "Not everyone will come. Choose a percentage and say why", "Assume about 1 in 8 people is vegetarian", "“Of” means ×. 60% of 50 is 0.6 × 50",
+     ["You invite 50 people to your 21st birthday party", "Not everyone will come. Choose a percentage and say why", "Assume about 1 in 8 people is vegetarian", "“Of” means ×. 60% of 50 is 0.6 × 50",
       "Round to whole people", "No searching"],
      ["Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?"],
      "One good answer: 0.8 × 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 0.6 × 50 = 30 and 30 × $25 = $750. 0.9 × 50 = 45 and 45 × $25 = $1,125.")
@@ -423,12 +423,12 @@ task("l16-task", "L16 · Applied (p. 27)", "Problem-solving task", "Jum’s kitc
      table=[["Door", "Shape", "Size"], ["1", "Square", "Area 2,500 cm²"], ["2", "Square", "Area 1,600 cm²"], ["3", "Square", "Area 1,200 cm²"], ["4", "Right-angled triangle", "50 cm high, 35 cm wide"]])
 
 # ------------------------------------------------------------------ AT1
-add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Work in pairs</p>
+add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Plan your 21st · Work in pairs</p>
 <h1>Party by the Numbers</h1>
 <div class="row" style="margin-top:24px;">
 <div class="box"><h3>What you will do</h3><ul>
 <li><b>Food:</b> choose it and cost it</li>
-<li><b>Drinks:</b> work out the litres and the cost</li>
+<li><b>Drinks:</b> work out the bottles and the cost</li>
 <li><b>Entertainment:</b> cost it and size the dance floor</li>
 <li><b>Practical:</b> security, toilets and rubbish</li>
 <li><b>Compare:</b> get three quotes</li></ul>
