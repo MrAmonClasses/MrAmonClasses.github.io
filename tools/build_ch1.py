@@ -1,10 +1,12 @@
 """Builds vm-numeracy/chapter-1.html, the 2027 Chapter 1 deck.
 
 2027 brief (Dec 2026):
-- Skills slides are I do / we do / you do. The worked example shows the working
-  only, one operation per line, revealed a step at a time. No problem-solving
+- Skills slides are Worked example / Your turn / Continue with (don't label them
+  I do, we do, you do). The worked example shows the working only, one operation per line, revealed a step at a time. No problem-solving
   cycle on skills slides.
-- "You do" is the coursebook (2027 uses the coursebook; worksheets are parked
+- "Your turn" has a Show answers button: final answers only, no working. Separate
+  the answers with |. The A key does the same, and also works on task slides.
+- "Continue with" is the coursebook (2027 uses the coursebook; worksheets are parked
   for 2028, so nothing here links to them).
 - The four-stage cycle is used only on Fermi, research and problem slides.
   Support fades: L7-L10 modelled prompts, L11-L13 sentence starters, L14-L16 blank.
@@ -52,18 +54,20 @@ def we(sid, eyebrow, title, n, q, steps, ans, nyt, answers, youdo, fs=38, svg=""
     qs = "".join(f'<p class="q">{fx(x)}</p>\n' for x in q)
     st = "".join(f'<div class="step">{col(*x)}</div>\n' if isinstance(x, tuple) else f'<p class="step">{fx(x)}</p>\n' for x in steps)
     ys = "".join(f'<p class="q">{fx(x)}</p>\n' for x in nyt)
+    al = "".join(f"<span>{fx(x.strip())}</span>" for x in answers.split("|"))
+    many = "s" if "|" in answers else ""
     add(sid, f'''<p class="eyebrow">{eyebrow}</p>
 <h2>{title}</h2>
 <div class="pair">
 <div class="we wk" style="--wfs:{fs}px">
-<p class="tag">I do · Worked example {n}</p>
+<p class="tag">Worked example {n}</p>
 {qs}{svg}{st}<p class="cue">Click or press → for the next step</p>
 <p class="ans">{fx(ans)}</p>
 </div>
 <div class="yt">
-<p class="tag">We do · Now you try {n}</p>
-{ys}<p class="yt-ans">{fx(answers)}</p>
-<p class="youdo"><b>You do</b> {youdo.replace("(p. ", "(p.&nbsp;")}</p>
+<p class="tag">Your turn {n}</p>
+{ys}<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer{many}</button><p class="yt-ans">{al}</p></div>
+<p class="youdo"><b>Continue with</b> {youdo.replace("(p. ", "(p.&nbsp;")}</p>
 </div>
 </div>''', title)
 
@@ -100,20 +104,20 @@ li_slide("s1-li", "sec-1", "L7 · Book pp. 6–9 · Activities 1C, 1D", "Solving
 we("s1-we1", E, "BODMAS: × and ÷ before + and −", 1, ["18 + 6 × 4 − 10 ÷ 2"],
    ["= 18 + 24 − 10 ÷ 2", "= 18 + 24 − 5", "= 42 − 5", "= 37"], "= 37",
    ["a) 25 − 3 × 5 + 12 ÷ 4", "b) 40 ÷ 8 + 7 × 3", "c) 600 ÷ 20 ÷ 3"],
-   "Answers: a) 25 − 15 + 3 = 13. b) 5 + 21 = 26. c) 30 ÷ 3 = 10 (left to right).", "1D Q1 b, e, f (p. 9)", 44)
+   "a) 13 | b) 26 | c) 10", "1D Q1 b, e, f (p. 9)", 44)
 we("s1-we2", E, "BODMAS: brackets first", 2, ["(15 − 7) × 4 + 6"],
    ["= 8 × 4 + 6", "= 32 + 6", "= 38"], "= 38",
    ["a) 5 × (9 + 3) − 20 ÷ 4", "b) (24 + 16) ÷ (3 + 5)"],
-   "Answers: a) 5 × 12 − 5 = 60 − 5 = 55. b) 40 ÷ 8 = 5. On a calculator, b) needs the brackets typed in.",
-   "Finish 1D Q1 b, e, f, then try p (p. 9)", 44)
+   "a) 55 | b) 5",
+   "1D Q1 b, e, f, then p (p. 9)", 44)
 we("s1-we3", E, "BODMAS with money", 3, ["3 pies at $5.50 and 2 drinks at $4. You pay with $50. How much change?"],
    ["50 − (3 × 5.50 + 2 × 4)", "= 50 − (16.50 + 2 × 4)", "= 50 − (16.50 + 8)", "= 50 − 24.50", "= 25.50"], "$25.50 change",
    ["5 sandwiches at $8.50 and 3 drinks at $4. You pay with $100. How much change?"],
-   "Answer: 100 − (42.50 + 12) = 100 − 54.50 = $45.50.", "1D Q1 g (p. 9)", 42)
+   "$45.50", "1D Q1 g (p. 9)", 42)
 we("s1-we4", E, "Pay with overtime", 4, ["38 hours at $24.50 an hour, plus 4 hours at time and a half. What is the pay?"],
    ["38 × 24.50 + 4 × 24.50 × 1.5", "= 931 + 4 × 24.50 × 1.5", "= 931 + 98 × 1.5", "= 931 + 147", "= 1078"], "$1078",
    ["35 hours at $22.80 an hour, plus 3 hours at time and a half. What is the pay?"],
-   "Answer: 35 × 22.80 + 3 × 22.80 × 1.5 = 798 + 102.60 = $900.60.", "1D Q1 k, l (p. 9). Q2 is homework", 42)
+   "$900.60", "1D Q1 k, l (p. 9). Q2 is homework", 42)
 
 CYC = [("1. Identify the maths", "#1f7a6e", "Find, identify and interpret the numerical information. Look for:",
         "numbers · words · images · quantities · symbols · measures · dimensions · shapes · sizes · directions · angles · times · patterns · sequences · ratios · questions · problems · data · proportions · formulae"),
@@ -171,19 +175,19 @@ li_slide("s2-li", "sec-2", "Step Up revision · Book pp. 10–11 · Activity 1E"
 we("s2-we1", E, "Adding and subtracting decimals", 1, ["12.5 + 3.75 + 108.2"],
    [("+", ["12.50", "3.75", "108.20"], "124.45")], "= 124.45",
    ["a) 7.4 + 26.85 + 0.9", "b) 50.3 − 18.75"],
-   "Answers: a) 7.40 + 26.85 + 0.90 = 35.15. b) 50.30 − 18.75 = 31.55.", "1E Q1 (p. 11)", 46)
+   "a) 35.15 | b) 31.55", "1E Q1 (p. 11)", 46)
 we("s2-we2", E, "Money and change", 2, ["$14.95 + $6.40 + $23.50, paid with $50. How much change?"],
    [("+", ["14.95", "6.40", "23.50"], "44.85"), ("−", ["50.00", "44.85"], "5.15")], "$5.15 change",
    ["$8.75 + $12.60 + $3.99, paid with $40. How much change?"],
-   "Answer: total $25.34; change $40.00 − $25.34 = $14.66.", "1E Q2 (p. 11)", 38)
+   "$14.66", "1E Q2 (p. 11)", 38)
 we("s2-we3", E, "Adding fractions: same denominator", 3, ["a) {3/8} + {7/8} &nbsp;&nbsp; b) 2 {1/4} + 1 {3/4}"],
    ["a) = {10/8}", "= 1 {2/8}", "= 1 {1/4}", "b) = 3 + {1/4} + {3/4}", "= 3 + {4/4}", "= 4"], "a) 1 {1/4} &nbsp;&nbsp; b) 4",
    ["a) {5/6} + {4/6}", "b) 3 {2/5} + 1 {4/5}", "c) {7/10} − {3/10}"],
-   "Answers: a) {9/6} = 1 {1/2}. b) 4 + {6/5} = 5 {1/5}. c) {4/10} = {2/5}.", "Examples on p. 11", 34)
+   "a) 1 {1/2} | b) 5 {1/5} | c) {2/5}", "Examples on p. 11", 34)
 we("s2-we4", E, "Negative numbers", 4, ["Your balance is −$35. You deposit $120, then spend $64. What is your balance?"],
    ["−35 + 120 − 64", "= 85 − 64", "= 21"], "$21",
    ["a) At 9 pm it is 3 °C. Overnight it falls 9 degrees. What is the temperature?", "b) Your balance is −$18. You deposit $75, then spend $40. What is your balance?"],
-   "Answers: a) 3 − 9 = −6 °C. b) −18 + 75 − 40 = 57 − 40 = $17.", "Finish 1E Q1 and Q2 (p. 11)", 44)
+   "a) −6 °C | b) $17", "1E Q1 and Q2 (p. 11)", 44)
 
 # ------------------------------------------------------------------ section 3 (Step Up)
 E = "Step Up revision · Multiplication and division"
@@ -193,19 +197,19 @@ li_slide("s3-li", "sec-3", "Step Up revision · Book pp. 12–15 · Activities 1
 we("s3-we1", E, "Multiplying larger numbers", 1, ["38 × 24"],
    ["38 × 20 = 760", "38 × 4 = 152", ("+", ["760", "152"], "912")], "= 912",
    ["a) 53 × 8", "b) 47 × 26", "c) How many minutes are in 15 hours?"],
-   "Answers: a) 400 + 24 = 424. b) 940 + 282 = 1222. c) 15 × 60 = 900 minutes.", "1F a–h, m–p (p. 13) and 1D Q1 q (p. 9)", 42)
+   "a) 424 | b) 1222 | c) 900 minutes", "1F a–h, m–p (p. 13) and 1D Q1 q (p. 9)", 42)
 we("s3-we2", E, "Multiplying money", 2, ["a) 6 coffees at $4.80 each", "b) 2.5 kg of chicken at $12.40 per kg"],
    ["a) 6 × 4 = 24", "6 × 0.80 = 4.80", "24 + 4.80 = 28.80", "b) 2 × 12.40 = 24.80", "0.5 × 12.40 = 6.20", "24.80 + 6.20 = 31"], "a) $28.80 &nbsp;&nbsp; b) $31.00",
    ["a) 8 pies at $5.60 each", "b) 1.5 kg of steak at $18.90 per kg"],
-   "Answers: a) $40 + $4.80 = $44.80. b) $18.90 + $9.45 = $28.35.", "1F j, l (p. 13)", 36)
+   "a) $44.80 | b) $28.35", "1F j, l (p. 13)", 36)
 we("s3-we3", E, "Division with a remainder", 3, ["158 people. Each row has 6 seats. How many rows?"],
    ["158 ÷ 6 = 26 remainder 2", "26 × 6 = 156 people have seats", "2 people still need a row", "26 + 1 = 27"], "27 rows",
    ["a) Minibuses seat 8. How many minibuses do 213 people need?", "b) How many full packs of 8 can you make from 213 bottles?"],
-   "Answers: 213 ÷ 8 = 26 remainder 5. a) 27 minibuses (round up). b) 26 full packs (round down).", "1G a–j, l, m and o–t (p. 15)", 38)
+   "a) 27 minibuses | b) 26 full packs", "1G a–j, l, m and o–t (p. 15)", 38)
 we("s3-we4", E, "Multiplying and dividing negatives", 4, ["a) −6 × 4 &nbsp;&nbsp; b) −30 ÷ −5 &nbsp;&nbsp; c) 9 × −3"],
    ["a) different signs: negative", "−6 × 4 = −24", "b) same signs: positive", "−30 ÷ −5 = 6", "c) different signs: negative", "9 × −3 = −27"], "a) −24 &nbsp;&nbsp; b) 6 &nbsp;&nbsp; c) −27",
    ["a) −7 × 3", "b) −48 ÷ −6", "c) 54 ÷ −9", "d) −5 × −8"],
-   "Answers: a) −21. b) 8. c) −6. d) 40.", "1F i, k (p. 13) and 1G k, n (p. 15)", 38)
+   "a) −21 | b) 8 | c) −6 | d) 40", "1F i, k (p. 13) and 1G k, n (p. 15)", 38)
 
 # ------------------------------------------------------------------ section 4 (L8-L10)
 E = "L8 · Fractions and decimals"
@@ -216,19 +220,19 @@ li_slide("s4-li", "sec-4", "L8 to L10 · Book pp. 16–19 · Activities 1H, 1I, 
 we("s4-we1", E, "Fractions to decimals and back", 1, ["a) {7/5} as a decimal &nbsp;&nbsp; b) 0.35 as a fraction"],
    ["a) 7 ÷ 5 = 1.4", "b) 0.35 = {35/100}", "= {7/20}"], "a) 1.4 &nbsp;&nbsp; b) {7/20}",
    ["As decimals: a) {5/8} &nbsp;&nbsp; b) {9/4}", "As fractions: c) 0.8 &nbsp;&nbsp; d) 0.45"],
-   "Answers: a) 0.625. b) 2.25. c) {8/10} = {4/5}. d) {45/100} = {9/20}.", "1H (p. 16) and 1D Q1 a (p. 9)", 44)
+   "a) 0.625 | b) 2.25 | c) {4/5} | d) {9/20}", "1H (p. 16) and 1D Q1 a (p. 9)", 44)
 we("s4-we2", E, "Adding fractions: different denominators", 2, ["{1/2} + {3/8} + {1/4}"],
    ["= {4/8} + {3/8} + {2/8}", "= {9/8}", "= 1 {1/8}"], "= 1 {1/8}",
    ["a) {1/3} + {1/6}", "b) {3/4} + {1/2} − {3/8}"],
-   "Answers: a) {2/6} + {1/6} = {3/6} = {1/2}. b) {6/8} + {4/8} − {3/8} = {7/8}.", "1I a (p. 17) and 1D Q1 j (p. 9)", 44)
+   "a) {1/2} | b) {7/8}", "1I a (p. 17) and 1D Q1 j (p. 9)", 44)
 we("s4-we3", E, "Multiplying fractions", 3, ["a) {3/4} × {2/5} &nbsp;&nbsp; b) {2/3} of $360"],
    ["a) = {6/20}", "= {3/10}", "b) 360 ÷ 3 = 120", "120 × 2 = 240"], "a) {3/10} &nbsp;&nbsp; b) $240",
    ["a) {2/3} × {3/8}", "b) {3/5} of $450"],
-   "Answers: a) {6/24} = {1/4}. b) $450 ÷ 5 = $90, $90 × 3 = $270.", "1I b, c, d, f (p. 17) and 1D Q1 i (p. 9)", 42)
+   "a) {1/4} | b) $270", "1I b, c, d, f (p. 17) and 1D Q1 i (p. 9)", 42)
 we("s4-we4", E, "Dividing fractions", 4, ["{3/4} ÷ {2/3}"],
    ["= {3/4} × {3/2}", "= {9/8}", "= 1 {1/8}"], "= 1 {1/8}",
    ["a) {1/2} ÷ {3/4}", "b) {5/6} ÷ {1/3}"],
-   "Answers: a) {1/2} × {4/3} = {4/6} = {2/3}. b) {5/6} × {3/1} = {15/6} = 2 {1/2}.", "1I e, g, h (p. 17)", 44)
+   "a) {2/3} | b) 2 {1/2}", "1I e, g, h (p. 17)", 44)
 task("l8-task", "L8 · 1C problem b (p. 7)", "Research question", "Dinner for 4 with $10",
      ["What would you cook for you and 3 friends with only $10?", "Use real supermarket prices. If you only use part of a packet, cost that fraction of it."],
      [["What is the meal? List every ingredient", "What fraction of each packet will you use?", "We have: $10 for 4 people"],
@@ -241,15 +245,15 @@ E = "L9 · Ratios and rates"
 we("s4-we5", E, "Ratios and percentages", 1, ["$3 out of every $8 goes on food. Write this as a ratio, a fraction and a percentage."],
    ["Ratio: 3 : 8", "Fraction: {3/8}", "3 ÷ 8 = 0.375", "0.375 × 100 = 37.5"], "3 : 8 = {3/8} = 37.5%",
    ["Write each as a ratio and a percentage:", "a) one in five customers", "b) $9 out of every $12"],
-   "Answers: a) 1 : 5, {1/5} = 20%. b) 9 : 12 = 3 : 4, {3/4} = 75%.", "1J Q1 and Q2 (p. 19)", 42)
+   "a) 1 : 5 and 20% | b) 3 : 4 and 75%", "1J Q1 and Q2 (p. 19)", 42)
 we("s4-we6", E, "Sharing in a ratio", 2, ["Concrete is 1 cement : 2 sand : 3 gravel. How much of each is in a 60 kg mix?"],
    ["1 + 2 + 3 = 6 parts", "60 ÷ 6 = 10 kg in one part", "Cement: 1 × 10 = 10 kg", "Sand: 2 × 10 = 20 kg", "Gravel: 3 × 10 = 30 kg"], "10 kg, 20 kg, 30 kg",
    ["a) Mortar is 1 cement : 4 sand. How much of each is in a 75 kg mix?", "b) Will a 4 : 1 drawing be bigger or smaller than the real object?"],
-   "Answers: a) one part = 15 kg: 15 kg cement, 60 kg sand. b) Bigger: 4 on the drawing for every 1 in real life.", "Example 3 (p. 18) and 1D Q1 r (p. 9)", 38)
+   "a) 15 kg cement and 60 kg sand | b) Bigger", "Example 3 (p. 18) and 1D Q1 r (p. 9)", 38)
 we("s4-we7", E, "Rates", 3, ["a) 270 km in 3 hours. What speed?", "b) 150 km at 60 km/h. How long?"],
    ["a) 270 ÷ 3 = 90", "90 km/h", "b) 150 ÷ 60 = 2.5", "2.5 hours"], "a) 90 km/h &nbsp;&nbsp; b) 2.5 hours",
    ["a) You earn $243.60 for 8.4 hours. What is the hourly rate?", "b) A car uses 45 L to travel 600 km. How many litres per 100 km?"],
-   "Answers: a) 243.60 ÷ 8.4 = $29.00 per hour. b) 600 km is 6 lots of 100 km, and 45 ÷ 6 = 7.5 L per 100 km.", "1J Q3 (p. 19) and 1D Q1 m, n, o (p. 9)", 42)
+   "a) $29.00 an hour | b) 7.5 L per 100 km", "1J Q3 (p. 19) and 1D Q1 m, n, o (p. 9)", 42)
 task("l9-task", "L9 · 1C problem e (p. 7)", "Fermi problem", "How long would it take you to walk 10 km?",
      ["No searching yet. Time yourself walking 20 m, then scale it up.", "When would you ever need to walk that far?"],
      [["Find: the time to walk 10 km", "10 km = 10,000 m", "We need: your time for 20 m"],
@@ -277,11 +281,11 @@ li_slide("s5-li", "sec-5", "L11 to L13 · Book pp. 20–23 · Activities 1K, 1L"
 we("s5-we1", E, "Percentages, fractions and decimals", 1, ["a) 35% as a fraction and a decimal", "b) {3/4} as a percentage"],
    ["a) 35% = {35/100}", "= {7/20}", "35 ÷ 100 = 0.35", "b) 3 ÷ 4 = 0.75", "0.75 × 100 = 75"], "a) {7/20} and 0.35 &nbsp;&nbsp; b) 75%",
    ["As a fraction and a decimal:", "a) 60% &nbsp;&nbsp; b) 5%", "As a percentage:", "c) {1/8} &nbsp;&nbsp; d) 0.4"],
-   "Answers: a) {3/5}, 0.6. b) {1/20}, 0.05. c) 12.5%. d) 40%.", "1K Q1 (p. 21)", 40)
+   "a) {3/5} and 0.6 | b) {1/20} and 0.05 | c) 12.5% | d) 40%", "1K Q1 (p. 21)", 40)
 we("s5-we2", E, "The 10% rule", 2, ["35% of $240, without a calculator"],
    ["10%: 240 ÷ 10 = 24", "30%: 24 × 3 = 72", "5%: 24 ÷ 2 = 12", "35%: 72 + 12 = 84"], "= $84",
    ["No calculator:", "a) 15% of $180", "b) 40% of $65", "c) 2.5% of $80"],
-   "Answers: a) $18 + $9 = $27. b) 4 × $6.50 = $26. c) 10% = $8, 5% = $4, 2.5% = $2.", "1K Q2 (p. 21) and 1D Q1 c (p. 9)", 44)
+   "a) $27 | b) $26 | c) $2", "1K Q2 (p. 21) and 1D Q1 c (p. 9)", 44)
 task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to your party?",
      ["You invite 50 people to a party. No searching.", "How many will actually come? How many of them will be vegetarian?"],
      [["I need to find …", "I know …", "I need to guess …"],
@@ -294,15 +298,15 @@ E = "L12 · Percentage change"
 we("s5-we3", E, "Percentage off and percentage on", 1, ["a) $120 − 35% &nbsp;&nbsp; b) $480 + 6%"],
    ["a) 35% of 120 = 42", "120 − 42 = 78", "b) 6% of 480 = 28.80", "480 + 28.80 = 508.80"], "a) $78 &nbsp;&nbsp; b) $508.80",
    ["a) Shoes cost $160. They are 25% off. What is the sale price?", "b) Pay of $26 an hour goes up by 5%. What is the new rate?"],
-   "Answers: a) 25% of 160 = 40, 160 − 40 = $120. b) 5% of 26 = 1.30, 26 + 1.30 = $27.30.", "1L Q1 a–c and j–m (p. 23), 1D Q1 d, h (p. 9)", 42)
+   "a) $120 | b) $27.30", "1L Q1 a–c and j–m (p. 23), 1D Q1 d, h (p. 9)", 42)
 we("s5-we4", E, "Percentages with BODMAS", 2, ["8 × $40 + 25% of $60"],
    ["= 320 + 25% of 60", "= 320 + 15", "= 335"], "= $335",
    ["a) 6 × $20 + 10% of $350", "b) $900 ÷ 3 − 20% of $50"],
-   "Answers: a) 120 + 35 = $155. b) 300 − 10 = $290.", "1L Q1 d–i (p. 23)", 44)
+   "a) $155 | b) $290", "1L Q1 d–i (p. 23)", 44)
 we("s5-we5", E, "Percentage change", 3, ["Shifts go from 20 to 25 hours a week. What is the percentage change?"],
    ["(end − start) ÷ start × 100", "= (25 − 20) ÷ 20 × 100", "= 5 ÷ 20 × 100", "= 0.25 × 100", "= 25"], "25% increase",
    ["a) A price drops from $80 to $68.", "b) A squat goes from 40 kg to 90 kg."],
-   "Answers: a) −12 ÷ 80 × 100 = −15%, a 15% decrease. b) 50 ÷ 40 × 100 = 125% increase. A change can be more than 100%.", "1L Q2 (p. 23)", 42)
+   "a) 15% decrease | b) 125% increase", "1L Q2 (p. 23)", 42)
 task("l12-task", "L12 · 1C problems c and d (p. 7)", "Research question", "How long to save for a car?",
      ["Find a car you would buy and its price. Find the hourly rate for a job you could get now.", "You work three 4-hour shifts a week. How long until you can buy it?"],
      [["I need to find …", "The car costs … and the pay is … an hour", "I will save … % of my pay"],
@@ -330,11 +334,11 @@ li_slide("s6-li", "sec-6", "L14 to L16 · Book pp. 24–27 · Activities 1M, 1N"
 we("s6-we1", E, "Rounding to decimal places", 1, ["Round 47.386 to 1 decimal place, 2 decimal places and the nearest whole number"],
    ["1 decimal place: next digit 8, up: 47.4", "2 decimal places: next digit 6, up: 47.39", "Whole number: next digit 3, stays: 47"], "47.4, 47.39 and 47",
    ["Round 128.649 to:", "a) 1 decimal place", "b) 2 decimal places", "c) the nearest whole number"],
-   "Answers: a) 128.6 (next digit 4). b) 128.65 (next digit 9). c) 129 (next digit 6).", "1M Q1, Q2 and Q3 (p. 25)", 36)
+   "a) 128.6 | b) 128.65 | c) 129", "1M Q1, Q2 and Q3 (p. 25)", 36)
 we("s6-we2", E, "Cash rounding to 5 cents", 2, ["You pay cash. Round $12.62, $12.63, $12.67 and $12.68"],
    ["$12.62 ends in 2, down: $12.60", "$12.63 ends in 3, up: $12.65", "$12.67 ends in 7, down: $12.65", "$12.68 ends in 8, up: $12.70"], "Only the last digit matters",
    ["You pay cash. Round:", "a) $8.41 &nbsp;&nbsp; b) $8.44", "c) $23.96 &nbsp;&nbsp; d) 3 items at $4.99"],
-   "Answers: a) $8.40. b) $8.45. c) $23.95. d) $14.97, so $14.95. Multiply first, then round the total.", "1M Q4 and Q5 (p. 25)", 38)
+   "a) $8.40 | b) $8.45 | c) $23.95 | d) $14.95", "1M Q4 and Q5 (p. 25)", 38)
 BL = [[], [], [], []]
 task("l14-task", "L14 · Applied (p. 25)", "Fermi problem", "Uncle Elmer’s free petrol",
      ["Read the Applied question on page 25.", "a) Is Uncle Elmer right all, some or none of the time?", "b) How much could he save in a year?"],
@@ -344,17 +348,17 @@ E = "L15 · Powers, roots and Pythagoras"
 we("s6-we3", E, "Powers", 1, ["a) 4² + 2³ &nbsp;&nbsp; b) 5⁴ ÷ 5²"],
    ["a) = 16 + 2³", "= 16 + 8", "= 24", "b) = 5²", "= 25"], "a) 24 &nbsp;&nbsp; b) 25",
    ["a) 9² &nbsp;&nbsp; b) 1.5²", "c) 2³ × 2²", "d) 4³ − 3²"],
-   "Answers: a) 81. b) 2.25. c) 2⁵ = 32. d) 64 − 9 = 55. Only add or subtract the powers when you multiply or divide the same base.", "1N Q1 (p. 27)", 42)
+   "a) 81 | b) 2.25 | c) 32 | d) 55", "1N Q1 (p. 27)", 42)
 we("s6-we4", E, "Square roots", 2, ["a) √81 &nbsp;&nbsp; b) √50 to 2 decimal places"],
    ["a) 9 × 9 = 81", "√81 = 9", "b) 7 × 7 = 49, so a bit over 7", "Calculator: √50 = 7.071…", "= 7.07"], "a) 9 &nbsp;&nbsp; b) 7.07",
    ["a) √144", "b) √30 to 2 decimal places", "c) A square room has an area of 20.25 m². How long is each wall?"],
-   "Answers: a) 12. b) 5.48. c) √20.25 = 4.5 m.", "1N Q2 (p. 27)", 42)
+   "a) 12 | b) 5.48 | c) 4.5 m", "1N Q2 (p. 27)", 42)
 SVG = '''<svg aria-label="A rectangular frame 1.2 metres wide and 0.9 metres high, with a diagonal brace labelled c" width="380" height="190" viewBox="0 0 300 150" style="position:absolute;right:30px;bottom:190px"><rect x="20" y="6" width="147" height="110" fill="none" stroke="#1f2326" stroke-width="4"/><line x1="20" y1="116" x2="167" y2="6" stroke="#1f7a6e" stroke-width="6"/><text x="70" y="146" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3d4448">1.2 m</text><text x="178" y="70" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3d4448">0.9 m</text><text x="74" y="56" font-family="Nunito Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#1f7a6e">c</text></svg>
 '''
 we("s6-we5", E, "Pythagoras’ theorem", 3, ["A frame is 1.2 m wide and 0.9 m high. How long is the diagonal brace?"],
    ["c² = a² + b²", "c² = 1.2² + 0.9²", "c² = 1.44 + 0.81", "c² = 2.25", "c = √2.25", "c = 1.5"], "c = 1.5 m",
    ["a) A gate is 1.6 m wide and 1.2 m high. How long is its diagonal brace?", "b) A ramp rises 0.5 m over a 4 m run. How long is it, to 2 decimal places?"],
-   "Answers: a) √(2.56 + 1.44) = √4 = 2 m. b) √(16 + 0.25) = √16.25 = 4.03 m.", "1N Q3 (p. 27)", 40, SVG)
+   "a) 2 m | b) 4.03 m", "1N Q3 (p. 27)", 40, SVG)
 task("l15-task", "L15 · 1C problem h (p. 7)", "Research question", "The roof timber",
      ["Read problem h on page 7. Sketch it first.", "a) What shape does it make, and how long is the timber?", "b) What lengths does a hardware store sell, and what would it cost?"],
      BL, ["The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?"],
@@ -412,7 +416,14 @@ CSS = """
 .youdo{margin:auto 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 24px;font-size:32px;line-height:1.3}
 .youdo b{color:var(--orange);font-family:'Oswald',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:12px}
 .yt-ans{font-size:30px;line-height:1.4}
-body.answers .slide:has(.task) .sts{visibility:hidden}
+.slide.sa .yt-ans{display:block}
+.av{display:flex;flex-direction:column;align-items:flex-start;margin:14px 0 18px}
+.av .yt-ans{font-size:36px;margin:12px 0 0;padding:14px 22px;align-self:stretch;line-height:1.5}
+.av .yt-ans>span{display:inline-block;margin-right:38px}
+.abtn{font:700 26px 'Nunito Sans',Arial,sans-serif;color:var(--rust);background:none;border:3px solid var(--rust);border-radius:12px;padding:8px 22px;cursor:pointer}
+.abtn:hover{background:#fff3c4}
+.abtn:focus-visible{outline:5px solid var(--orange);outline-offset:3px}
+body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 .slide:has(.task)>.yt-ans{position:absolute;right:100px;top:236px;width:890px;margin:0;font-size:34px;padding:28px 34px}
 .slide:has(.pair) h2,.slide:has(.task) h2,.slide:has(.model) h2{font-size:62px;margin:0 0 26px}
 .slide:has(.pair),.slide:has(.task),.slide:has(.model){padding:84px 100px}
@@ -439,6 +450,11 @@ body.answers .slide:has(.task) .sts{visibility:hidden}
 """
 
 
+ANS_JS = """function ansFor(i,on){const s=S[i];if(!s.querySelector('.yt-ans'))return;on=s.classList.toggle('sa',on);const b=s.querySelector('.abtn');if(b){b.textContent=b.textContent.replace(/^(Show|Hide)/,on?'Hide':'Show');b.setAttribute('aria-expanded',on)}}
+document.getElementById('stage').addEventListener('click',e=>{const b=e.target.closest('.abtn');if(b){ansFor(cur);if(e.detail)b.blur()}});
+"""
+
+
 def main():
     src = DECK.read_text()
     head = src.split('<div id="stage">')[0]
@@ -451,6 +467,11 @@ def main():
     toc = [{"n": i, "t": re.sub(r"<[^>]+>", "", s["toc"]), "sec": s["sec"], "li": s["li"]} for i, s in enumerate(S, 1)]
     tail = re.sub(r"const SECS=\{.*?\},TOC=\[.*?\];",
                   lambda m: "const SECS=" + json.dumps(SECS) + ",TOC=" + json.dumps(toc) + ";", tail, flags=re.S)
+    tail = tail.replace("document.body.classList.toggle('answers');", "ansFor(cur);")
+    if "function ansFor(" not in tail:  # Show answers button and A key: this slide only, hidden again on leaving
+        tail = tail.replace("function go(i,fromHash,back){", ANS_JS + "function go(i,fromHash,back){", 1)
+        tail = tail.replace("S[cur].classList.remove('on');", "if(i!==cur)ansFor(cur,false);S[cur].classList.remove('on');", 1)
+    assert "function ansFor(" in tail and "ansFor(cur,false)" in tail and "ansFor(cur);" in tail
     DECK.write_text(head + '<div id="stage">\n' + "\n".join(body) + "\n</div>\n" + tail)
     print(len(S), "slides", SECS)
 
