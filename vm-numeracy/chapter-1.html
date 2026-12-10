@@ -91,64 +91,42 @@ body.answers .yt-ans{display:block}
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* worked examples: 4-stage cycle, stacked sums, stacked fractions */
-.we .step{font-size:var(--fs,30px);line-height:1.28;margin:0 0 4px}
-.we .step ul{margin:2px 0 4px;padding-left:1.3em}
-.we .step li{margin:0;font-size:1em;line-height:1.28}
-.we[style*="--fs"]{padding:28px 40px 26px}
-.we[style*="--fs"] .tag{font-size:24px;margin:0 0 6px}
-.we[style*="--fs"] .q{font-size:28px;line-height:1.25;margin:0 0 10px}
-.we[style*="--fs"] .ans{font-size:30px;margin:6px 0 0;padding-top:8px}
-.slide:has(.we[style*="--fs"]) h2{font-size:56px;margin:0 0 20px}
-.slide:has(.we[style*="--fs"]) .we{flex:1.65}
-.slide:has(.we[style*="--fs"]) .yt .q{font-size:30px}
-.we .stages{column-count:2;column-gap:34px;column-fill:balance}
-.we .stages .step{break-inside:avoid}
-/* end worked examples */
+/* ch1-2027 start */
+.we.wk{flex:1.1;padding:36px 44px;position:relative}
+.yt{flex:1}
+.we.wk .q{font-size:38px}
+.yt .q{font-size:36px}
+.we.wk .step{font-size:var(--wfs,38px);line-height:1.3;margin:0 0 10px;color:var(--ink)}
+.we.wk .ans{font-size:42px}
+.we.wk .cue{margin:auto 0 0}
+.we.wk .ans{margin-top:14px}
+.youdo{margin:auto 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 24px;font-size:32px;line-height:1.3}
+.youdo b{color:var(--orange);font-family:'Oswald',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:12px}
+.yt-ans{font-size:30px;line-height:1.4}
+body.answers .slide:has(.task) .sts{visibility:hidden}
+.slide:has(.task)>.yt-ans{position:absolute;right:100px;top:236px;width:890px;margin:0;font-size:34px;padding:28px 34px}
+.slide:has(.pair) h2,.slide:has(.task) h2,.slide:has(.model) h2{font-size:62px;margin:0 0 26px}
+.slide:has(.pair),.slide:has(.task),.slide:has(.model){padding:84px 100px}
+.col{margin:2px 0 8px .6em}
+.task{display:flex;gap:40px;flex:1;min-height:0}
+.tq{flex:1;display:flex;flex-direction:column}
+.tq .q{font-size:36px;margin:0 0 18px}
+.nt{font-size:28px;color:var(--soft)}
+.ext{margin-top:auto;background:#fff3c4;border-left:12px solid var(--orange);border-radius:14px;padding:22px 30px}
+.ext h3{font-size:34px;margin:0 0 8px;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
+.ext p{font-size:31px;margin:0 0 8px}
+.sts{flex:1.1;display:grid;grid-template-rows:repeat(4,auto);gap:16px;align-content:stretch}
+.st{background:var(--card);border-left:12px solid var(--teal);border-radius:14px;padding:16px 28px}
+.st:nth-child(2){border-color:var(--orange)}.st:nth-child(3){border-color:var(--ink)}.st:nth-child(4){border-color:var(--rust)}
+.st h3{font-size:34px;margin:0 0 6px}
+.st ul{padding-left:32px}.st li{font-size:29px;line-height:1.3;margin:0 0 4px}
+.st .blank{display:block;height:100px}
+.we.model{flex:1}
+.stages2{columns:2;column-gap:60px}
+.stp{break-inside:avoid;margin:0 0 22px}
+.stp b{font-family:'Oswald',Arial,sans-serif;font-weight:600;color:var(--teal);font-size:1.15em}
+.toc .item p{font-size:32px}
+/* ch1-2027 end */
 </style></head>
 <body>
 <div id="stage">
@@ -156,837 +134,888 @@ body.answers .yt-ans{display:block}
 <p class="eyebrow">Chapter 1 · Unit 3 · Area of Study 1: Number · Book pp. 1–32</p>
 <h1>Doing the Numbers</h1>
 <div class="toc">
-<div class="item"><p><a href="#2">1 · Solving problems</a></p><p class="pg">pp. 6–9 · Activities 1C, 1D · Solving Problems 1.06</p></div>
-<div class="item"><p><a href="#20">4 · Fractions, decimals and ratios</a></p><p class="pg">pp. 16–19 · Activities 1H, 1I, 1J</p></div>
-<div class="item"><p><a href="#10">2 · Addition and subtraction</a></p><p class="pg">pp. 10–11 · Activity 1E</p></div>
-<div class="item"><p><a href="#25">5 · Percentages</a></p><p class="pg">pp. 20–23 · Activities 1K, 1L</p></div>
-<div class="item"><p><a href="#15">3 · Multiplication and division</a></p><p class="pg">pp. 12–15 · Activities 1F, 1G</p></div>
-<div class="item"><p><a href="#30">6 · Rounding, powers and roots</a></p><p class="pg">pp. 24–27 · Activities 1M, 1N</p></div>
+<div class="item"><p><a href="#2">L7 · Solving problems</a></p><p class="pg">pp. 6–9 · 1C, 1D · Fish and chips dinner</p></div>
+<div class="item"><p><a href="#31">L11–L13 · Percentages</a></p><p class="pg">pp. 20–23 · 1K, 1L · BBQ for 100</p></div>
+<div class="item"><p><a href="#20">L8–L10 · Fractions, decimals and ratios</a></p><p class="pg">pp. 16–19 · 1H, 1I, 1J · Sami’s pies</p></div>
+<div class="item"><p><a href="#40">L14–L16 · Rounding, powers and roots</a></p><p class="pg">pp. 24–27 · 1M, 1N · Jum’s kitchen doors</p></div>
+<div class="item"><p><a href="#10">Step Up revision · Addition and subtraction</a></p><p class="pg">pp. 10–11 · 1E</p></div>
+<div class="item"><p><a href="#15">Step Up revision · Multiplication and division</a></p><p class="pg">pp. 12–15 · 1F, 1G</p></div>
 </div>
-<p class="backlink"><a href="chapter-1-diagnostic.html">Start with the diagnostic →</a> &nbsp;&nbsp; <a href="#35">Assessment task: AT1 Party by the Numbers →</a> &nbsp;&nbsp; <a href="start-here.html#1">How this course works</a> &nbsp;&nbsp; <a href="index.html">← All chapters</a></p>
+<p class="backlink"><a href="#49">L17–L19 · AT1 Party by the Numbers →</a> &nbsp;&nbsp; <a href="start-here.html#1">How this course works</a> &nbsp;&nbsp; <a href="index.html">← All chapters</a></p>
 </section>
 <section id="s1-li" class="slide dark" data-n="2">
-<p class="eyebrow">Section 1 · Book pp. 6–9 · Activities 1C, 1D</p>
+<p class="eyebrow">L7 · Book pp. 6–9 · Activities 1C, 1D</p>
 <h1>Solving problems</h1>
 <div class="row" style="margin-top:56px;">
-<div class="box rise"><h3>Learning intention</h3><p>We are learning to solve real problems using the problem-solving cycle and the order of operations.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can use all four stages of the problem-solving cycle</li><li>I can find the maths in a real problem and estimate first</li><li>I can use the order of operations correctly</li><li>I can check my answer makes sense</li></ul></div>
+<div class="box rise"><h3>Learning intention</h3><p>We are learning to use BODMAS with all four operations, and to solve a real problem in four stages.</p></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can do one operation at a time, in the right order</li><li>I can write a shopping order as one sum</li><li>I can use all four stages of the problem-solving cycle</li><li>I can estimate first, then check my answer makes sense</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-1.html">Worksheet 1.1 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
 <section id="s1-we1" class="slide" data-n="3">
-<p class="eyebrow">Section 1 · Solving problems</p>
-<h2>Order of operations: × and ÷ first</h2>
+<p class="eyebrow">L7 · Solving problems</p>
+<h2>BODMAS: × and ÷ before + and −</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">Calculate 18 + 6 × 4 − 10 ÷ 2</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the value of the expression</li><li>Operations: +, ×, − and ÷</li><li>Order: × and ÷ first, then + and − from left to right</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> 18 + 6 × 4 − 10 ÷ 2</p>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">18 + 6 × 4 − 10 ÷ 2</p>
 <p class="step">= 18 + 24 − 10 ÷ 2</p>
 <p class="step">= 18 + 24 − 5</p>
 <p class="step">= 42 − 5</p>
 <p class="step">= 37</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Did I perform the appropriate steps? × and ÷ came before + and −</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 18 + 6 × 4 − 10 ÷ 2 = 37.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">= 37</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
+<p class="tag">We do · Now you try 1</p>
 <p class="q">a) 25 − 3 × 5 + 12 ÷ 4</p>
 <p class="q">b) 40 ÷ 8 + 7 × 3</p>
-<p class="yt-ans">Answers: a) 25 − 15 + 3 = 13. b) 5 + 21 = 26. Common mistake: working left to right and getting 25 − 3 = 22, 22 × 5 = 110…</p>
-<p class="hint">Show each step, like the worked example.</p>
+<p class="q">c) 600 ÷ 20 ÷ 3</p>
+<p class="yt-ans">Answers: a) 25 − 15 + 3 = 13. b) 5 + 21 = 26. c) 30 ÷ 3 = 10 (left to right).</p>
+<p class="youdo"><b>You do</b> 1D Q1 b, e, f (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
 <section id="s1-we2" class="slide" data-n="4">
-<p class="eyebrow">Section 1 · Solving problems</p>
-<h2>Order of operations: brackets first</h2>
+<p class="eyebrow">L7 · Solving problems</p>
+<h2>BODMAS: brackets first</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
-<p class="q">Calculate (15 − 7) × 4 + 6</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the value of the expression</li><li>Brackets first</li><li>Then ×, then +</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> (15 − 7) × 4 + 6</p>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">(15 − 7) × 4 + 6</p>
 <p class="step">= 8 × 4 + 6</p>
 <p class="step">= 32 + 6</p>
 <p class="step">= 38</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Did I perform the appropriate steps? Brackets came first</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> (15 − 7) × 4 + 6 = 38.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">= 38</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
+<p class="tag">We do · Now you try 2</p>
 <p class="q">a) 5 × (9 + 3) − 20 ÷ 4</p>
 <p class="q">b) (24 + 16) ÷ (3 + 5)</p>
-<p class="yt-ans">Answers: a) 5 × 12 − 5 = 60 − 5 = 55. b) 40 ÷ 8 = 5. On a calculator, b) needs the brackets typed in, or it gives 24 + 16 ÷ 3 + 5 = 34.33.</p>
-<p class="hint">Show each step, like the worked example.</p>
+<p class="yt-ans">Answers: a) 5 × 12 − 5 = 60 − 5 = 55. b) 40 ÷ 8 = 5. On a calculator, b) needs the brackets typed in.</p>
+<p class="youdo"><b>You do</b> Finish 1D Q1 b, e, f, then try p (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
-<section id="s1-cycle" class="slide" data-n="5">
-<p class="eyebrow">Section 1 · Coursebook: 4-Stage Problem-Solving Cycle</p>
+<section id="s1-we3" class="slide" data-n="5">
+<p class="eyebrow">L7 · Solving problems</p>
+<h2>BODMAS with money</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 3</p>
+<p class="q">3 pies at $5.50 and 2 drinks at $4. You pay with $50. How much change?</p>
+<p class="step">50 − (3 × 5.50 + 2 × 4)</p>
+<p class="step">= 50 − (16.50 + 2 × 4)</p>
+<p class="step">= 50 − (16.50 + 8)</p>
+<p class="step">= 50 − 24.50</p>
+<p class="step">= 25.50</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">$25.50 change</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 3</p>
+<p class="q">5 sandwiches at $8.50 and 3 drinks at $4. You pay with $100. How much change?</p>
+<p class="yt-ans">Answer: 100 − (42.50 + 12) = 100 − 54.50 = $45.50.</p>
+<p class="youdo"><b>You do</b> 1D Q1 g (p.&nbsp;9)</p>
+</div>
+</div>
+</section>
+<section id="s1-we4" class="slide" data-n="6">
+<p class="eyebrow">L7 · Solving problems</p>
+<h2>Pay with overtime</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 4</p>
+<p class="q">38 hours at $24.50 an hour, plus 4 hours at time and a half. What is the pay?</p>
+<p class="step">38 × 24.50 + 4 × 24.50 × 1.5</p>
+<p class="step">= 931 + 4 × 24.50 × 1.5</p>
+<p class="step">= 931 + 98 × 1.5</p>
+<p class="step">= 931 + 147</p>
+<p class="step">= 1078</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">$1078</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 4</p>
+<p class="q">35 hours at $22.80 an hour, plus 3 hours at time and a half. What is the pay?</p>
+<p class="yt-ans">Answer: 35 × 22.80 + 3 × 22.80 × 1.5 = 798 + 102.60 = $900.60.</p>
+<p class="youdo"><b>You do</b> 1D Q1 k, l (p.&nbsp;9). Q2 is homework</p>
+</div>
+</div>
+</section>
+<section id="s1-cycle" class="slide" data-n="7">
+<p class="eyebrow">For Fermi, research and problem-solving tasks</p>
 <h2 style="font-size:64px;margin-bottom:28px;">The 4-stage problem-solving cycle</h2>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;">
-<div class="box" style="background:#fffdf8;border-top:10px solid #1f7a6e;padding:26px 32px;"><h3 style="color:#1f2326;font-size:34px;margin:0 0 8px;">1. Identify the maths</h3><p style="font-size:23px;margin:0 0 6px;color:#3d4448;">Find, identify and interpret the numerical information. Look for:</p><p style="font-size:22px;margin:0;color:#1f2326;">numbers · words · images · quantities · symbols · measures · dimensions · shapes · sizes · directions · angles · times · patterns · sequences · ratios · questions · problems · data · proportions · formulae</p></div>
-<div class="box" style="background:#fffdf8;border-top:10px solid #f6c21a;padding:26px 32px;"><h3 style="color:#1f2326;font-size:34px;margin:0 0 8px;">2. Act on and use maths</h3><p style="font-size:23px;margin:0 0 6px;color:#3d4448;">Do the estimates, calculations or actions, and use suitable technologies. Such as:</p><p style="font-size:22px;margin:0;color:#1f2326;">estimating · measuring · calculating · comparing · analysing · solving · making · sketching and drawing · designing · rendering · constructing · building</p></div>
-<div class="box" style="background:#fffdf8;border-top:10px solid #a84b16;padding:26px 32px;"><h3 style="color:#1f2326;font-size:34px;margin:0 0 8px;">4. Communicate &amp; report</h3><p style="font-size:23px;margin:0 0 6px;color:#3d4448;">Share results and findings using a range of methods and media. Consider:</p><p style="font-size:22px;margin:0;color:#1f2326;">selecting · explaining · describing · summarising · graphing · evaluating · words · numbers · format · method · media · technologies</p></div>
-<div class="box" style="background:#fffdf8;border-top:10px solid #1f2326;padding:26px 32px;"><h3 style="color:#1f2326;font-size:34px;margin:0 0 8px;">3. Evaluate and reflect</h3><p style="font-size:23px;margin:0 0 6px;color:#3d4448;">Check that the right information was used and the right maths was done.</p><p style="font-size:22px;margin:0;color:#1f2326;">Did I perform the appropriate steps? · Does my answer seem correct? · Is the result close to my estimate? · How can I double-check? · Did I apply the correct tools? · What did I do well? · What do I need to improve?</p></div>
-</div>
-<p class="backlink" style="margin-top:20px;"><a href="#1">← Chapter 1 contents</a></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;"><div class="box" style="background:#fffdf8;border-top:10px solid #1f7a6e;padding:26px 32px;"><h3 style="color:#1f2326;font-size:36px;margin:0 0 8px;">1. Identify the maths</h3><p style="font-size:25px;margin:0 0 6px;color:#3d4448;">Find, identify and interpret the numerical information. Look for:</p><p style="font-size:24px;margin:0;color:#1f2326;">numbers · words · images · quantities · symbols · measures · dimensions · shapes · sizes · directions · angles · times · patterns · sequences · ratios · questions · problems · data · proportions · formulae</p></div><div class="box" style="background:#fffdf8;border-top:10px solid #f6c21a;padding:26px 32px;"><h3 style="color:#1f2326;font-size:36px;margin:0 0 8px;">2. Act on and use maths</h3><p style="font-size:25px;margin:0 0 6px;color:#3d4448;">Do the estimates or calculations or actions, and apply suitable technologies. Such as:</p><p style="font-size:24px;margin:0;color:#1f2326;">estimating · measuring · calculating · comparing · analysing · solving · making · sketching &amp; drawing · designing · rendering · constructing · building</p></div><div class="box" style="background:#fffdf8;border-top:10px solid #a84b16;padding:26px 32px;"><h3 style="color:#1f2326;font-size:36px;margin:0 0 8px;">4. Communicate &amp; report</h3><p style="font-size:25px;margin:0 0 6px;color:#3d4448;">Communicate the results and findings using a range of methods and media. Consider:</p><p style="font-size:24px;margin:0;color:#1f2326;">selecting · explaining · describing · summarising · graphing · evaluating · words · numbers · format · method · media · technologies</p></div><div class="box" style="background:#fffdf8;border-top:10px solid #1f2326;padding:26px 32px;"><h3 style="color:#1f2326;font-size:36px;margin:0 0 8px;">3. Evaluate and reflect</h3><p style="font-size:25px;margin:0 0 6px;color:#3d4448;">Check that the right information is being used and the right maths has been done.</p><p style="font-size:24px;margin:0;color:#1f2326;">Did I perform the appropriate steps? · Does my answer seem correct? · Is the result close to my estimate? · How can I double-check? · Did I apply the correct tools? · What did I do well? · What do I need to improve?</p></div></div>
 </section>
-<section id="s1-we3" class="slide" data-n="6">
-<p class="eyebrow">Section 1 · Solving problems</p>
-<h2 style="font-size:58px;margin:0 0 22px;">Using the problem-solving cycle</h2>
-<div class="pair">
-<div class="we" style="--fs:24px">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Worked example 3</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">Floor: 3 m × 2.4 m. Tiles: 30 cm × 30 cm, sold in boxes of 10 for $42. Add 10% extra. What will the tiles cost?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: boxes needed and the total cost</li><li>Floor 300 cm × 240 cm (change m to cm)</li><li>Tile 30 cm × 30 cm, add 10% extra</li><li>Round up to whole boxes: 10 tiles for $42</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: about 90 tiles is 9 boxes, and 9 × $40 = $360</p>
-<p class="step">300 ÷ 30 = 10 tiles across</p>
-<p class="step">240 ÷ 30 = 8 tiles down</p>
-<p class="step">10 × 8 = 80 tiles</p>
-<p class="step">10% of 80 = 8 extra tiles</p>
-<p class="step">80 + 8 = 88 tiles</p>
-<p class="step">88 tiles needs 9 boxes (90 tiles)</p>
-<p class="step">9 × $42 = $378</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $378 is a little over $360 because $42 is more than $40</li><li>Does my answer seem correct? 90 tiles covers the 88 needed</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> Buy 9 boxes of tiles for $378.</p>
+<section id="l7-model" class="slide" data-n="8">
+<p class="eyebrow">L7 · Research question · 1C problem a (p. 7) · Solved together</p>
+<h2>What would a fish and chips dinner cost?</h2>
+<div class="we wk model" style="--wfs:31px">
+<div class="stages2">
+<div class="stp"><p class="step"><b>1 Identify the maths</b></p>
+<p class="step">• Find: the total cost for a family of 4</p>
+<p class="step">• 4 fish, 2 large chips, 4 drinks</p>
+<p class="step">• We need: real prices from a menu</p></div>
+<div class="stp"><p class="step"><b>2 Act on and use maths</b></p>
+<p class="step">Estimate: 4 × $15 = $60</p>
+<p class="step">4 × 9.50 + 2 × 8 + 4 × 3</p>
+<p class="step">= 38 + 2 × 8 + 4 × 3</p>
+<p class="step">= 38 + 16 + 4 × 3</p>
+<p class="step">= 38 + 16 + 12</p>
+<p class="step">= 54 + 12</p>
+<p class="step">= 66</p></div>
+<div class="stp"><p class="step"><b>3 Evaluate and reflect</b></p>
+<p class="step">• $66 is close to my $60 estimate</p>
+<p class="step">• Everyone has fish and a drink</p></div>
+<div class="stp"><p class="step"><b>4 Communicate &amp; report</b></p>
+<p class="step">A fish and chips dinner for our family of 4 costs about $66.</p></div>
 </div>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans" style="font-size:30px;margin:6px 0 0;padding-top:10px;">Buy 9 boxes for $378</p>
 </div>
-<div class="yt">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Now you try 3</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">Laundry floor: 2.1 m × 1.8 m. Tiles: 30 cm × 30 cm, sold in boxes of 10 for $38. Add 10% extra. What will the tiles cost?</p>
-<p class="yt-ans">Answer: 210 ÷ 30 = 7, 180 ÷ 30 = 6, 7 × 6 = 42 tiles; + 10% = 46.2, so 47 tiles; 5 boxes (50 tiles); 5 × $38 = $190. Act: estimate 5 × $40 = $200. Evaluate: $190 is close to $200. Communicate: Buy 5 boxes for $190.</p>
-<p class="hint">Use all four stages of the cycle.</p>
-</div>
-</div>
+<p class="nt" style="margin-top:18px">These prices are made up. You will use real ones.</p>
 </section>
-<section id="s1-we4" class="slide" data-n="7">
-<p class="eyebrow">Section 1 · Solving problems</p>
-<h2 style="font-size:58px;margin:0 0 22px;">Pay with overtime</h2>
-<div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Worked example 4</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">Sam works 38 hours at $24.50 an hour, plus 4 hours overtime at time and a half. What is Sam’s pay?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: Sam’s total pay</li><li>Normal pay: 38 hours × $24.50</li><li>Overtime: 4 hours at time and a half (× 1.5)</li><li>Total = normal pay + overtime pay</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: 40 × $25 = $1000, overtime about 4 × $40 = $160, so about $1160</p>
-<p class="step">38 × $24.50 = $931.00</p>
-<p class="step">$24.50 × 1.5 = $36.75 an hour</p>
-<p class="step">4 × $36.75 = $147.00</p>
-<p class="step">$931.00 + $147.00 = $1078.00</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $1078 is a bit under $1160, which makes sense: I rounded every number up</li><li>How can I double-check? Redo 38 × $24.50 on the calculator</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> Sam’s pay for the week is $1078.00.</p>
+<section id="l7-task" class="slide" data-n="9">
+<p class="eyebrow">L7 · 1C problem a (p. 7) · Research question</p>
+<h2>Your turn: your family’s order</h2>
+<div class="task">
+<div class="tq"><p class="q">Find a real menu near you. What would a fish and chips dinner cost for your family?</p><p class="q">Write the whole order as one BODMAS sum.</p><div class="ext"><h3>Extension</h3><p>Is a family pack cheaper? Write both orders as single BODMAS sums and find the saving per person.</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>How many people? What does each person want?</li><li>Which prices do you need?</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate with easy numbers first</li><li>Write one sum, then do one operation per line</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is it close to your estimate?</li><li>Does everyone have a meal?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: the total, and the shop you used</li></ul></div></div>
 </div>
-<p class="cue">Click or press → for the next step</p>
-<p class="ans" style="font-size:30px;margin:6px 0 0;padding-top:10px;">Sam’s pay: $1078.00</p>
-</div>
-<div class="yt">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Now you try 4</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">Jo works 35 hours at $22.80 an hour, plus 3 hours overtime at time and a half. What is Jo’s pay?</p>
-<p class="yt-ans">Answer: normal 35 × $22.80 = $798.00; overtime rate $22.80 × 1.5 = $34.20; 3 × $34.20 = $102.60; total $900.60. Act: estimate 35 × $23 = $805 plus about 3 × $34 = $102, so about $900. Evaluate: $900.60 is close. Communicate: Jo’s pay is $900.60.</p>
-<p class="hint">Use all four stages. Estimate in stage 2, then check against it in stage 3.</p>
-</div>
-</div>
-</section>
-<section id="s1-ps1" class="slide" data-n="8">
-<p class="eyebrow">Section 1 · Solving Problems 1.06 · Activity 1C</p>
-<h2 style="font-size:58px;margin:0 0 22px;">Problem-solving cycle: worked example</h2>
-<div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Worked example · problem a</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">How much would a fish and chip dinner cost for your family?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: total cost for a family of 4</li><li>Fish, chips and a drink for each person</li><li>Research real prices</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: 4 × $15 = $60</p>
-<p class="step">Research: fish $9.50, large chips $8, drink $3</p>
-<p class="step">4 × $9.50 = $38</p>
-<p class="step">2 × $8 = $16</p>
-<p class="step">4 × $3 = $12</p>
-<p class="step">$38 + $16 = $54</p>
-<p class="step">$54 + $12 = $66</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $66 is close to $60</li><li>Does my answer seem correct? Everyone has fish and a drink</li><li>What did I do well? What do I need to improve?</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> A fish and chip dinner for our family of 4 costs about $66.</p>
-</div>
-<p class="cue">Click or press → for the next step</p>
-<p class="ans" style="font-size:30px;margin:6px 0 0;padding-top:10px;">Estimate $60, answer $66</p>
-</div>
-<div class="yt">
-<p class="tag" style="font-size:28px;margin:0 0 10px;">Now you try</p>
-<p class="q" style="font-size:27px;margin:0 0 12px;">Choose problem b, c, d or e from the book (Solving Problems 1.06). Use all four stages of the cycle and write a sentence at the end.</p>
-<p class="yt-ans">Check: did you estimate first, research real numbers (prices, speeds, hours), compare your answer to your estimate, and write a full-sentence answer?</p>
-<p class="hint">Prices in the example are made up. Use real prices you research.</p>
-</div>
-</div>
-</section>
-<section id="s1-ps2" class="slide dark" data-n="9">
-<p class="eyebrow">Section 1 · Solving Problems 1.06 · Book Activity 1C · Practise the cycle</p>
-<h1 style="font-size:84px;">Eight problems, four stages</h1>
-<div class="row" style="margin-top:44px;">
-<div class="box rise" style="flex:1.3;"><h3>The problems</h3><ul style="padding-left:36px;"><li style="font-size:27px;margin-bottom:8px;"><b>a</b> Fish and chip dinner for your family</li><li style="font-size:27px;margin-bottom:8px;"><b>b</b> Dinner for you and 3 friends for $10</li><li style="font-size:27px;margin-bottom:8px;"><b>c</b> Saving for a car: how long, what changes?</li><li style="font-size:27px;margin-bottom:8px;"><b>d</b> A job with 3 four-hour shifts a week</li><li style="font-size:27px;margin-bottom:8px;"><b>e</b> Walking 10 km: how long, and when?</li><li style="font-size:27px;margin-bottom:8px;"><b>f</b> Spreadsheet budget: average and total formulae</li><li style="font-size:27px;margin-bottom:8px;"><b>g</b> Driving licence test: a flowchart</li><li style="font-size:27px;margin-bottom:8px;"><b>h</b> Timber brace: 1.5 m upright, 2 m across</li></ul></div>
-<div class="box rise d1"><h3>For each one, show</h3><ul style="padding-left:36px;"><li style="font-size:29px;"><b>1 Identify the maths:</b> in dot points: what to find, the information you have, the maths you will use</li><li style="font-size:29px;"><b>2 Act on and use maths:</b> estimate first, research real numbers, then calculate</li><li style="font-size:29px;"><b>3 Evaluate and reflect:</b> is the result close to your estimate? Does it seem correct? What did you do well? What can you improve?</li><li style="font-size:29px;"><b>4 Communicate &amp; report:</b> answer in a full sentence, with units</li></ul></div>
-</div>
-<p class="backlink"><a href="chapter-1-worksheet-1.html#part-e">Worksheet 1.1 Part E →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="yt-ans">Check: estimate first, real prices with the shop named, one operation per line, a full-sentence answer.</p>
 </section>
 <section id="s2-li" class="slide dark" data-n="10">
-<p class="eyebrow">Section 2 · Book pp. 10–11 · Activity 1E</p>
+<p class="eyebrow">Step Up revision · Book pp. 10–11 · Activity 1E</p>
 <h1>Addition and subtraction</h1>
 <div class="row" style="margin-top:56px;">
 <div class="box rise"><h3>Learning intention</h3><p>We are learning to add and subtract whole numbers, decimals, money, fractions and negative numbers.</p></div>
 <div class="box rise d1"><h3>Success criteria</h3><ul><li>I can line up the decimal points</li><li>I can add fractions with the same denominator</li><li>I can use negative numbers in real situations</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-2.html">Worksheet 1.2 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
 <section id="s2-we1" class="slide" data-n="11">
-<p class="eyebrow">Section 2 · Addition and subtraction</p>
+<p class="eyebrow">Step Up revision · Addition and subtraction</p>
 <h2>Adding and subtracting decimals</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">Calculate 12.5 + 3.75 + 108.2</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the total</li><li>Three decimals to add</li><li>Line up the decimal points and fill gaps with zeros</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: 10 + 5 + 110 = 125</p>
+<div class="we wk" style="--wfs:46px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">12.5 + 3.75 + 108.2</p>
 <div class="step"><table class="col"><tr><td class="op"></td><td>12.50</td></tr><tr><td class="op"></td><td>3.75</td></tr><tr><td class="op">+</td><td>108.20</td></tr><tr class="res"><td class="op"></td><td>124.45</td></tr></table></div>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 124.45 is close to 125</li><li>Did I perform the appropriate steps? Decimal points lined up</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 12.5 + 3.75 + 108.2 = 124.45.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">= 124.45</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
+<p class="tag">We do · Now you try 1</p>
 <p class="q">a) 7.4 + 26.85 + 0.9</p>
 <p class="q">b) 50.3 − 18.75</p>
-<p class="yt-ans">Answers: a) 7.40 + 26.85 + 0.90 = 35.15. b) 50.30 − 18.75 = 31.55. Estimate check: a) 7 + 27 + 1 = 35; b) 50 − 19 = 31.</p>
-<p class="hint">Set it out in columns with the decimal points lined up.</p>
+<p class="yt-ans">Answers: a) 7.40 + 26.85 + 0.90 = 35.15. b) 50.30 − 18.75 = 31.55.</p>
+<p class="youdo"><b>You do</b> 1E Q1 (p.&nbsp;11)</p>
 </div>
 </div>
 </section>
 <section id="s2-we2" class="slide" data-n="12">
-<p class="eyebrow">Section 2 · Addition and subtraction</p>
+<p class="eyebrow">Step Up revision · Addition and subtraction</p>
 <h2>Money and change</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
-<p class="q">You buy items for $14.95, $6.40 and $23.50, and pay with $50. How much change do you get?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the change from $50</li><li>Add the three prices first</li><li>Then take the total away from $50</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: $15 + $5 + $25 = $45, so about $5 change</p>
+<div class="we wk" style="--wfs:38px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">$14.95 + $6.40 + $23.50, paid with $50. How much change?</p>
 <div class="step"><table class="col"><tr><td class="op"></td><td>14.95</td></tr><tr><td class="op"></td><td>6.40</td></tr><tr><td class="op">+</td><td>23.50</td></tr><tr class="res"><td class="op"></td><td>44.85</td></tr></table></div>
 <div class="step"><table class="col"><tr><td class="op"></td><td>50.00</td></tr><tr><td class="op">−</td><td>44.85</td></tr><tr class="res"><td class="op"></td><td>5.15</td></tr></table></div>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $5.15 is close to $5</li><li>How can I double-check? $44.85 + $5.15 = $50.00</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> You get $5.15 change.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= $5.15</p>
+<p class="ans">$5.15 change</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
-<p class="q">You buy items for $8.75, $12.60 and $3.99, and pay with $40. How much change do you get?</p>
-<p class="yt-ans">Answer: total $25.34; change $40.00 − $25.34 = $14.66. Estimate: $9 + $13 + $4 = $26, change about $14.</p>
-<p class="hint">Estimate first, then check your answer is close.</p>
+<p class="tag">We do · Now you try 2</p>
+<p class="q">$8.75 + $12.60 + $3.99, paid with $40. How much change?</p>
+<p class="yt-ans">Answer: total $25.34; change $40.00 − $25.34 = $14.66.</p>
+<p class="youdo"><b>You do</b> 1E Q2 (p.&nbsp;11)</p>
 </div>
 </div>
 </section>
 <section id="s2-we3" class="slide" data-n="13">
-<p class="eyebrow">Section 2 · Addition and subtraction</p>
-<h2>Adding fractions</h2>
+<p class="eyebrow">Step Up revision · Addition and subtraction</p>
+<h2>Adding fractions: same denominator</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 3</p>
+<div class="we wk" style="--wfs:34px">
+<p class="tag">I do · Worked example 3</p>
 <p class="q">a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> &nbsp;&nbsp; b) 2 <span class="fr"><span>1</span><span>4</span></span> + 1 <span class="fr"><span>3</span><span>4</span></span></p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: each total</li><li>Same bottom number (denominator), so add the tops</li><li>Change improper fractions to mixed numbers</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: a) <span class="fr"><span>3</span><span>8</span></span> is under a half and <span class="fr"><span>7</span><span>8</span></span> is nearly 1, so a bit over 1  b) about 2 + 2 = 4</p>
-<p class="step">a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> = <span class="fr"><span>10</span><span>8</span></span></p>
-<p class="step"><span class="fr"><span>10</span><span>8</span></span> = 1 <span class="fr"><span>2</span><span>8</span></span></p>
-<p class="step">1 <span class="fr"><span>2</span><span>8</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span></p>
-<p class="step">b) wholes: 2 + 1 = 3</p>
-<p class="step">parts: <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>3</span><span>4</span></span> = <span class="fr"><span>4</span><span>4</span></span> = 1</p>
-<p class="step">3 + 1 = 4</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) 1 <span class="fr"><span>1</span><span>4</span></span> is a bit over 1  b) 4 matches</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>7</span><span>8</span></span> = 1 <span class="fr"><span>1</span><span>4</span></span>  b) 2 <span class="fr"><span>1</span><span>4</span></span> + 1 <span class="fr"><span>3</span><span>4</span></span> = 4.</p>
-</div>
+<p class="step">a) = <span class="fr"><span>10</span><span>8</span></span></p>
+<p class="step">= 1 <span class="fr"><span>2</span><span>8</span></span></p>
+<p class="step">= 1 <span class="fr"><span>1</span><span>4</span></span></p>
+<p class="step">b) = 3 + <span class="fr"><span>1</span><span>4</span></span> + <span class="fr"><span>3</span><span>4</span></span></p>
+<p class="step">= 3 + <span class="fr"><span>4</span><span>4</span></span></p>
+<p class="step">= 4</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">a) 1 <span class="fr"><span>1</span><span>4</span></span> &nbsp;&nbsp; b) 4</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 3</p>
+<p class="tag">We do · Now you try 3</p>
 <p class="q">a) <span class="fr"><span>5</span><span>6</span></span> + <span class="fr"><span>4</span><span>6</span></span></p>
 <p class="q">b) 3 <span class="fr"><span>2</span><span>5</span></span> + 1 <span class="fr"><span>4</span><span>5</span></span></p>
 <p class="q">c) <span class="fr"><span>7</span><span>10</span></span> − <span class="fr"><span>3</span><span>10</span></span></p>
-<p class="yt-ans">Answers: a) <span class="fr"><span>9</span><span>6</span></span> = 1 <span class="fr"><span>3</span><span>6</span></span> = 1 <span class="fr"><span>1</span><span>2</span></span>. b) wholes 4, parts <span class="fr"><span>6</span><span>5</span></span> = 1 <span class="fr"><span>1</span><span>5</span></span>, total 5 <span class="fr"><span>1</span><span>5</span></span>. c) <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>2</span><span>5</span></span>.</p>
-<p class="hint">Simplify your answer where you can.</p>
+<p class="yt-ans">Answers: a) <span class="fr"><span>9</span><span>6</span></span> = 1 <span class="fr"><span>1</span><span>2</span></span>. b) 4 + <span class="fr"><span>6</span><span>5</span></span> = 5 <span class="fr"><span>1</span><span>5</span></span>. c) <span class="fr"><span>4</span><span>10</span></span> = <span class="fr"><span>2</span><span>5</span></span>.</p>
+<p class="youdo"><b>You do</b> Examples on p. 11</p>
 </div>
 </div>
 </section>
 <section id="s2-we4" class="slide" data-n="14">
-<p class="eyebrow">Section 2 · Addition and subtraction</p>
+<p class="eyebrow">Step Up revision · Addition and subtraction</p>
 <h2>Negative numbers</h2>
 <div class="pair">
-<div class="we" style="--fs:23px">
-<p class="tag">Worked example 4</p>
-<p class="q">a) At 6 am it is −4 °C. By noon it is 11 degrees warmer. What is the temperature?</p>
-<p class="q">b) Your bank balance is −$35. You deposit $120, then spend $64. What is your balance?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) the noon temperature b) the final balance</li><li>Going up or depositing means +</li><li>Spending means −</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: a) −5 + 10 = 5  b) −40 + 120 = 80, then 80 − 60 = 20</p>
-<p class="step">a) −4 + 11: up 4 to 0, then 7 more = 7</p>
-<p class="step">b) −35 + 120 is the same as 120 − 35</p>
-<div class="step"><table class="col"><tr><td class="op"></td><td>120</td></tr><tr><td class="op">−</td><td>35</td></tr><tr class="res"><td class="op"></td><td>85</td></tr></table></div>
-<div class="step"><table class="col"><tr><td class="op"></td><td>85</td></tr><tr><td class="op">−</td><td>64</td></tr><tr class="res"><td class="op"></td><td>21</td></tr></table></div>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) 7 is close to 5  b) 21 is close to 20</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) It is 7 °C at noon.  b) The balance is $21.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 4</p>
+<p class="q">Your balance is −$35. You deposit $120, then spend $64. What is your balance?</p>
+<p class="step">−35 + 120 − 64</p>
+<p class="step">= 85 − 64</p>
+<p class="step">= 21</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 7 °C &nbsp;&nbsp; b) $21</p>
+<p class="ans">$21</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 4</p>
+<p class="tag">We do · Now you try 4</p>
 <p class="q">a) At 9 pm it is 3 °C. Overnight it falls 9 degrees. What is the temperature?</p>
-<p class="q">b) Your bank balance is −$18. You deposit $75, then spend $40. What is your balance?</p>
-<p class="yt-ans">Answers: a) 3 − 9 = −6 °C. b) −18 + 75 = 57, then 57 − 40 = $17.</p>
-<p class="hint">Draw a number line if it helps.</p>
+<p class="q">b) Your balance is −$18. You deposit $75, then spend $40. What is your balance?</p>
+<p class="yt-ans">Answers: a) 3 − 9 = −6 °C. b) −18 + 75 − 40 = 57 − 40 = $17.</p>
+<p class="youdo"><b>You do</b> Finish 1E Q1 and Q2 (p.&nbsp;11)</p>
 </div>
 </div>
 </section>
 <section id="s3-li" class="slide dark" data-n="15">
-<p class="eyebrow">Section 3 · Book pp. 12–15 · Activities 1F, 1G</p>
+<p class="eyebrow">Step Up revision · Book pp. 12–15 · Activities 1F, 1G</p>
 <h1>Multiplying and dividing</h1>
 <div class="row" style="margin-top:56px;">
 <div class="box rise"><h3>Learning intention</h3><p>We are learning to multiply and divide whole numbers, decimals, money and negative numbers.</p></div>
 <div class="box rise d1"><h3>Success criteria</h3><ul><li>I can use a written method to multiply</li><li>I can multiply and divide money</li><li>I can decide whether to round a remainder up or down</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-3.html">Worksheet 1.3 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
 <section id="s3-we1" class="slide" data-n="16">
-<p class="eyebrow">Section 3 · Multiplication and division</p>
+<p class="eyebrow">Step Up revision · Multiplication and division</p>
 <h2>Multiplying larger numbers</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">Calculate 38 × 24</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: 38 × 24 without a calculator</li><li>Split 24 into 20 + 4</li><li>Multiply each part, then add</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: 40 × 25 = 1000</p>
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">38 × 24</p>
 <p class="step">38 × 20 = 760</p>
 <p class="step">38 × 4 = 152</p>
 <div class="step"><table class="col"><tr><td class="op"></td><td>760</td></tr><tr><td class="op">+</td><td>152</td></tr><tr class="res"><td class="op"></td><td>912</td></tr></table></div>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 912 is a bit under 1000, which makes sense: I rounded both numbers up</li><li>How can I double-check? Use a calculator</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 38 × 24 = 912.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">= 912</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
+<p class="tag">We do · Now you try 1</p>
 <p class="q">a) 53 × 8</p>
 <p class="q">b) 47 × 26</p>
 <p class="q">c) How many minutes are in 15 hours?</p>
-<p class="yt-ans">Answers: a) 50 × 8 + 3 × 8 = 400 + 24 = 424. b) 47 × 20 = 940, 47 × 6 = 282, total 1222. c) 15 × 60 = 900 minutes.</p>
-<p class="hint">Split the second number, then add the parts.</p>
+<p class="yt-ans">Answers: a) 400 + 24 = 424. b) 940 + 282 = 1222. c) 15 × 60 = 900 minutes.</p>
+<p class="youdo"><b>You do</b> 1F a–h, m–p (p.&nbsp;13) and 1D Q1 q (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
 <section id="s3-we2" class="slide" data-n="17">
-<p class="eyebrow">Section 3 · Multiplication and division</p>
+<p class="eyebrow">Step Up revision · Multiplication and division</p>
 <h2>Multiplying money</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
+<div class="we wk" style="--wfs:36px">
+<p class="tag">I do · Worked example 2</p>
 <p class="q">a) 6 coffees at $4.80 each</p>
 <p class="q">b) 2.5 kg of chicken at $12.40 per kg</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: each total cost</li><li>a) split $4.80 into $4 + $0.80</li><li>b) split 2.5 into 2 + 0.5</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: a) 6 × $5 = $30  b) 2.5 × $12 = $30</p>
-<p class="step">a) 6 × $4 = $24</p>
-<p class="step">6 × $0.80 = $4.80</p>
-<p class="step">$24 + $4.80 = $28.80</p>
-<p class="step">b) 2 × $12.40 = $24.80</p>
-<p class="step">0.5 × $12.40 = $6.20</p>
-<p class="step">$24.80 + $6.20 = $31.00</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) $28.80 is a bit under $30: I rounded up  b) $31.00 is close to $30</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) 6 coffees cost $28.80.  b) The chicken costs $31.00.</p>
-</div>
+<p class="step">a) 6 × 4 = 24</p>
+<p class="step">6 × 0.80 = 4.80</p>
+<p class="step">24 + 4.80 = 28.80</p>
+<p class="step">b) 2 × 12.40 = 24.80</p>
+<p class="step">0.5 × 12.40 = 6.20</p>
+<p class="step">24.80 + 6.20 = 31</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">a) $28.80 &nbsp;&nbsp; b) $31.00</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
+<p class="tag">We do · Now you try 2</p>
 <p class="q">a) 8 pies at $5.60 each</p>
 <p class="q">b) 1.5 kg of steak at $18.90 per kg</p>
-<p class="yt-ans">Answers: a) 8 × $5 = $40, 8 × $0.60 = $4.80, total $44.80. b) $18.90 + half of $18.90 ($9.45) = $28.35.</p>
-<p class="hint">Split the number into easy parts, then add.</p>
+<p class="yt-ans">Answers: a) $40 + $4.80 = $44.80. b) $18.90 + $9.45 = $28.35.</p>
+<p class="youdo"><b>You do</b> 1F j, l (p.&nbsp;13)</p>
 </div>
 </div>
 </section>
 <section id="s3-we3" class="slide" data-n="18">
-<p class="eyebrow">Section 3 · Multiplication and division</p>
+<p class="eyebrow">Step Up revision · Multiplication and division</p>
 <h2>Division with a remainder</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 3</p>
-<p class="q">a) Rows hold 6 seats. How many rows do 158 people need?</p>
-<p class="q">b) How many full cartons of 6 can you fill with 158 eggs?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) rows needed b) full cartons</li><li>Divide 158 by 6</li><li>Decide: round up or round down?</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: 150 ÷ 6 = 25, so about 26</p>
+<div class="we wk" style="--wfs:38px">
+<p class="tag">I do · Worked example 3</p>
+<p class="q">158 people. Each row has 6 seats. How many rows?</p>
 <p class="step">158 ÷ 6 = 26 remainder 2</p>
-<p class="step">Check: 26 × 6 = 156, and 156 + 2 = 158</p>
-<p class="step">a) 2 people left over need a row: 26 + 1 = 27</p>
-<p class="step">b) 2 eggs can’t fill a carton: 26</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 26 is close to 25</li><li>Does my answer seem correct? Nobody stands, and every carton is full</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) 158 people need 27 rows.  b) 158 eggs fill 26 cartons.</p>
-</div>
+<p class="step">26 × 6 = 156 people have seats</p>
+<p class="step">2 people still need a row</p>
+<p class="step">26 + 1 = 27</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 27 rows &nbsp;&nbsp; b) 26 cartons</p>
+<p class="ans">27 rows</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 3</p>
+<p class="tag">We do · Now you try 3</p>
 <p class="q">a) Minibuses seat 8. How many minibuses do 213 people need?</p>
 <p class="q">b) How many full packs of 8 can you make from 213 bottles?</p>
-<p class="yt-ans">Answers: 213 ÷ 8 = 26 remainder 5. a) 27 minibuses (round up so no one is left behind). b) 26 full packs (round down; 5 bottles are left over).</p>
-<p class="hint">Find the remainder, then decide: round up or down?</p>
+<p class="yt-ans">Answers: 213 ÷ 8 = 26 remainder 5. a) 27 minibuses (round up). b) 26 full packs (round down).</p>
+<p class="youdo"><b>You do</b> 1G a–j, l, m and o–t (p.&nbsp;15)</p>
 </div>
 </div>
 </section>
 <section id="s3-we4" class="slide" data-n="19">
-<p class="eyebrow">Section 3 · Multiplication and division</p>
+<p class="eyebrow">Step Up revision · Multiplication and division</p>
 <h2>Multiplying and dividing negatives</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 4</p>
+<div class="we wk" style="--wfs:38px">
+<p class="tag">I do · Worked example 4</p>
 <p class="q">a) −6 × 4 &nbsp;&nbsp; b) −30 ÷ −5 &nbsp;&nbsp; c) 9 × −3</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: each answer</li><li>Same signs give a positive answer</li><li>Different signs give a negative answer</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate the size first, then decide the sign</p>
-<p class="step">a) 6 × 4 = 24, different signs, so −24</p>
-<p class="step">b) 30 ÷ 5 = 6, same signs, so +6</p>
-<p class="step">c) 9 × 3 = 27, different signs, so −27</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Did I apply the correct tools? Check each sign with the rule</li><li>How can I double-check? Use the (−) key on a calculator</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) −6 × 4 = −24  b) −30 ÷ −5 = 6  c) 9 × −3 = −27.</p>
-</div>
+<p class="step">a) different signs: negative</p>
+<p class="step">−6 × 4 = −24</p>
+<p class="step">b) same signs: positive</p>
+<p class="step">−30 ÷ −5 = 6</p>
+<p class="step">c) different signs: negative</p>
+<p class="step">9 × −3 = −27</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">a) −24 &nbsp;&nbsp; b) 6 &nbsp;&nbsp; c) −27</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 4</p>
+<p class="tag">We do · Now you try 4</p>
 <p class="q">a) −7 × 3</p>
 <p class="q">b) −48 ÷ −6</p>
 <p class="q">c) 54 ÷ −9</p>
 <p class="q">d) −5 × −8</p>
 <p class="yt-ans">Answers: a) −21. b) 8. c) −6. d) 40.</p>
-<p class="hint">Work out the number first, then the sign.</p>
+<p class="youdo"><b>You do</b> 1F i, k (p.&nbsp;13) and 1G k, n (p.&nbsp;15)</p>
 </div>
 </div>
 </section>
 <section id="s4-li" class="slide dark" data-n="20">
-<p class="eyebrow">Section 4 · Book pp. 16–19 · Activities 1H, 1I, 1J</p>
+<p class="eyebrow">L8 to L10 · Book pp. 16–19 · Activities 1H, 1I, 1J</p>
 <h1>Fractions and ratios</h1>
 <div class="row" style="margin-top:56px;">
-<div class="box rise"><h3>Learning intention</h3><p>We are learning to convert between fractions and decimals, and to use fractions, ratios and rates in real situations.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can change fractions to decimals and back</li><li>I can find a fraction of an amount</li><li>I can share an amount in a ratio and work out a rate</li></ul></div>
+<div class="box rise"><h3>Learning intention</h3><p>We are learning to calculate with fractions and decimals, and to use ratios and rates in real situations.</p></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can change fractions to decimals and back</li><li>I can add, multiply and divide fractions</li><li>I can write a ratio as a percentage</li><li>I can work out a rate with its units</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-4.html">Worksheet 1.4 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
 <section id="s4-we1" class="slide" data-n="21">
-<p class="eyebrow">Section 4 · Fractions, decimals and ratios</p>
+<p class="eyebrow">L8 · Fractions and decimals</p>
 <h2>Fractions to decimals and back</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">a) <span class="fr"><span>3</span><span>4</span></span> &nbsp;&nbsp; b) <span class="fr"><span>7</span><span>5</span></span> as decimals &nbsp;&nbsp; c) 0.35 as a fraction</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) and b) as decimals, c) as a fraction</li><li>Fraction to decimal: divide top by bottom</li><li>Decimal to fraction: use place value, then simplify</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: a) between 0.5 and 1  b) a bit more than 1  c) a bit over a third</p>
-<p class="step">a) 3 ÷ 4 = 0.75</p>
-<p class="step">b) 7 ÷ 5 = 1.4</p>
-<p class="step">c) 0.35 = <span class="fr"><span>35</span><span>100</span></span></p>
-<p class="step"><span class="fr"><span>35</span><span>100</span></span> = <span class="fr"><span>7</span><span>20</span></span></p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? Yes, all three</li><li>How can I double-check? 7 ÷ 20 = 0.35</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) <span class="fr"><span>3</span><span>4</span></span> = 0.75  b) <span class="fr"><span>7</span><span>5</span></span> = 1.4  c) 0.35 = <span class="fr"><span>7</span><span>20</span></span>.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">a) <span class="fr"><span>7</span><span>5</span></span> as a decimal &nbsp;&nbsp; b) 0.35 as a fraction</p>
+<p class="step">a) 7 ÷ 5 = 1.4</p>
+<p class="step">b) 0.35 = <span class="fr"><span>35</span><span>100</span></span></p>
+<p class="step">= <span class="fr"><span>7</span><span>20</span></span></p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 0.75 &nbsp;&nbsp; b) 1.4 &nbsp;&nbsp; c) <span class="fr"><span>7</span><span>20</span></span></p>
+<p class="ans">a) 1.4 &nbsp;&nbsp; b) <span class="fr"><span>7</span><span>20</span></span></p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
-<p class="q">Write as decimals: a) <span class="fr"><span>5</span><span>8</span></span> &nbsp;&nbsp; b) <span class="fr"><span>9</span><span>4</span></span></p>
-<p class="q">Write as fractions: c) 0.8 &nbsp;&nbsp; d) 0.45</p>
-<p class="yt-ans">Answers: a) 5 ÷ 8 = 0.625. b) 9 ÷ 4 = 2.25. c) <span class="fr"><span>8</span><span>10</span></span> = <span class="fr"><span>4</span><span>5</span></span>. d) <span class="fr"><span>45</span><span>100</span></span> = <span class="fr"><span>9</span><span>20</span></span>.</p>
-<p class="hint">Simplify fractions as far as you can.</p>
+<p class="tag">We do · Now you try 1</p>
+<p class="q">As decimals: a) <span class="fr"><span>5</span><span>8</span></span> &nbsp;&nbsp; b) <span class="fr"><span>9</span><span>4</span></span></p>
+<p class="q">As fractions: c) 0.8 &nbsp;&nbsp; d) 0.45</p>
+<p class="yt-ans">Answers: a) 0.625. b) 2.25. c) <span class="fr"><span>8</span><span>10</span></span> = <span class="fr"><span>4</span><span>5</span></span>. d) <span class="fr"><span>45</span><span>100</span></span> = <span class="fr"><span>9</span><span>20</span></span>.</p>
+<p class="youdo"><b>You do</b> 1H (p.&nbsp;16) and 1D Q1 a (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
 <section id="s4-we2" class="slide" data-n="22">
-<p class="eyebrow">Section 4 · Fractions, decimals and ratios</p>
-<h2>Fraction of an amount</h2>
+<p class="eyebrow">L8 · Fractions and decimals</p>
+<h2>Adding fractions: different denominators</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
-<p class="q">a) You spend <span class="fr"><span>2</span><span>3</span></span> of your $360 pay on rent. How much is rent?</p>
-<p class="q">b) Calculate <span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>2</span><span>5</span></span></p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) rent b) the product</li><li>a) fraction of an amount: divide by the bottom, multiply by the top</li><li>b) multiply tops, multiply bottoms, then simplify</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: a) <span class="fr"><span>2</span><span>3</span></span> is more than half, so more than $180  b) under <span class="fr"><span>1</span><span>2</span></span></p>
-<p class="step">a) $360 ÷ 3 = $120</p>
-<p class="step">$120 × 2 = $240</p>
-<p class="step">b) 3 × 2 = 6</p>
-<p class="step">4 × 5 = 20</p>
-<p class="step"><span class="fr"><span>6</span><span>20</span></span> = <span class="fr"><span>3</span><span>10</span></span></p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) $240 is more than $180  b) <span class="fr"><span>3</span><span>10</span></span> is under <span class="fr"><span>1</span><span>2</span></span></li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) Rent is $240.  b) <span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>2</span><span>5</span></span> = <span class="fr"><span>3</span><span>10</span></span>.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q"><span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>1</span><span>4</span></span></p>
+<p class="step">= <span class="fr"><span>4</span><span>8</span></span> + <span class="fr"><span>3</span><span>8</span></span> + <span class="fr"><span>2</span><span>8</span></span></p>
+<p class="step">= <span class="fr"><span>9</span><span>8</span></span></p>
+<p class="step">= 1 <span class="fr"><span>1</span><span>8</span></span></p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) $240 &nbsp;&nbsp; b) <span class="fr"><span>3</span><span>10</span></span></p>
+<p class="ans">= 1 <span class="fr"><span>1</span><span>8</span></span></p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
-<p class="q">a) You save <span class="fr"><span>3</span><span>5</span></span> of your $450 pay. How much do you save?</p>
-<p class="q">b) Calculate <span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>3</span><span>8</span></span></p>
-<p class="yt-ans">Answers: a) $450 ÷ 5 = $90, × 3 = $270. b) <span class="fr"><span>6</span><span>24</span></span> = <span class="fr"><span>1</span><span>4</span></span>.</p>
-<p class="hint">Divide by the bottom, multiply by the top.</p>
+<p class="tag">We do · Now you try 2</p>
+<p class="q">a) <span class="fr"><span>1</span><span>3</span></span> + <span class="fr"><span>1</span><span>6</span></span></p>
+<p class="q">b) <span class="fr"><span>3</span><span>4</span></span> + <span class="fr"><span>1</span><span>2</span></span> − <span class="fr"><span>3</span><span>8</span></span></p>
+<p class="yt-ans">Answers: a) <span class="fr"><span>2</span><span>6</span></span> + <span class="fr"><span>1</span><span>6</span></span> = <span class="fr"><span>3</span><span>6</span></span> = <span class="fr"><span>1</span><span>2</span></span>. b) <span class="fr"><span>6</span><span>8</span></span> + <span class="fr"><span>4</span><span>8</span></span> − <span class="fr"><span>3</span><span>8</span></span> = <span class="fr"><span>7</span><span>8</span></span>.</p>
+<p class="youdo"><b>You do</b> 1I a (p.&nbsp;17) and 1D Q1 j (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
 <section id="s4-we3" class="slide" data-n="23">
-<p class="eyebrow">Section 4 · Fractions, decimals and ratios</p>
-<h2>Sharing in a ratio</h2>
+<p class="eyebrow">L8 · Fractions and decimals</p>
+<h2>Multiplying fractions</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 3</p>
-<p class="q">Concrete is mixed 1 cement : 2 sand : 3 gravel. How much of each is in a 60 kg mix?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: kg of cement, sand and gravel</li><li>Ratio 1 : 2 : 3 in a 60 kg mix</li><li>Total parts, then the size of one part</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: gravel is 3 of the 6 parts, so half of 60 kg = 30 kg</p>
-<p class="step">Total parts: 1 + 2 + 3 = 6</p>
-<p class="step">One part: 60 kg ÷ 6 = 10 kg</p>
-<p class="step">Cement: 1 × 10 = 10 kg</p>
-<p class="step">Sand: 2 × 10 = 20 kg</p>
-<p class="step">Gravel: 3 × 10 = 30 kg</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? Gravel is 30 kg</li><li>How can I double-check? 10 + 20 + 30 = 60 kg</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> The mix has 10 kg cement, 20 kg sand and 30 kg gravel.</p>
-</div>
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 3</p>
+<p class="q">a) <span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>2</span><span>5</span></span> &nbsp;&nbsp; b) <span class="fr"><span>2</span><span>3</span></span> of $360</p>
+<p class="step">a) = <span class="fr"><span>6</span><span>20</span></span></p>
+<p class="step">= <span class="fr"><span>3</span><span>10</span></span></p>
+<p class="step">b) 360 ÷ 3 = 120</p>
+<p class="step">120 × 2 = 240</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">10 kg cement, 20 kg sand, 30 kg gravel</p>
+<p class="ans">a) <span class="fr"><span>3</span><span>10</span></span> &nbsp;&nbsp; b) $240</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 3</p>
-<p class="q">a) Mortar is mixed 1 cement : 4 sand. How much of each is in a 75 kg mix?</p>
-<p class="q">b) Cordial is mixed 1 cordial : 4 water. How much of each goes in a 2 L (2000 mL) jug?</p>
-<p class="yt-ans">Answers: a) 5 parts, one part = 15 kg: 15 kg cement, 60 kg sand. b) 5 parts, one part = 400 mL: 400 mL cordial, 1600 mL water.</p>
-<p class="hint">Add the parts, find one part, then multiply.</p>
+<p class="tag">We do · Now you try 3</p>
+<p class="q">a) <span class="fr"><span>2</span><span>3</span></span> × <span class="fr"><span>3</span><span>8</span></span></p>
+<p class="q">b) <span class="fr"><span>3</span><span>5</span></span> of $450</p>
+<p class="yt-ans">Answers: a) <span class="fr"><span>6</span><span>24</span></span> = <span class="fr"><span>1</span><span>4</span></span>. b) $450 ÷ 5 = $90, $90 × 3 = $270.</p>
+<p class="youdo"><b>You do</b> 1I b, c, d, f (p.&nbsp;17) and 1D Q1 i (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
 <section id="s4-we4" class="slide" data-n="24">
-<p class="eyebrow">Section 4 · Fractions, decimals and ratios</p>
-<h2>Rates</h2>
+<p class="eyebrow">L8 · Fractions and decimals</p>
+<h2>Dividing fractions</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 4</p>
-<p class="q">a) You drive 270 km in 3 hours. What is your average speed?</p>
-<p class="q">b) You earn $186 for 7.5 hours. What is your hourly rate?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) speed in km/h b) pay per hour</li><li>Rate = amount ÷ time</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate with easy numbers: a) 300 ÷ 3 = 100  b) $200 ÷ 8 = $25</p>
-<p class="step">a) 270 ÷ 3 = 90</p>
-<p class="step">b) 186 ÷ 7.5 = 24.80</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) 90 is a bit under 100: I rounded up  b) $24.80 is close to $25</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) The average speed is 90 km/h.  b) The rate is $24.80 per hour.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 4</p>
+<p class="q"><span class="fr"><span>3</span><span>4</span></span> ÷ <span class="fr"><span>2</span><span>3</span></span></p>
+<p class="step">= <span class="fr"><span>3</span><span>4</span></span> × <span class="fr"><span>3</span><span>2</span></span></p>
+<p class="step">= <span class="fr"><span>9</span><span>8</span></span></p>
+<p class="step">= 1 <span class="fr"><span>1</span><span>8</span></span></p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 90 km/h &nbsp;&nbsp; b) $24.80 per hour</p>
+<p class="ans">= 1 <span class="fr"><span>1</span><span>8</span></span></p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 4</p>
-<p class="q">a) You drive 156 km in 2 hours. What is your average speed?</p>
-<p class="q">b) You earn $243.60 for 8.4 hours. What is your hourly rate?</p>
-<p class="q">c) A car uses 45 L of fuel to travel 600 km. How many litres per 100 km?</p>
-<p class="yt-ans">Answers: a) 156 ÷ 2 = 78 km/h. b) 243.60 ÷ 8.4 = $29.00 per hour. c) 600 km is 6 lots of 100 km, so 45 ÷ 6 = 7.5 L per 100 km.</p>
-<p class="hint">Always write the units with your answer.</p>
+<p class="tag">We do · Now you try 4</p>
+<p class="q">a) <span class="fr"><span>1</span><span>2</span></span> ÷ <span class="fr"><span>3</span><span>4</span></span></p>
+<p class="q">b) <span class="fr"><span>5</span><span>6</span></span> ÷ <span class="fr"><span>1</span><span>3</span></span></p>
+<p class="yt-ans">Answers: a) <span class="fr"><span>1</span><span>2</span></span> × <span class="fr"><span>4</span><span>3</span></span> = <span class="fr"><span>4</span><span>6</span></span> = <span class="fr"><span>2</span><span>3</span></span>. b) <span class="fr"><span>5</span><span>6</span></span> × <span class="fr"><span>3</span><span>1</span></span> = <span class="fr"><span>15</span><span>6</span></span> = 2 <span class="fr"><span>1</span><span>2</span></span>.</p>
+<p class="youdo"><b>You do</b> 1I e, g, h (p.&nbsp;17)</p>
 </div>
 </div>
 </section>
-<section id="s5-li" class="slide dark" data-n="25">
-<p class="eyebrow">Section 5 · Book pp. 20–23 · Activities 1K, 1L</p>
+<section id="l8-task" class="slide" data-n="25">
+<p class="eyebrow">L8 · 1C problem b (p. 7) · Research question</p>
+<h2>Dinner for 4 with $10</h2>
+<div class="task">
+<div class="tq"><p class="q">What would you cook for you and 3 friends with only $10?</p><p class="q">Use real supermarket prices. If you only use part of a packet, cost that fraction of it.</p><div class="ext"><h3>Extension</h3><p>Scale your meal to feed 10. Which packets won’t split evenly, and what does it really cost at the checkout?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>What is the meal? List every ingredient</li><li>What fraction of each packet will you use?</li><li>We have: $10 for 4 people</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate: about $2.50 each</li><li>Cost of each ingredient = fraction × packet price</li><li>Add them up, then ÷ 4 for the cost per serve</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is the total under $10?</li><li>Is it enough food for 4 people?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: the meal, the total and the cost per serve</li></ul></div></div>
+</div>
+<p class="yt-ans">Check: fractions of packets costed correctly, total $10 or less, and at the checkout you pay for whole packets.</p>
+</section>
+<section id="s4-we5" class="slide" data-n="26">
+<p class="eyebrow">L9 · Ratios and rates</p>
+<h2>Ratios and percentages</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">$3 out of every $8 goes on food. Write this as a ratio, a fraction and a percentage.</p>
+<p class="step">Ratio: 3 : 8</p>
+<p class="step">Fraction: <span class="fr"><span>3</span><span>8</span></span></p>
+<p class="step">3 ÷ 8 = 0.375</p>
+<p class="step">0.375 × 100 = 37.5</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">3 : 8 = <span class="fr"><span>3</span><span>8</span></span> = 37.5%</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 1</p>
+<p class="q">Write each as a ratio and a percentage:</p>
+<p class="q">a) one in five customers</p>
+<p class="q">b) $9 out of every $12</p>
+<p class="yt-ans">Answers: a) 1 : 5, <span class="fr"><span>1</span><span>5</span></span> = 20%. b) 9 : 12 = 3 : 4, <span class="fr"><span>3</span><span>4</span></span> = 75%.</p>
+<p class="youdo"><b>You do</b> 1J Q1 and Q2 (p.&nbsp;19)</p>
+</div>
+</div>
+</section>
+<section id="s4-we6" class="slide" data-n="27">
+<p class="eyebrow">L9 · Ratios and rates</p>
+<h2>Sharing in a ratio</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:38px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">Concrete is 1 cement : 2 sand : 3 gravel. How much of each is in a 60 kg mix?</p>
+<p class="step">1 + 2 + 3 = 6 parts</p>
+<p class="step">60 ÷ 6 = 10 kg in one part</p>
+<p class="step">Cement: 1 × 10 = 10 kg</p>
+<p class="step">Sand: 2 × 10 = 20 kg</p>
+<p class="step">Gravel: 3 × 10 = 30 kg</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">10 kg, 20 kg, 30 kg</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 2</p>
+<p class="q">a) Mortar is 1 cement : 4 sand. How much of each is in a 75 kg mix?</p>
+<p class="q">b) Will a 4 : 1 drawing be bigger or smaller than the real object?</p>
+<p class="yt-ans">Answers: a) one part = 15 kg: 15 kg cement, 60 kg sand. b) Bigger: 4 on the drawing for every 1 in real life.</p>
+<p class="youdo"><b>You do</b> Example 3 (p.&nbsp;18) and 1D Q1 r (p.&nbsp;9)</p>
+</div>
+</div>
+</section>
+<section id="s4-we7" class="slide" data-n="28">
+<p class="eyebrow">L9 · Ratios and rates</p>
+<h2>Rates</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 3</p>
+<p class="q">a) 270 km in 3 hours. What speed?</p>
+<p class="q">b) 150 km at 60 km/h. How long?</p>
+<p class="step">a) 270 ÷ 3 = 90</p>
+<p class="step">90 km/h</p>
+<p class="step">b) 150 ÷ 60 = 2.5</p>
+<p class="step">2.5 hours</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">a) 90 km/h &nbsp;&nbsp; b) 2.5 hours</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 3</p>
+<p class="q">a) You earn $243.60 for 8.4 hours. What is the hourly rate?</p>
+<p class="q">b) A car uses 45 L to travel 600 km. How many litres per 100 km?</p>
+<p class="yt-ans">Answers: a) 243.60 ÷ 8.4 = $29.00 per hour. b) 600 km is 6 lots of 100 km, and 45 ÷ 6 = 7.5 L per 100 km.</p>
+<p class="youdo"><b>You do</b> 1J Q3 (p.&nbsp;19) and 1D Q1 m, n, o (p.&nbsp;9)</p>
+</div>
+</div>
+</section>
+<section id="l9-task" class="slide" data-n="29">
+<p class="eyebrow">L9 · 1C problem e (p. 7) · Fermi problem</p>
+<h2>How long would it take you to walk 10 km?</h2>
+<div class="task">
+<div class="tq"><p class="q">No searching yet. Time yourself walking 20 m, then scale it up.</p><p class="q">When would you ever need to walk that far?</p><div class="ext"><h3>Extension</h3><p>A marathon is 42.195 km. What average speed finishes it in 5 hours, in km/h and in m/s?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>Find: the time to walk 10 km</li><li>10 km = 10,000 m</li><li>We need: your time for 20 m</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate first: 1 hour? 2 hours? 5 hours?</li><li>How many lots of 20 m are in 10,000 m?</li><li>Change seconds to minutes, then to hours</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is it close to your estimate?</li><li>Would you slow down? Check a real 10 km route on a map app</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: your time in hours and minutes, and your speed in km/h</li></ul></div></div>
+</div>
+<p class="yt-ans">Answers: 10,000 ÷ 20 = 500 lots. At 18 seconds per 20 m: 500 × 18 = 9000 s = 2.5 hours, which is 4 km/h. Extension: 42.195 ÷ 5 = 8.4 km/h, or 2.3 m/s.</p>
+</section>
+<section id="l10-task" class="slide" data-n="30">
+<p class="eyebrow">L10 · Example 3 (p. 18) · Problem-solving task</p>
+<h2>Sami’s pies: mini or maxi?</h2>
+<div class="task">
+<div class="tq"><p class="q">Use the pie facts in Example 3 on page 18.</p><p class="q">a) For each pie, find the ratio of meat and gravy to total weight.</p><p class="q">b) For each pie, find the ratio of meat and gravy cost to selling price.</p><p class="q">c) Which pie should Sami push?</p><p class="q">d) How many of each would he need to sell to make $220?</p><div class="ext"><h3>Extension</h3><p>Sami has 10 kg of filling and must make at least 10 of each pie. What mix makes the most profit?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>What does each question ask for?</li><li>List the weight, filling, price and cost for each pie</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate: which pie looks better value?</li><li>Simplify each ratio</li><li>Profit on one pie = price − filling cost</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Do your ratios agree with your estimate?</li><li>What other costs does Sami have?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>Recommend one pie to Sami, using your numbers</li></ul></div></div>
+</div>
+<p class="yt-ans">Answers: a) Mini 150 : 200 = 3 : 4, Maxi 350 : 500 = 7 : 10. b) Mini $1.20 : $2 = 3 : 5, Maxi $2.80 : $5 = 14 : 25. c) Maxi: $2.20 profit, not 80c. d) 275 minis or 100 maxis. Extension: 13 minis and 23 maxis, $61.</p>
+</section>
+<section id="s5-li" class="slide dark" data-n="31">
+<p class="eyebrow">L11 to L13 · Book pp. 20–23 · Activities 1K, 1L</p>
 <h1>Percentages</h1>
 <div class="row" style="margin-top:56px;">
-<div class="box rise"><h3>Learning intention</h3><p>We are learning to link percentages with fractions and decimals, and to calculate percentages of amounts, discounts and increases.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can match a percentage to its fraction and decimal</li><li>I can use 10% to work out other percentages</li><li>I can calculate a percentage increase or decrease</li></ul></div>
+<div class="box rise"><h3>Learning intention</h3><p>We are learning to calculate percentages of amounts and percentage change.</p></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can match a percentage to its fraction and decimal</li><li>I can use the 10% rule to work out other percentages</li><li>I can use percentages with BODMAS</li><li>I can calculate a percentage increase or decrease</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-5.html">Worksheet 1.5 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
-<section id="s5-we1" class="slide" data-n="26">
-<p class="eyebrow">Section 5 · Percentages</p>
+<section id="s5-we1" class="slide" data-n="32">
+<p class="eyebrow">L11 · Percentages of amounts</p>
 <h2>Percentages, fractions and decimals</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">a) Write 35% as a fraction and a decimal &nbsp; b) Write <span class="fr"><span>3</span><span>4</span></span> as a percentage</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) 35% as a fraction and a decimal b) <span class="fr"><span>3</span><span>4</span></span> as a percentage</li><li>Per cent means out of 100</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: a) 35% is a bit over a third  b) <span class="fr"><span>3</span><span>4</span></span> is between 50% and 100%</p>
+<div class="we wk" style="--wfs:40px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">a) 35% as a fraction and a decimal</p>
+<p class="q">b) <span class="fr"><span>3</span><span>4</span></span> as a percentage</p>
 <p class="step">a) 35% = <span class="fr"><span>35</span><span>100</span></span></p>
-<p class="step"><span class="fr"><span>35</span><span>100</span></span> = <span class="fr"><span>7</span><span>20</span></span></p>
+<p class="step">= <span class="fr"><span>7</span><span>20</span></span></p>
 <p class="step">35 ÷ 100 = 0.35</p>
 <p class="step">b) 3 ÷ 4 = 0.75</p>
-<p class="step">0.75 × 100 = 75%</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? Yes, both</li><li>How can I double-check? 75% of 4 = 3</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) 35% = <span class="fr"><span>7</span><span>20</span></span> = 0.35  b) <span class="fr"><span>3</span><span>4</span></span> = 75%.</p>
-</div>
+<p class="step">0.75 × 100 = 75</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">a) <span class="fr"><span>7</span><span>20</span></span> and 0.35 &nbsp;&nbsp; b) 75%</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
-<p class="q">Write as a fraction and a decimal: a) 60% &nbsp; b) 5%</p>
-<p class="q">Write as a percentage: c) <span class="fr"><span>1</span><span>8</span></span> &nbsp; d) 0.4</p>
-<p class="yt-ans">Answers: a) <span class="fr"><span>60</span><span>100</span></span> = <span class="fr"><span>3</span><span>5</span></span>, 0.6. b) <span class="fr"><span>5</span><span>100</span></span> = <span class="fr"><span>1</span><span>20</span></span>, 0.05. c) 1 ÷ 8 = 0.125 = 12.5%. d) 0.4 × 100 = 40%.</p>
-<p class="hint">Simplify fractions as far as you can.</p>
+<p class="tag">We do · Now you try 1</p>
+<p class="q">As a fraction and a decimal:</p>
+<p class="q">a) 60% &nbsp;&nbsp; b) 5%</p>
+<p class="q">As a percentage:</p>
+<p class="q">c) <span class="fr"><span>1</span><span>8</span></span> &nbsp;&nbsp; d) 0.4</p>
+<p class="yt-ans">Answers: a) <span class="fr"><span>3</span><span>5</span></span>, 0.6. b) <span class="fr"><span>1</span><span>20</span></span>, 0.05. c) 12.5%. d) 40%.</p>
+<p class="youdo"><b>You do</b> 1K Q1 (p.&nbsp;21)</p>
 </div>
 </div>
 </section>
-<section id="s5-we2" class="slide" data-n="27">
-<p class="eyebrow">Section 5 · Percentages</p>
-<h2>The 10% method</h2>
+<section id="s5-we2" class="slide" data-n="33">
+<p class="eyebrow">L11 · Percentages of amounts</p>
+<h2>The 10% rule</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
-<p class="q">Find 35% of $240 without a calculator</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: 35% of $240 without a calculator</li><li>Build 35% from 10% and 5%</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: 35% is about a third, and $240 ÷ 3 = $80</p>
-<p class="step">10%: $240 ÷ 10 = $24</p>
-<p class="step">30%: 3 × $24 = $72</p>
-<p class="step">5%: $24 ÷ 2 = $12</p>
-<p class="step">35%: $72 + $12 = $84</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $84 is a bit over $80: 35% is a bit more than a third</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 35% of $240 is $84.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">35% of $240, without a calculator</p>
+<p class="step">10%: 240 ÷ 10 = 24</p>
+<p class="step">30%: 24 × 3 = 72</p>
+<p class="step">5%: 24 ÷ 2 = 12</p>
+<p class="step">35%: 72 + 12 = 84</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">= $84</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
-<p class="q">No calculator. Find:</p>
+<p class="tag">We do · Now you try 2</p>
+<p class="q">No calculator:</p>
 <p class="q">a) 15% of $180</p>
 <p class="q">b) 40% of $65</p>
-<p class="q">c) 25% of $96</p>
-<p class="yt-ans">Answers: a) 10% = $18, 5% = $9, total $27. b) 10% = $6.50, × 4 = $26. c) 10% = $9.60, 20% = $19.20, 5% = $4.80, total $24 (or a quarter of $96).</p>
-<p class="hint">Find 10% first, then build up.</p>
+<p class="q">c) 2.5% of $80</p>
+<p class="yt-ans">Answers: a) $18 + $9 = $27. b) 4 × $6.50 = $26. c) 10% = $8, 5% = $4, 2.5% = $2.</p>
+<p class="youdo"><b>You do</b> 1K Q2 (p.&nbsp;21) and 1D Q1 c (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
-<section id="s5-we3" class="slide" data-n="28">
-<p class="eyebrow">Section 5 · Percentages</p>
-<h2>Discounts</h2>
-<div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 3</p>
-<p class="q">A jacket costs $120. It is 35% off. What is the sale price?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the sale price</li><li>Price $120, discount 35%</li><li>Sale price = price − discount</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: 35% is about a third, so about $40 off and about $80 to pay</p>
-<p class="step">Method 1: 0.35 × $120 = $42</p>
-<p class="step">$120 − $42 = $78</p>
-<p class="step">Method 2: 100% − 35% = 65%</p>
-<p class="step">0.65 × $120 = $78</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? $78 is close to $80</li><li>How can I double-check? Both methods give $78</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> The jacket’s sale price is $78.</p>
+<section id="l11-task" class="slide" data-n="34">
+<p class="eyebrow">L11 · Keep this for AT1 · Fermi problem</p>
+<h2>Who is coming to your party?</h2>
+<div class="task">
+<div class="tq"><p class="q">You invite 50 people to a party. No searching.</p><p class="q">How many will actually come? How many of them will be vegetarian?</p><div class="ext"><h3>Extension</h3><p>Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>I know …</li><li>I need to guess …</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is … because …</li><li>I think … % will come. … % of 50 = …</li><li>About 1 in 8 people is vegetarian, so …</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>You can’t invite part of a person, so I rounded …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>At my party there will be about … guests, and … of them are vegetarian.</li></ul></div></div>
 </div>
+<p class="yt-ans">One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.</p>
+</section>
+<section id="s5-we3" class="slide" data-n="35">
+<p class="eyebrow">L12 · Percentage change</p>
+<h2>Percentage off and percentage on</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">a) $120 − 35% &nbsp;&nbsp; b) $480 + 6%</p>
+<p class="step">a) 35% of 120 = 42</p>
+<p class="step">120 − 42 = 78</p>
+<p class="step">b) 6% of 480 = 28.80</p>
+<p class="step">480 + 28.80 = 508.80</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= $78</p>
+<p class="ans">a) $78 &nbsp;&nbsp; b) $508.80</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 3</p>
+<p class="tag">We do · Now you try 1</p>
 <p class="q">a) Shoes cost $160. They are 25% off. What is the sale price?</p>
-<p class="q">b) A TV costs $899. It is 15% off. What is the sale price?</p>
-<p class="yt-ans">Answers: a) 0.75 × $160 = $120. b) 0.85 × $899 = $764.15 (discount $134.85).</p>
-<p class="hint">Try both methods. Do you get the same answer?</p>
+<p class="q">b) Pay of $26 an hour goes up by 5%. What is the new rate?</p>
+<p class="yt-ans">Answers: a) 25% of 160 = 40, 160 − 40 = $120. b) 5% of 26 = 1.30, 26 + 1.30 = $27.30.</p>
+<p class="youdo"><b>You do</b> 1L Q1 a–c and j–m (p.&nbsp;23), 1D Q1 d, h (p.&nbsp;9)</p>
 </div>
 </div>
 </section>
-<section id="s5-we4" class="slide" data-n="29">
-<p class="eyebrow">Section 5 · Percentages</p>
-<h2>Percentage increase and change</h2>
+<section id="s5-we4" class="slide" data-n="36">
+<p class="eyebrow">L12 · Percentage change</p>
+<h2>Percentages with BODMAS</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 4</p>
-<p class="q">a) $26.40 an hour rises by 4%. New rate?</p>
-<p class="q">b) Shifts go from 20 to 25 hours a week. % increase?</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: a) the new rate b) the percentage increase</li><li>a) new rate = 104% of the old rate</li><li>b) % change = change ÷ original × 100</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: a) 4% of $25 is $1, so about $27.40  b) 5 is a quarter of 20, so about 25%</p>
-<p class="step">a) 1.04 × 26.40 = 27.456</p>
-<p class="step">27.456 rounds to 27.46</p>
-<p class="step">b) 25 − 20 = 5 hours</p>
-<p class="step">5 ÷ 20 = 0.25</p>
-<p class="step">0.25 × 100 = 25%</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? a) $27.46 is close to $27.40  b) 25% matches</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> a) The new rate is $27.46 an hour.  b) Shifts rose by 25%.</p>
-</div>
+<div class="we wk" style="--wfs:44px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">8 × $40 + 25% of $60</p>
+<p class="step">= 320 + 25% of 60</p>
+<p class="step">= 320 + 15</p>
+<p class="step">= 335</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) $27.46 an hour &nbsp;&nbsp; b) 25%</p>
+<p class="ans">= $335</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 4</p>
-<p class="q">a) Rent of $480 a week rises by 6%. New rent?</p>
-<p class="q">b) A price drops from $80 to $68. % decrease?</p>
-<p class="yt-ans">Answers: a) 1.06 × $480 = $508.80 a week. b) Change $12; 12 ÷ 80 × 100 = 15% decrease.</p>
-<p class="hint">For % change, always divide by the original amount.</p>
+<p class="tag">We do · Now you try 2</p>
+<p class="q">a) 6 × $20 + 10% of $350</p>
+<p class="q">b) $900 ÷ 3 − 20% of $50</p>
+<p class="yt-ans">Answers: a) 120 + 35 = $155. b) 300 − 10 = $290.</p>
+<p class="youdo"><b>You do</b> 1L Q1 d–i (p.&nbsp;23)</p>
 </div>
 </div>
 </section>
-<section id="s6-li" class="slide dark" data-n="30">
-<p class="eyebrow">Section 6 · Book pp. 24–27 · Activities 1M, 1N</p>
+<section id="s5-we5" class="slide" data-n="37">
+<p class="eyebrow">L12 · Percentage change</p>
+<h2>Percentage change</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 3</p>
+<p class="q">Shifts go from 20 to 25 hours a week. What is the percentage change?</p>
+<p class="step">(end − start) ÷ start × 100</p>
+<p class="step">= (25 − 20) ÷ 20 × 100</p>
+<p class="step">= 5 ÷ 20 × 100</p>
+<p class="step">= 0.25 × 100</p>
+<p class="step">= 25</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">25% increase</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 3</p>
+<p class="q">a) A price drops from $80 to $68.</p>
+<p class="q">b) A squat goes from 40 kg to 90 kg.</p>
+<p class="yt-ans">Answers: a) −12 ÷ 80 × 100 = −15%, a 15% decrease. b) 50 ÷ 40 × 100 = 125% increase. A change can be more than 100%.</p>
+<p class="youdo"><b>You do</b> 1L Q2 (p.&nbsp;23)</p>
+</div>
+</div>
+</section>
+<section id="l12-task" class="slide" data-n="38">
+<p class="eyebrow">L12 · 1C problems c and d (p. 7) · Research question</p>
+<h2>How long to save for a car?</h2>
+<div class="task">
+<div class="tq"><p class="q">Find a car you would buy and its price. Find the hourly rate for a job you could get now.</p><p class="q">You work three 4-hour shifts a week. How long until you can buy it?</p><div class="ext"><h3>Extension</h3><p>The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car.</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>The car costs … and the pay is … an hour</li><li>I will save … % of my pay</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is … weeks because …</li><li>Pay each week = 12 × …</li><li>Savings each week = … % of …</li><li>Weeks = price ÷ savings each week</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>Things I forgot to include are …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>It would take me … weeks to save for a …</li><li>The days I would work are … because …</li></ul></div></div>
+</div>
+<p class="yt-ans">Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no, it is 90% × 110% = 99% of the first price.</p>
+</section>
+<section id="l13-task" class="slide" data-n="39">
+<p class="eyebrow">L13 · Practice for AT1 · Problem-solving task</p>
+<h2>BBQ for 100</h2>
+<div class="task">
+<div class="tq"><p class="q">You are feeding 100 people. 10% of them are vegetarian.</p><p class="q">a) Choose one meat recipe and one vegetarian recipe, each with at least five ingredients.</p><p class="q">b) Scale both recipes up.</p><p class="q">c) Write a shopping list with real prices.</p><p class="q">d) Find the total cost and the cost per head.</p><div class="ext"><h3>Extension</h3><p>The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>I know …</li><li>My two recipes are …</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is $ … a head, so $ … in total</li><li>10% of 100 = …, so … people eat meat</li><li>I scale the recipe by …</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>I can’t buy part of a packet, so …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>The BBQ costs $ … in total, or $ … a head.</li></ul></div></div>
+</div>
+<p class="yt-ans">Check: 10 vegetarian and 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.</p>
+</section>
+<section id="s6-li" class="slide dark" data-n="40">
+<p class="eyebrow">L14 to L16 · Book pp. 24–27 · Activities 1M, 1N</p>
 <h1>Rounding and powers</h1>
 <div class="row" style="margin-top:56px;">
 <div class="box rise"><h3>Learning intention</h3><p>We are learning to round sensibly, including cash rounding, and to use powers, square roots and Pythagoras’ theorem.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can round to whole numbers and decimal places</li><li>I can round cash to the nearest 5 cents</li><li>I can use squares and square roots to find a length</li></ul></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can round to whole numbers and decimal places</li><li>I can round cash to the nearest 5 cents</li><li>I can calculate with powers and square roots</li><li>I can use Pythagoras to find a length</li></ul></div>
 </div>
-<p class="backlink"><a href="chapter-1-worksheet-6.html">Worksheet 1.6 →</a> &nbsp;&nbsp; <a href="#1">← Chapter 1 contents</a></p>
+<p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
-<section id="s6-we1" class="slide" data-n="31">
-<p class="eyebrow">Section 6 · Rounding, powers and roots</p>
+<section id="s6-we1" class="slide" data-n="41">
+<p class="eyebrow">L14 · Rounding</p>
 <h2>Rounding to decimal places</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 1</p>
-<p class="q">Round 47.386 to a) 1 decimal place b) 2 decimal places c) the nearest whole number</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: 47.386 rounded three ways</li><li>Look at the next digit along</li><li>5 or more rounds up; 4 or less stays</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: every answer will be about 47</p>
-<p class="step">a) 47.3|86: next digit 8, round up = 47.4</p>
-<p class="step">b) 47.38|6: next digit 6, round up = 47.39</p>
-<p class="step">c) 47|.386: next digit 3, stays = 47</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? All are about 47</li><li>Did I perform the appropriate steps? I looked only at the next digit</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 47.386 is 47.4 (1 d.p.), 47.39 (2 d.p.) and 47 (whole number).</p>
-</div>
+<div class="we wk" style="--wfs:36px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">Round 47.386 to 1 decimal place, 2 decimal places and the nearest whole number</p>
+<p class="step">1 decimal place: next digit 8, up: 47.4</p>
+<p class="step">2 decimal places: next digit 6, up: 47.39</p>
+<p class="step">Whole number: next digit 3, stays: 47</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 47.4 &nbsp;&nbsp; b) 47.39 &nbsp;&nbsp; c) 47</p>
+<p class="ans">47.4, 47.39 and 47</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 1</p>
-<p class="q">Round 128.649 to a) 1 decimal place b) 2 decimal places c) the nearest whole number</p>
-<p class="q">d) Round $27.456 to the nearest cent</p>
-<p class="yt-ans">Answers: a) 128.6 (next digit 4). b) 128.65 (next digit 9). c) 129 (next digit 6). d) $27.46.</p>
-<p class="hint">Underline the digit after the place you need.</p>
+<p class="tag">We do · Now you try 1</p>
+<p class="q">Round 128.649 to:</p>
+<p class="q">a) 1 decimal place</p>
+<p class="q">b) 2 decimal places</p>
+<p class="q">c) the nearest whole number</p>
+<p class="yt-ans">Answers: a) 128.6 (next digit 4). b) 128.65 (next digit 9). c) 129 (next digit 6).</p>
+<p class="youdo"><b>You do</b> 1M Q1, Q2 and Q3 (p.&nbsp;25)</p>
 </div>
 </div>
 </section>
-<section id="s6-we2" class="slide" data-n="32">
-<p class="eyebrow">Section 6 · Rounding, powers and roots</p>
+<section id="s6-we2" class="slide" data-n="42">
+<p class="eyebrow">L14 · Rounding</p>
 <h2>Cash rounding to 5 cents</h2>
 <div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 2</p>
-<p class="q">You pay cash. Round: a) $12.62 &nbsp; b) $12.63 &nbsp; c) $12.67 &nbsp; d) $12.68</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: each cash amount</li><li>Cash rounds to the nearest 5 cents</li><li>Ends in 1, 2: down to 0. 3, 4: up to 5. 6, 7: down to 5. 8, 9: up to 10</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: every answer will be about $12.65</p>
-<p class="step">a) $12.62 ends in 2, down = $12.60</p>
-<p class="step">b) $12.63 ends in 3, up = $12.65</p>
-<p class="step">c) $12.67 ends in 7, down = $12.65</p>
-<p class="step">d) $12.68 ends in 8, up = $12.70</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Does my answer seem correct? Each answer moved by 2 cents or less</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> You pay $12.60, $12.65, $12.65 and $12.70.</p>
-</div>
+<div class="we wk" style="--wfs:38px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">You pay cash. Round $12.62, $12.63, $12.67 and $12.68</p>
+<p class="step">$12.62 ends in 2, down: $12.60</p>
+<p class="step">$12.63 ends in 3, up: $12.65</p>
+<p class="step">$12.67 ends in 7, down: $12.65</p>
+<p class="step">$12.68 ends in 8, up: $12.70</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) $12.60 &nbsp; b) $12.65 &nbsp; c) $12.65 &nbsp; d) $12.70</p>
+<p class="ans">Only the last digit matters</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 2</p>
+<p class="tag">We do · Now you try 2</p>
 <p class="q">You pay cash. Round:</p>
 <p class="q">a) $8.41 &nbsp;&nbsp; b) $8.44</p>
-<p class="q">c) $23.96 &nbsp;&nbsp; d) $23.98</p>
-<p class="yt-ans">Answers: a) $8.40. b) $8.45. c) $23.95. d) $24.00. Card payments are charged to the exact cent; only cash totals are rounded.</p>
-<p class="hint">Only the last digit matters.</p>
+<p class="q">c) $23.96 &nbsp;&nbsp; d) 3 items at $4.99</p>
+<p class="yt-ans">Answers: a) $8.40. b) $8.45. c) $23.95. d) $14.97, so $14.95. Multiply first, then round the total.</p>
+<p class="youdo"><b>You do</b> 1M Q4 and Q5 (p.&nbsp;25)</p>
 </div>
 </div>
 </section>
-<section id="s6-we3" class="slide" data-n="33">
-<p class="eyebrow">Section 6 · Rounding, powers and roots</p>
-<h2>Powers and square roots</h2>
-<div class="pair">
-<div class="we" style="--fs:27px">
-<p class="tag">Worked example 3</p>
-<p class="q">a) 6² &nbsp;&nbsp; b) 4³ &nbsp;&nbsp; c) √81 &nbsp;&nbsp; d) √50 to 2 decimal places</p>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: each value</li><li>A power means repeated multiplication</li><li>A square root asks: which number times itself gives this?</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: d) 7 × 7 = 49, so √50 is just over 7</p>
-<p class="step">a) 6² = 6 × 6 = 36</p>
-<p class="step">b) 4³ = 4 × 4 × 4</p>
-<p class="step">= 16 × 4</p>
-<p class="step">= 64</p>
-<p class="step">c) 9 × 9 = 81, so √81 = 9</p>
-<p class="step">d) calculator: √50 = 7.071…, so 7.07</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 7.07 is just over 7</li><li>How can I double-check? 7.07 × 7.07 = 49.98, close to 50</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> 6² = 36, 4³ = 64, √81 = 9 and √50 ≈ 7.07.</p>
+<section id="l14-task" class="slide" data-n="43">
+<p class="eyebrow">L14 · Applied (p. 25) · Fermi problem</p>
+<h2>Uncle Elmer’s free petrol</h2>
+<div class="task">
+<div class="tq"><p class="q">Read the Applied question on page 25.</p><p class="q">a) Is Uncle Elmer right all, some or none of the time?</p><p class="q">b) How much could he save in a year?</p><div class="ext"><h3>Extension</h3><p>Which cents amounts would save him the most?</p><p>If every cash customer did this, how much would one servo lose in a year?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
 </div>
+<p class="yt-ans">Answers: a) Some of the time: only when he pays cash. $40.02 rounds down to $40.00, but a card is charged $40.02. b) One fill a week: 52 × 2c = $1.04. Extension: totals ending in 2 or 7 save 2c.</p>
+</section>
+<section id="s6-we3" class="slide" data-n="44">
+<p class="eyebrow">L15 · Powers, roots and Pythagoras</p>
+<h2>Powers</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 1</p>
+<p class="q">a) 4² + 2³ &nbsp;&nbsp; b) 5⁴ ÷ 5²</p>
+<p class="step">a) = 16 + 2³</p>
+<p class="step">= 16 + 8</p>
+<p class="step">= 24</p>
+<p class="step">b) = 5²</p>
+<p class="step">= 25</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">a) 36 &nbsp; b) 64 &nbsp; c) 9 &nbsp; d) 7.07</p>
+<p class="ans">a) 24 &nbsp;&nbsp; b) 25</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 3</p>
-<p class="q">a) 9² &nbsp;&nbsp; b) 3³ &nbsp;&nbsp; c) √144</p>
-<p class="q">d) √30 to 2 decimal places</p>
-<p class="q">e) A square room has an area of 20.25 m². How long is each wall?</p>
-<p class="yt-ans">Answers: a) 81. b) 27. c) 12. d) 5.477… → 5.48. e) √20.25 = 4.5 m.</p>
-<p class="hint">e) The side length is the square root of the area.</p>
+<p class="tag">We do · Now you try 1</p>
+<p class="q">a) 9² &nbsp;&nbsp; b) 1.5²</p>
+<p class="q">c) 2³ × 2²</p>
+<p class="q">d) 4³ − 3²</p>
+<p class="yt-ans">Answers: a) 81. b) 2.25. c) 2⁵ = 32. d) 64 − 9 = 55. Only add or subtract the powers when you multiply or divide the same base.</p>
+<p class="youdo"><b>You do</b> 1N Q1 (p.&nbsp;27)</p>
 </div>
 </div>
 </section>
-<section id="s6-we4" class="slide" data-n="34">
-<p class="eyebrow">Section 6 · Rounding, powers and roots</p>
+<section id="s6-we4" class="slide" data-n="45">
+<p class="eyebrow">L15 · Powers, roots and Pythagoras</p>
+<h2>Square roots</h2>
+<div class="pair">
+<div class="we wk" style="--wfs:42px">
+<p class="tag">I do · Worked example 2</p>
+<p class="q">a) √81 &nbsp;&nbsp; b) √50 to 2 decimal places</p>
+<p class="step">a) 9 × 9 = 81</p>
+<p class="step">√81 = 9</p>
+<p class="step">b) 7 × 7 = 49, so a bit over 7</p>
+<p class="step">Calculator: √50 = 7.071…</p>
+<p class="step">= 7.07</p>
+<p class="cue">Click or press → for the next step</p>
+<p class="ans">a) 9 &nbsp;&nbsp; b) 7.07</p>
+</div>
+<div class="yt">
+<p class="tag">We do · Now you try 2</p>
+<p class="q">a) √144</p>
+<p class="q">b) √30 to 2 decimal places</p>
+<p class="q">c) A square room has an area of 20.25 m². How long is each wall?</p>
+<p class="yt-ans">Answers: a) 12. b) 5.48. c) √20.25 = 4.5 m.</p>
+<p class="youdo"><b>You do</b> 1N Q2 (p.&nbsp;27)</p>
+</div>
+</div>
+</section>
+<section id="s6-we5" class="slide" data-n="46">
+<p class="eyebrow">L15 · Powers, roots and Pythagoras</p>
 <h2>Pythagoras’ theorem</h2>
 <div class="pair">
-<div class="we" style="--fs:23px">
-<p class="tag">Worked example 4</p>
+<div class="we wk" style="--wfs:40px">
+<p class="tag">I do · Worked example 3</p>
 <p class="q">A frame is 1.2 m wide and 0.9 m high. How long is the diagonal brace?</p>
-<svg aria-label="A rectangular frame 1.2 metres wide and 0.9 metres high, with a diagonal brace labelled c" width="250" height="125" viewBox="0 0 300 150" style="margin:0 0 6px;"><rect x="20" y="6" width="147" height="110" fill="none" stroke="#1B2A3A" stroke-width="4"/><line x1="20" y1="116" x2="167" y2="6" stroke="#2A7F7A" stroke-width="6"/><text x="70" y="146" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3E4C5A">1.2 m</text><text x="178" y="70" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3E4C5A">0.9 m</text><text x="74" y="56" font-family="Nunito Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#2A7F7A">c</text></svg>
-<div class="stages">
-<div class="step"><b>1 Identify the maths:</b><ul><li>Find: the brace, the longest side c</li><li>Right-angled triangle: a = 1.2 m, b = 0.9 m</li><li>Pythagoras: c² = a² + b²</li></ul></div>
-<p class="step"><b>2 Act on and use maths:</b> Estimate: c is longer than 1.2 m but shorter than 1.2 + 0.9 = 2.1 m</p>
+<svg aria-label="A rectangular frame 1.2 metres wide and 0.9 metres high, with a diagonal brace labelled c" width="380" height="190" viewBox="0 0 300 150" style="position:absolute;right:30px;bottom:190px"><rect x="20" y="6" width="147" height="110" fill="none" stroke="#1f2326" stroke-width="4"/><line x1="20" y1="116" x2="167" y2="6" stroke="#1f7a6e" stroke-width="6"/><text x="70" y="146" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3d4448">1.2 m</text><text x="178" y="70" font-family="Nunito Sans, Arial, sans-serif" font-size="24" fill="#3d4448">0.9 m</text><text x="74" y="56" font-family="Nunito Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#1f7a6e">c</text></svg>
+<p class="step">c² = a² + b²</p>
 <p class="step">c² = 1.2² + 0.9²</p>
 <p class="step">c² = 1.44 + 0.81</p>
 <p class="step">c² = 2.25</p>
 <p class="step">c = √2.25</p>
 <p class="step">c = 1.5</p>
-<div class="step"><b>3 Evaluate and reflect:</b><ul><li>Is the result close to my estimate? 1.5 m is between 1.2 m and 2.1 m</li><li>How can I double-check? 1.5² = 2.25</li></ul></div>
-<p class="step"><b>4 Communicate &amp; report:</b> The diagonal brace is 1.5 m long.</p>
-</div>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">c = 1.5 m</p>
 </div>
 <div class="yt">
-<p class="tag">Now you try 4</p>
+<p class="tag">We do · Now you try 3</p>
 <p class="q">a) A gate is 1.6 m wide and 1.2 m high. How long is its diagonal brace?</p>
-<p class="q">b) A ramp rises 0.5 m over a 4 m run. How long is the ramp, to 2 decimal places?</p>
-<p class="yt-ans">Answers: a) 1.6² + 1.2² = 2.56 + 1.44 = 4, √4 = 2 m. b) 4² + 0.5² = 16 + 0.25 = 16.25, √16.25 = 4.031… → 4.03 m.</p>
-<p class="hint">Sketch the right-angled triangle and label the sides first.</p>
+<p class="q">b) A ramp rises 0.5 m over a 4 m run. How long is it, to 2 decimal places?</p>
+<p class="yt-ans">Answers: a) √(2.56 + 1.44) = √4 = 2 m. b) √(16 + 0.25) = √16.25 = 4.03 m.</p>
+<p class="youdo"><b>You do</b> 1N Q3 (p.&nbsp;27)</p>
 </div>
 </div>
 </section>
-<section id="at1" class="slide dark" data-n="35">
-<p class="eyebrow">Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
+<section id="l15-task" class="slide" data-n="47">
+<p class="eyebrow">L15 · 1C problem h (p. 7) · Research question</p>
+<h2>The roof timber</h2>
+<div class="task">
+<div class="tq"><p class="q">Read problem h on page 7. Sketch it first.</p><p class="q">a) What shape does it make, and how long is the timber?</p><p class="q">b) What lengths does a hardware store sell, and what would it cost?</p><div class="ext"><h3>Extension</h3><p>The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
+</div>
+<p class="yt-ans">Answers: a) a right-angled triangle; √(1.5² + 2²) = √6.25 = 2.5 m. b) Buy the next length up and say what is left over. Extension: √(2.4² − 1.5²) = √3.51 = 1.87 m.</p>
+</section>
+<section id="l16-task" class="slide" data-n="48">
+<p class="eyebrow">L16 · Applied (p. 27) · Problem-solving task</p>
+<h2>Jum’s kitchen doors</h2>
+<div class="task">
+<div class="tq"><p class="q">Read Jum’s job on page 27.</p><p class="q">a) Sketch each door and find its dimensions.</p><p class="q">b) Fit all four doors onto one 1200 mm × 900 mm sheet. Draw your layout.</p><p class="q">c) What percentage of the sheet is wasted? Ignore the saw cuts.</p><div class="ext"><h3>Extension</h3><p>Jum’s boss adds a fifth door: a square with a 60 cm diagonal. How long is each side?</p></div></div>
+<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
+</div>
+<p class="yt-ans">Answers: a) squares with sides 50 cm, 40 cm and 34.6 cm; triangle 50 cm by 35 cm with a long side of 61.0 cm. b) 50 + 34.6 + 35 = 119.6 cm across, with the 40 cm door underneath. c) 6175 ÷ 10,800 = 57% used, 43% wasted. Extension: 60 ÷ √2 = 42.4 cm.</p>
+</section>
+<section id="at1" class="slide dark" data-n="49">
+<p class="eyebrow">L17 to L19 · Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
 <h1>Party by the Numbers</h1>
 <div class="row" style="margin-top:48px;">
-<div class="box rise" style="flex:1.5;"><h3>What you will plan</h3><ul><li>How many guests, and any dietary needs</li><li>Food, drinks and other items: per person and total cost</li><li>The three set activities in the book: cupcakes, pass the parcel, dance-off</li><li>One activity of your own, with its maths</li></ul></div>
-<div class="box rise d1"><h3>Hand in</h3><ul><li>A point-form summary with all working</li><li>The problem-solving cycle used throughout</li><li>Problem-Solving & Toolkit page <span class="book">p. 32</span></li></ul></div>
+<div class="box"><h3>What you will do</h3><ul>
+<li><b>Part A:</b> predict your guests and their dietary needs, then estimate</li>
+<li><b>Part B:</b> calculate food, drinks and other items, per person and in total</li>
+<li><b>Part C:</b> plan cupcakes, pass the parcel, the dance-off and one activity of your own</li>
+<li><b>Part D:</b> get three quotes (catering, drinks, entertainment) and compare them with doing it yourself</li></ul></div>
+<div class="box"><h3>Hand in</h3><ul>
+<li>Your costing spreadsheet</li><li>A point-form summary with all working</li><li>The four stages of the problem-solving cycle</li><li>The Problem-Solving &amp; Toolkit page (p. 32)</li></ul>
+<h3 style="margin-top:26px">Before L17</h3><ul><li>Have your L11 guest numbers ready</li><li>Ask for emailed quotes by L16. Say it is a school project and don’t book anything</li></ul></div>
 </div>
 <p class="backlink"><a href="#1">← Chapter 1 contents</a> &nbsp;&nbsp; <a href="index.html">← All chapters</a></p>
 </section>
@@ -1008,7 +1037,7 @@ body.answers .yt-ans{display:block}
 <script>
 {
 const S=[...document.querySelectorAll('.slide')],N=S.length,stage=document.getElementById('stage');
-const SECS={"sec-1": 2, "sec-2": 10, "sec-3": 15, "sec-4": 20, "sec-5": 25, "sec-6": 30, "at1": 35},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "Order of operations: \u00d7 and \u00f7 first", "sec": null, "li": false}, {"n": 4, "t": "Order of operations: brackets first", "sec": null, "li": false}, {"n": 5, "t": "The 4-stage problem-solving cycle (coursebook)", "sec": null, "li": false}, {"n": 6, "t": "Using the problem-solving cycle", "sec": null, "li": false}, {"n": 7, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 8, "t": "Problem-solving cycle: worked example", "sec": null, "li": false}, {"n": 9, "t": "Eight problems, four stages (Solving Problems 1.06)", "sec": null, "li": false}, {"n": 10, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 11, "t": "Adding and subtracting decimals", "sec": null, "li": false}, {"n": 12, "t": "Money and change", "sec": null, "li": false}, {"n": 13, "t": "Adding fractions", "sec": null, "li": false}, {"n": 14, "t": "Negative numbers", "sec": null, "li": false}, {"n": 15, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 16, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 17, "t": "Multiplying money", "sec": null, "li": false}, {"n": 18, "t": "Division with a remainder", "sec": null, "li": false}, {"n": 19, "t": "Multiplying and dividing negatives", "sec": null, "li": false}, {"n": 20, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 21, "t": "Fractions to decimals and back", "sec": null, "li": false}, {"n": 22, "t": "Fraction of an amount", "sec": null, "li": false}, {"n": 23, "t": "Sharing in a ratio", "sec": null, "li": false}, {"n": 24, "t": "Rates", "sec": null, "li": false}, {"n": 25, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 26, "t": "Percentages, fractions and decimals", "sec": null, "li": false}, {"n": 27, "t": "The 10% method", "sec": null, "li": false}, {"n": 28, "t": "Discounts", "sec": null, "li": false}, {"n": 29, "t": "Percentage increase and change", "sec": null, "li": false}, {"n": 30, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 31, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 32, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 33, "t": "Powers and square roots", "sec": null, "li": false}, {"n": 34, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 35, "t": "Party by the Numbers", "sec": "at1", "li": true}];
+const SECS={"sec-1": 2, "sec-2": 10, "sec-3": 15, "sec-4": 20, "sec-5": 31, "sec-6": 40, "at1": 49},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "BODMAS: \u00d7 and \u00f7 before + and \u2212", "sec": null, "li": false}, {"n": 4, "t": "BODMAS: brackets first", "sec": null, "li": false}, {"n": 5, "t": "BODMAS with money", "sec": null, "li": false}, {"n": 6, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 7, "t": "The 4-stage problem-solving cycle", "sec": null, "li": false}, {"n": 8, "t": "L7 Research question, solved together: fish and chips dinner", "sec": null, "li": false}, {"n": 9, "t": "L7 Research question: Your turn: your family\u2019s order", "sec": null, "li": false}, {"n": 10, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 11, "t": "Adding and subtracting decimals", "sec": null, "li": false}, {"n": 12, "t": "Money and change", "sec": null, "li": false}, {"n": 13, "t": "Adding fractions: same denominator", "sec": null, "li": false}, {"n": 14, "t": "Negative numbers", "sec": null, "li": false}, {"n": 15, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 16, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 17, "t": "Multiplying money", "sec": null, "li": false}, {"n": 18, "t": "Division with a remainder", "sec": null, "li": false}, {"n": 19, "t": "Multiplying and dividing negatives", "sec": null, "li": false}, {"n": 20, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 21, "t": "Fractions to decimals and back", "sec": null, "li": false}, {"n": 22, "t": "Adding fractions: different denominators", "sec": null, "li": false}, {"n": 23, "t": "Multiplying fractions", "sec": null, "li": false}, {"n": 24, "t": "Dividing fractions", "sec": null, "li": false}, {"n": 25, "t": "L8 Research question: Dinner for 4 with $10", "sec": null, "li": false}, {"n": 26, "t": "Ratios and percentages", "sec": null, "li": false}, {"n": 27, "t": "Sharing in a ratio", "sec": null, "li": false}, {"n": 28, "t": "Rates", "sec": null, "li": false}, {"n": 29, "t": "L9 Fermi problem: How long would it take you to walk 10 km?", "sec": null, "li": false}, {"n": 30, "t": "L10 Problem-solving task: Sami\u2019s pies: mini or maxi?", "sec": null, "li": false}, {"n": 31, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 32, "t": "Percentages, fractions and decimals", "sec": null, "li": false}, {"n": 33, "t": "The 10% rule", "sec": null, "li": false}, {"n": 34, "t": "L11 Fermi problem: Who is coming to your party?", "sec": null, "li": false}, {"n": 35, "t": "Percentage off and percentage on", "sec": null, "li": false}, {"n": 36, "t": "Percentages with BODMAS", "sec": null, "li": false}, {"n": 37, "t": "Percentage change", "sec": null, "li": false}, {"n": 38, "t": "L12 Research question: How long to save for a car?", "sec": null, "li": false}, {"n": 39, "t": "L13 Problem-solving task: BBQ for 100", "sec": null, "li": false}, {"n": 40, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 41, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 42, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 43, "t": "L14 Fermi problem: Uncle Elmer\u2019s free petrol", "sec": null, "li": false}, {"n": 44, "t": "Powers", "sec": null, "li": false}, {"n": 45, "t": "Square roots", "sec": null, "li": false}, {"n": 46, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 47, "t": "L15 Research question: The roof timber", "sec": null, "li": false}, {"n": 48, "t": "L16 Problem-solving task: Jum\u2019s kitchen doors", "sec": null, "li": false}, {"n": 49, "t": "Party by the Numbers", "sec": "at1", "li": true}];
 let cur=0,buf='',bt=0;
 const fit=()=>{const s=Math.min(innerWidth/1920,(innerHeight-64)/1080);stage.style.transform=`translate(-50%,calc(-50% - 26px)) scale(${s})`};
 const B=i=>[...S[i].querySelectorAll('.we .step,.we .ans')];

@@ -39,7 +39,7 @@ h2{font-size:30px;line-height:1.15;margin-bottom:4px}
 .sec{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .sec a{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;background:#f1eee6;text-decoration:none}
 .sec a:hover{background:#e7e2d6}
-.sec b{color:var(--teal);font:600 16px Oswald,sans-serif;min-width:28px}
+.sec b{color:var(--teal);font:600 16px Oswald,sans-serif;min-width:58px}
 .sec li{display:flex;gap:6px}
 .sec li>a:first-child{flex:1}
 .sec a.ws{flex:none;background:#fff3c4;color:var(--ink);font-weight:800;font-size:14px;padding:8px 12px}
@@ -63,7 +63,7 @@ h2{font-size:30px;line-height:1.15;margin-bottom:4px}
 <body>
 <header class="band hero"><div class="wrap">
   <h1>VM Numeracy Units 3 and 4</h1>
-  <p class="lead">Every chapter of your coursebook, one deck each. Follow the worked example on the slides, then do the matching worksheet for that section. New to Units 3 and 4? Start with “How this course works”.</p>
+  <p class="lead">Every chapter of your coursebook, one deck each. Follow the worked example on the slides, then do the matching questions in your coursebook. New to Units 3 and 4? Start with “How this course works”.</p>
   <svg class="tape" viewBox="0 0 1000 150" role="img" aria-label="A tape measure pulled out across the page, marked with chapters 1 to 10. Chapter 1 is highlighted.">
     <defs>
       <linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset=".55" stop-color="#f6c21a"/><stop offset="1" stop-color="#d9a400"/></linearGradient>
@@ -114,8 +114,8 @@ h2{font-size:30px;line-height:1.15;margin-bottom:4px}
 
 <script>
 {
-const SECS=[['1','Solving problems','sec-1'],['2','Addition and subtraction','sec-2'],['3','Multiplying and dividing','sec-3'],['4','Fractions, decimals and ratios','sec-4'],['5','Percentages','sec-5'],['6','Rounding, powers and roots','sec-6'],['AT1','Party by the Numbers','at1']];
-document.getElementById('sec1').innerHTML=SECS.map(([c,t,h])=>`<li><a href="chapter-1.html#${h}"><b>${c}</b><span>${t}</span></a>${/^\d$/.test(c)?`<a class="ws" href="chapter-1-worksheet-${c}.html" aria-label="Worksheet 1.${c}: ${t}">Worksheet</a>`:''}</li>`).join('');
+const SECS=[['L7','Solving problems','sec-1'],['L8–10','Fractions, decimals and ratios','sec-4'],['L11–13','Percentages','sec-5'],['L14–16','Rounding, powers and roots','sec-6'],['L17–19','AT1 Party by the Numbers','at1'],['Step Up','Addition and subtraction','sec-2'],['Step Up','Multiplying and dividing','sec-3']];
+document.getElementById('sec1').innerHTML=SECS.map(([c,t,h])=>`<li><a href="chapter-1.html#${h}"><b>${c}</b><span>${t}</span></a></li>`).join('');
 const soon=(n,t,m)=>`<div class="ch soon"><div class="top"><div class="num">${n}</div><div><h3>${t}</h3><div class="meta">${m}</div></div></div><p class="later">Slides coming soon.</p></div>`;
 document.getElementById('u3soon').innerHTML=[[2,'Shape Up','Shape · pp. 33–60'],[3,'Measuring Up','Quantity and measures · pp. 61–86'],[4,'Got the Time?','Quantity and measures · pp. 87–110'],[5,'Relationships','Relationships · pp. 111–140']].map(a=>soon(...a)).join('');
 document.getElementById('u4').innerHTML=[[6,'Data and Systematics','Data, systematics · from p. 141'],[7,'Location and Direction','Dimension and direction · from p. 179'],[8,'What’s the Chances?','Uncertainty · from p. 205'],[9,'Working With Money','Number, data, systematics · from p. 227'],[10,'Managing Money','Number, data, systematics · from p. 255']].map(a=>soon(...a)).join('');
