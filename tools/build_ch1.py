@@ -274,7 +274,7 @@ def pie_svg(cx, cy, r, deg, big, small, name):
         a = math.radians(a - 90)
         return cx + k * r * math.cos(a), cy + k * r * math.sin(a)
     x, y = pt(deg)
-    (bx, by), (sx, sy) = pt(deg / 2, .48), pt(deg + (360 - deg) / 2, .6)
+    (bx, by), (sx, sy) = pt(deg / 2, .62), pt(deg + (360 - deg) / 2, .6)
     txt = lambda X, Y, rows, c: "".join(
         f'<text x="{X:.0f}" y="{Y + (i - (len(rows) - 1) / 2) * 27 + 8:.0f}" text-anchor="middle" font-size="23" font-weight="700" fill="{c}">{t}</text>' for i, t in enumerate(rows))
     return (f'<path d="M{cx} {cy}L{cx} {cy - r}A{r} {r} 0 {int(deg > 180)} 1 {x:.1f} {y:.1f}Z" fill="#1f7a6e" stroke="#fffdf8" stroke-width="4"/>'
