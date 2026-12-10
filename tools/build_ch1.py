@@ -14,8 +14,9 @@
   the book is copyright. Worksheets are parked for 2028, so nothing links to them.
 - Fractions are taught as division too: each fraction slide shows the fraction method,
   then the same question typed in brackets, e.g. (3 ÷ 2) × (4 ÷ 2) (the calc argument).
-- The four-stage cycle is used only on Fermi, research and problem slides.
-  Support fades: L7-L10 modelled prompts, L11-L13 sentence starters, L14-L16 blank.
+- Fermi, research and problem slides don't list the four-stage cycle. They say "Use
+  the problem-solving cycle" (students have it as a printed double page) and list
+  every condition and number under "What you need to know".
 - Every Fermi, research question and problem has an extension.
 
 Run from tools/:  python3 build_ch1.py
@@ -83,22 +84,24 @@ def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", 
 </div>''', title)
 
 
-STAGES = ["1 Identify the maths", "2 Act on and use maths", "3 Evaluate and reflect", "4 Communicate &amp; report"]
 
 
-def task(sid, lesson, kind, title, q, stages, ext, answers, build=False, note=""):
-    """A Fermi, research or problem slide. stages = four lists (empty list = blank stage)."""
-    b = []
-    for name, items in zip(STAGES, stages):
-        inner = "<ul>" + "".join(f"<li>{fx(x)}</li>" for x in items) + "</ul>" if items else '<span class="blank"></span>'
-        b.append(f'<div class="st"><h3>{name}</h3>{inner}</div>')
+def task(sid, lesson, kind, title, q, facts, ext, answers, table=None):
+    """A Fermi, research or problem slide. facts: every condition and number students need, so nobody has to
+    hunt for it. The cycle is never listed here: students use the printed double page."""
     qs = "".join(f'<p class="q">{fx(x)}</p>' for x in q)
-    nt = f'<p class="nt">{note}</p>' if note else ""
+    tb = ""
+    if table:
+        h, *rows = table
+        tb = ('<table class="ft"><tr>' + "".join(f"<th>{x}</th>" for x in h) + "</tr>"
+              + "".join("<tr>" + "".join(f"<td>{fx(x)}</td>" for x in row) + "</tr>" for row in rows) + "</table>")
+    fl = "<ul>" + "".join(f"<li>{fx(x)}</li>" for x in facts) + "</ul>"
     add(sid, f'''<p class="eyebrow">{lesson} · {kind}</p>
 <h2>{title}</h2>
 <div class="task">
-<div class="tq">{qs}{nt}<div class="ext"><h3>Extension</h3>{"".join(f"<p>{fx(x)}</p>" for x in ext)}</div></div>
-<div class="sts">{"".join(b)}</div>
+<div class="tq">{qs}<div class="ext"><h3>Extension</h3>{"".join(f"<p>{fx(x)}</p>" for x in ext)}</div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3>{tb}{fl}</div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">{fx(answers)}</p>''', f"{lesson.split(' ')[0]} {kind}: {title}")
 
@@ -165,11 +168,9 @@ add("l7-model", '''<p class="eyebrow">L7 · Research question · 1C problem a (p
 </div>
 <p class="nt" style="margin-top:18px">These prices are made up. You will use real ones.</p>''', "L7 Research question, solved together: fish and chips dinner")
 task("l7-task", "L7 · 1C problem a (p. 7)", "Research question", "Your turn: your family’s order",
-     ["Find a real menu near you. What would a fish and chips dinner cost for your family?", "Write the whole order as one BODMAS sum."],
-     [["How many people? What does each person want?", "Which prices do you need?"],
-      ["Estimate with easy numbers first", "Write one sum, then do one operation per line"],
-      ["Is it close to your estimate?", "Does everyone have a meal?"],
-      ["One sentence: the total, and the shop you used"]],
+     ["What would a fish and chips dinner cost for your family?", "Write the whole order as one BODMAS sum."],
+     ["Everyone in your family gets a meal", "Include every item: fish, chips, drinks and any extras", "Estimate first, then look up the prices",
+      "Use a real menu from a shop near you, and name the shop"],
      ["Is a family pack cheaper? Write both orders as single BODMAS sums and find the saving per person."],
      "Check: estimate first, real prices with the shop named, one operation per line, a full-sentence answer.")
 
@@ -235,11 +236,9 @@ we("s4-we4", E, "Fractions, decimals and percentages together", 4, "1I a, p. 17"
    "71.375", "The rest of 1I: f", 33,
    calc=["(1 ÷ 2) + 0.5 + (50 ÷ 100)", "= 0.5 + 0.5 + 0.5", "= 1.5"])
 task("l8-task", "L8 · 1C problem b (p. 7)", "Research question", "Dinner for 4 with $10",
-     ["What would you cook for you and 3 friends with only $10?", "Use real supermarket prices. If you only use part of a packet, cost that fraction of it."],
-     [["What is the meal? List every ingredient", "What fraction of each packet will you use?", "We have: $10 for 4 people"],
-      ["Estimate: about $2.50 each", "Cost of each ingredient = fraction × packet price", "Add them up, then ÷ 4 for the cost per serve"],
-      ["Is the total under $10?", "Is it enough food for 4 people?"],
-      ["One sentence: the meal, the total and the cost per serve"]],
+     ["What would you buy to cook a dinner for you and 3 friends?", "Find the total cost and the cost per person."],
+     ["4 people, and everyone gets a full serve", "The most you can spend is $10", "Estimate first, then use real supermarket prices",
+      "If you use part of a packet, only count that fraction of its price", "{1/4} of a $6 packet is (1 ÷ 4) × 6 = $1.50"],
      ["Scale your meal to feed 10. Which packets won’t split evenly, and what does it really cost at the checkout?"],
      "Check: fractions of packets costed correctly, total $10 or less, and at the checkout you pay for whole packets.")
 E = "L9 · Ratios and rates"
@@ -256,22 +255,18 @@ we("s4-we7", E, "Rates", 3, "1J Q3 b, e, p. 19", ["b) 60 km at 90 km/h. How long
    "1J Q3 a, f, p. 19", ["a) 100 km at 50 km/h. How long?", "f) 54 coffees in 150 minutes. How many per hour?"],
    "a) 2 hours | f) 21.6 per hour", "The rest of 1J Q3: c, d, g, h, i", 40)
 task("l9-task", "L9 · 1C problem e (p. 7)", "Fermi problem", "How long would it take you to walk 10 km?",
-     ["No searching yet. Time yourself walking 20 m, then scale it up.", "When would you ever need to walk that far?"],
-     [["Find: the time to walk 10 km", "10 km = 10,000 m", "We need: your time for 20 m"],
-      ["Estimate first: 1 hour? 2 hours? 5 hours?", "How many lots of 20 m are in 10,000 m?", "Change seconds to minutes, then to hours"],
-      ["Is it close to your estimate?", "Would you slow down? Check a real 10 km route on a map app"],
-      ["One sentence: your time in hours and minutes, and your speed in km/h"]],
+     ["a) How long would it take you?", "b) When would you ever need to walk that far?"],
+     ["10 km = 10,000 m", "Time yourself walking 20 m at your normal speed", "Assume you keep that speed the whole way, with no breaks",
+      "No searching until you have an answer. Then check with a map app"],
      ["A marathon is 42.195 km. What average speed finishes it in 5 hours, in km/h and in m/s?"],
      "Answers: 10,000 ÷ 20 = 500 lots. At 18 seconds per 20 m: 500 × 18 = 9000 s = 2.5 hours, which is 4 km/h. Extension: 42.195 ÷ 5 = 8.4 km/h, or 2.3 m/s.")
 task("l10-task", "L10 · Example 3 (p. 18)", "Problem-solving task", "Sami’s pies: mini or maxi?",
-     ["Use the pie facts in Example 3 on page 18.", "a) For each pie, find the ratio of meat and gravy to total weight.", "b) For each pie, find the ratio of meat and gravy cost to selling price.",
-      "c) Which pie should Sami push?", "d) How many of each would he need to sell to make $220?"],
-     [["What does each question ask for?", "List the weight, filling, price and cost for each pie"],
-      ["Estimate: which pie looks better value?", "Simplify each ratio", "Profit on one pie = price − filling cost"],
-      ["Do your ratios agree with your estimate?", "What other costs does Sami have?"],
-      ["Recommend one pie to Sami, using your numbers"]],
-     ["Sami has 10 kg of filling and must make at least 10 of each pie. What mix makes the most profit?"],
-     "Answers: a) Mini 150 : 200 = 3 : 4, Maxi 350 : 500 = 7 : 10. b) Mini $1.20 : $2 = 3 : 5, Maxi $2.80 : $5 = 14 : 25. c) Maxi: $2.20 profit, not 80c. d) 275 minis or 100 maxis. Extension: 13 minis and 23 maxis, $61.")
+     ["a) For each pie, find the ratio of meat and gravy weight to total weight.", "b) For each pie, find the ratio of meat and gravy cost to selling price.",
+      "c) Which pie is better for Sami to sell? What else would you need to know?", "d) How many of each pie would he need to sell to make $220 profit?"],
+     ["Meat and gravy costs Sami 40c for every 50 g", "Profit = selling price − meat and gravy cost", "Ignore all other costs for now"],
+     ["Sami has 10 kg of meat and gravy, sells every pie, and must make at least 10 of each. What mix makes the most profit?"],
+     "Answers: a) Mini 150 : 200 = 3 : 4, Maxi 350 : 500 = 7 : 10. b) Mini $1.20 : $2 = 3 : 5, Maxi $2.80 : $5 = 14 : 25. c) Maxi: $2.20 profit, not 80c. d) 275 minis or 100 maxis. Extension: 13 minis and 23 maxis, $61.",
+     table=[["", "Mini", "Maxi"], ["Selling price", "$2", "$5"], ["Total weight", "200 g", "500 g"], ["Meat and gravy", "150 g", "350 g"]])
 
 # ------------------------------------------------------------------ section 5 (L11-L13)
 E = "L11 · Percentages of amounts"
@@ -289,11 +284,9 @@ we("s5-we2", E, "The 10% rule", 2, "1K Q2, the 250 row, p. 21", ["10%, 20%, 5%, 
    "1K Q2, the 500 row, p. 21", ["10%, 5%, 7.5% and 40% of 500"],
    "10%: 50 | 5%: 25 | 7.5%: 37.5 | 40%: 200", "The rest of the 1K Q2 table", 42)
 task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to your party?",
-     ["You invite 50 people to a party. No searching.", "How many will actually come? How many of them will be vegetarian?"],
-     [["I need to find …", "I know …", "I need to guess …"],
-      ["My estimate is … because …", "I think … % will come. … % of 50 = …", "About 1 in 8 people is vegetarian, so …"],
-      ["My answer is close to / not close to my estimate because …", "You can’t invite part of a person, so I rounded …"],
-      ["At my party there will be about … guests, and … of them are vegetarian."]],
+     ["a) How many people will actually come?", "b) How many of them will be vegetarian?"],
+     ["You invite 50 people", "Not everyone will come. Choose a percentage and say why", "Assume about 1 in 8 people is vegetarian",
+      "Round to whole people", "No searching"],
      ["Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?"],
      "One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.")
 E = "L12 · Percentage change"
@@ -310,20 +303,16 @@ we("s5-we5", E, "Percentage change", 3, "1L Q2 b, p. 23", ["b) A wage was $12 an
    "1L Q2 c, e, p. 23", ["c) Height goes from 140 cm to 200 cm", "e) House value goes from $770,000 to $700,000"],
    "c) 42.9% increase | e) 9.1% decrease", "The rest of 1L Q2: a, d, f", 42)
 task("l12-task", "L12 · 1C problems c and d (p. 7)", "Research question", "How long to save for a car?",
-     ["Find a car you would buy and its price. Find the hourly rate for a job you could get now.", "You work three 4-hour shifts a week. How long until you can buy it?"],
-     [["I need to find …", "The car costs … and the pay is … an hour", "I will save … % of my pay"],
-      ["My estimate is … weeks because …", "Pay each week = 12 × …", "Savings each week = … % of …", "Weeks = price ÷ savings each week"],
-      ["My answer is close to / not close to my estimate because …", "Things I forgot to include are …"],
-      ["It would take me … weeks to save for a …", "The days I would work are … because …"]],
+     ["a) How many weeks would it take you to save for the car?", "b) What changes would you need to make?", "c) Which days and times would you work, and why?"],
+     ["You work three 4-hour shifts a week", "Find a real hourly rate for a job you could get now", "Find the real price of a car you would buy",
+      "Choose what percentage of your pay you will save", "Ignore tax, and assume your pay and the price stay the same"],
      ["The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car."],
      "Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no, it is 90% × 110% = 99% of the first price.")
 task("l13-task", "L13 · Practice for AT1", "Problem-solving task", "BBQ for 100",
-     ["You are feeding 100 people. 10% of them are vegetarian.", "a) Choose one meat recipe and one vegetarian recipe, each with at least five ingredients.", "b) Scale both recipes up.",
-      "c) Write a shopping list with real prices.", "d) Find the total cost and the cost per head."],
-     [["I need to find …", "I know …", "My two recipes are …"],
-      ["My estimate is $ … a head, so $ … in total", "10% of 100 = …, so … people eat meat", "I scale the recipe by …"],
-      ["My answer is close to / not close to my estimate because …", "I can’t buy part of a packet, so …"],
-      ["The BBQ costs $ … in total, or $ … a head."]],
+     ["a) How many meat and how many vegetarian meals do you need?", "b) Scale both recipes up to feed everyone.",
+      "c) Write a shopping list with prices.", "d) Find the total cost and the cost per head."],
+     ["You are feeding 100 people, one meal each", "10% of them are vegetarian", "Choose one meat recipe and one vegetarian recipe",
+      "Each recipe has at least five ingredients", "Use real prices from a local store, and buy whole packets", "For sauces and pickles, estimate how many bottles you need"],
      ["The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?"],
      "Check: 10 vegetarian and 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.")
 
@@ -341,11 +330,12 @@ we("s6-we2", E, "Cash rounding to 5 cents", 2, "1M Q4 a, f, p. 25", ["a) $7.96 i
    ["a) ends in 6, round down: $7.95", "f) 7.98 × 3 = 23.94", "ends in 4, round up: $23.95"], "a) $7.95 &nbsp;&nbsp; f) $23.95",
    "1M Q4 c, e, h, p. 25", ["c) $11.52", "e) $0.83", "h) 6 items at $11.52"],
    "c) $11.50 | e) $0.85 | h) $69.10", "The rest of 1M: Q4 b, d, g, i, j and Q5", 40)
-BL = [[], [], [], []]
 task("l14-task", "L14 · Applied (p. 25)", "Fermi problem", "Uncle Elmer’s free petrol",
-     ["Read the Applied question on page 25.", "a) Is Uncle Elmer right all, some or none of the time?", "b) How much could he save in a year?"],
-     BL, ["Which cents amounts would save him the most?", "If every cash customer did this, how much would one servo lose in a year?"],
-     "Answers: a) Some of the time: only when he pays cash. $40.02 rounds down to $40.00, but a card is charged $40.02. b) One fill a week: 52 × 2c = $1.04. Extension: totals ending in 2 or 7 save 2c.")
+     ["a) Elmer says the extra 2 cents of petrol is free. Is he right all, some or none of the time?", "b) How much could he save in a year?"],
+     ["Elmer always adds 2 cents past an even amount, such as $40.02", "Cash totals are rounded to the nearest 5 cents", "Card payments are charged the exact amount",
+      "Assume he fills up once a week", "1 year = 52 weeks"],
+     ["Which cents amounts would save him the most?", "If 100 cash customers a day did this, how much would one servo lose in a year?"],
+     "Answers: a) Some of the time: only when he pays cash. $40.02 rounds down to $40.00, but a card is charged $40.02. b) One fill a week: 52 × 2c = $1.04. Extension: totals ending in 2 or 7 save 2c. 100 × 2c × 365 = $730.")
 E = "L15 · Powers, roots and Pythagoras"
 we("s6-we3", E, "Powers", 1, "1N Q1, p. 27", ["4² × 4³ &nbsp;&nbsp; and &nbsp;&nbsp; 2² + 3³"],
    ["4² × 4³ = 4⁵", "= 1,024", "2² + 3³ = 4 + 3³", "= 4 + 27", "= 31"], "1,024 and 31",
@@ -362,13 +352,17 @@ we("s6-we5", E, "Pythagoras’ theorem", 3, "1N Q3 i, p. 27", ["i) Short sides o
    "1N Q3 ii, iii, p. 27", ["ii) 12 cm and 15 cm", "iii) 20 cm and 10 cm"],
    "ii) 19.2 cm | iii) 22.4 cm", "The rest of 1N Q3: iv", 40, SVG)
 task("l15-task", "L15 · 1C problem h (p. 7)", "Research question", "The roof timber",
-     ["Read problem h on page 7. Sketch it first.", "a) What shape does it make, and how long is the timber?", "b) What lengths does a hardware store sell, and what would it cost?"],
-     BL, ["The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?"],
-     "Answers: a) a right-angled triangle; √(1.5² + 2²) = √6.25 = 2.5 m. b) Buy the next length up and say what is left over. Extension: √(2.4² − 1.5²) = √3.51 = 1.87 m.")
+     ["Sketch it first.", "a) What shape does the timber make with the upright?", "b) How long does the timber need to be?", "c) What length would you buy, and what would it cost?"],
+     ["The upright is 1.5 m tall and totally straight", "The edge of the roof is 2 m away from the upright", "One straight piece of timber joins the upright to the edge of the roof",
+      "You can cut a piece shorter, but you can’t join two pieces", "Use real lengths and prices from a hardware store"],
+     ["The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?"],
+     "Answers: a) a right-angled triangle. b) √(1.5² + 2²) = √6.25 = 2.5 m. c) Buy the next length up and say what is left over. Extension: √(2.4² − 1.5²) = √3.51 = 1.87 m.")
 task("l16-task", "L16 · Applied (p. 27)", "Problem-solving task", "Jum’s kitchen doors",
-     ["Read Jum’s job on page 27.", "a) Sketch each door and find its dimensions.", "b) Fit all four doors onto one 1200 mm × 900 mm sheet. Draw your layout.", "c) What percentage of the sheet is wasted? Ignore the saw cuts."],
-     BL, ["Jum’s boss adds a fifth door: a square with a 60 cm diagonal. How long is each side?"],
-     "Answers: a) squares with sides 50 cm, 40 cm and 34.6 cm; triangle 50 cm by 35 cm with a long side of 61.0 cm. b) 50 + 34.6 + 35 = 119.6 cm across, with the 40 cm door underneath. c) 6175 ÷ 10,800 = 57% used, 43% wasted. Extension: 60 ÷ √2 = 42.4 cm.")
+     ["Jum is an apprentice cabinet maker. He has to cut four doors.", "a) Sketch each door and find its dimensions.", "b) Fit all four doors onto one sheet. Draw your layout.", "c) What percentage of the sheet is wasted?"],
+     ["The sheet is 1,200 mm × 900 mm", "1 cm = 10 mm", "Ignore the width of the saw cuts"],
+     ["Jum’s boss adds a fifth door: a square with a 60 cm diagonal. How long is each side?"],
+     "Answers: a) squares with sides 50 cm, 40 cm and 34.6 cm; triangle 50 cm by 35 cm with a long side of 61.0 cm. b) 50 + 34.6 + 35 = 119.6 cm across, with the 40 cm door underneath. c) 6175 ÷ 10,800 = 57% used, 43% wasted. Extension: 60 ÷ √2 = 42.4 cm.",
+     table=[["Door", "Shape", "Size"], ["1", "Square", "Area 2,500 cm²"], ["2", "Square", "Area 1,600 cm²"], ["3", "Square", "Area 1,200 cm²"], ["4", "Right-angled triangle", "50 cm high, 35 cm wide"]])
 
 # ------------------------------------------------------------------ AT1
 add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
@@ -431,7 +425,7 @@ CSS = """
 .abtn{font:700 26px 'Nunito Sans',Arial,sans-serif;color:var(--rust);background:none;border:3px solid var(--rust);border-radius:12px;padding:8px 22px;cursor:pointer}
 .abtn:hover{background:#fff3c4}
 .abtn:focus-visible{outline:5px solid var(--orange);outline-offset:3px}
-body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
+body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hidden}
 .slide:has(.task)>.yt-ans{position:absolute;right:100px;top:236px;width:890px;margin:0;font-size:34px;padding:28px 34px}
 .slide:has(.pair) h2,.slide:has(.task) h2,.slide:has(.model) h2{font-size:62px;margin:0 0 26px}
 .slide:has(.pair),.slide:has(.task),.slide:has(.model){padding:84px 100px}
@@ -443,12 +437,16 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 .ext{margin-top:auto;background:#fff3c4;border-left:12px solid var(--orange);border-radius:14px;padding:22px 30px}
 .ext h3{font-size:34px;margin:0 0 8px;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
 .ext p{font-size:31px;margin:0 0 8px}
-.sts{flex:1.1;display:grid;grid-template-rows:repeat(4,auto);gap:16px;align-content:stretch}
-.st{background:var(--card);border-left:12px solid var(--teal);border-radius:14px;padding:16px 28px}
-.st:nth-child(2){border-color:var(--orange)}.st:nth-child(3){border-color:var(--ink)}.st:nth-child(4){border-color:var(--rust)}
-.st h3{font-size:34px;margin:0 0 6px}
-.st ul{padding-left:32px}.st li{font-size:29px;line-height:1.3;margin:0 0 4px}
-.st .blank{display:block;height:100px}
+.tf{flex:1.1;display:flex;flex-direction:column;gap:20px;min-height:0}
+.facts{flex:1;background:var(--card);border-top:12px solid var(--teal);border-radius:18px;padding:26px 36px}
+.facts h3{font-size:36px;margin:0 0 14px;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.facts ul{padding-left:34px;margin:0}.facts li{font-size:32px;line-height:1.3;margin:0 0 11px}
+.ft{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:32px}
+.ft th{font-weight:800;text-align:left;border-bottom:4px solid var(--ink);padding:6px 14px 8px 0}
+.ft td{border-bottom:2px solid #d9d6cb;padding:8px 14px 8px 0}.ft td:first-child{font-weight:700}
+.psc{background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:2px}
+.psc b{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:38px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
+.psc span{font-size:29px}
 .we.model{flex:1}
 .stages2{columns:2;column-gap:60px}
 .stp{break-inside:avoid;margin:0 0 22px}

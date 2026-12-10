@@ -115,7 +115,7 @@ body.answers .yt-ans{display:block}
 .abtn{font:700 26px 'Nunito Sans',Arial,sans-serif;color:var(--rust);background:none;border:3px solid var(--rust);border-radius:12px;padding:8px 22px;cursor:pointer}
 .abtn:hover{background:#fff3c4}
 .abtn:focus-visible{outline:5px solid var(--orange);outline-offset:3px}
-body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
+body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hidden}
 .slide:has(.task)>.yt-ans{position:absolute;right:100px;top:236px;width:890px;margin:0;font-size:34px;padding:28px 34px}
 .slide:has(.pair) h2,.slide:has(.task) h2,.slide:has(.model) h2{font-size:62px;margin:0 0 26px}
 .slide:has(.pair),.slide:has(.task),.slide:has(.model){padding:84px 100px}
@@ -127,12 +127,16 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 .ext{margin-top:auto;background:#fff3c4;border-left:12px solid var(--orange);border-radius:14px;padding:22px 30px}
 .ext h3{font-size:34px;margin:0 0 8px;color:var(--rust);text-transform:uppercase;letter-spacing:.04em}
 .ext p{font-size:31px;margin:0 0 8px}
-.sts{flex:1.1;display:grid;grid-template-rows:repeat(4,auto);gap:16px;align-content:stretch}
-.st{background:var(--card);border-left:12px solid var(--teal);border-radius:14px;padding:16px 28px}
-.st:nth-child(2){border-color:var(--orange)}.st:nth-child(3){border-color:var(--ink)}.st:nth-child(4){border-color:var(--rust)}
-.st h3{font-size:34px;margin:0 0 6px}
-.st ul{padding-left:32px}.st li{font-size:29px;line-height:1.3;margin:0 0 4px}
-.st .blank{display:block;height:100px}
+.tf{flex:1.1;display:flex;flex-direction:column;gap:20px;min-height:0}
+.facts{flex:1;background:var(--card);border-top:12px solid var(--teal);border-radius:18px;padding:26px 36px}
+.facts h3{font-size:36px;margin:0 0 14px;color:var(--teal);text-transform:uppercase;letter-spacing:.04em}
+.facts ul{padding-left:34px;margin:0}.facts li{font-size:32px;line-height:1.3;margin:0 0 11px}
+.ft{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:32px}
+.ft th{font-weight:800;text-align:left;border-bottom:4px solid var(--ink);padding:6px 14px 8px 0}
+.ft td{border-bottom:2px solid #d9d6cb;padding:8px 14px 8px 0}.ft td:first-child{font-weight:700}
+.psc{background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:2px}
+.psc b{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:38px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
+.psc span{font-size:29px}
 .we.model{flex:1}
 .stages2{columns:2;column-gap:60px}
 .stp{break-inside:avoid;margin:0 0 22px}
@@ -264,8 +268,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L7 · 1C problem a (p. 7) · Research question</p>
 <h2>Your turn: your family’s order</h2>
 <div class="task">
-<div class="tq"><p class="q">Find a real menu near you. What would a fish and chips dinner cost for your family?</p><p class="q">Write the whole order as one BODMAS sum.</p><div class="ext"><h3>Extension</h3><p>Is a family pack cheaper? Write both orders as single BODMAS sums and find the saving per person.</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>How many people? What does each person want?</li><li>Which prices do you need?</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate with easy numbers first</li><li>Write one sum, then do one operation per line</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is it close to your estimate?</li><li>Does everyone have a meal?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: the total, and the shop you used</li></ul></div></div>
+<div class="tq"><p class="q">What would a fish and chips dinner cost for your family?</p><p class="q">Write the whole order as one BODMAS sum.</p><div class="ext"><h3>Extension</h3><p>Is a family pack cheaper? Write both orders as single BODMAS sums and find the saving per person.</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>Everyone in your family gets a meal</li><li>Include every item: fish, chips, drinks and any extras</li><li>Estimate first, then look up the prices</li><li>Use a real menu from a shop near you, and name the shop</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Check: estimate first, real prices with the shop named, one operation per line, a full-sentence answer.</p>
 </section>
@@ -528,8 +533,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L8 · 1C problem b (p. 7) · Research question</p>
 <h2>Dinner for 4 with $10</h2>
 <div class="task">
-<div class="tq"><p class="q">What would you cook for you and 3 friends with only $10?</p><p class="q">Use real supermarket prices. If you only use part of a packet, cost that fraction of it.</p><div class="ext"><h3>Extension</h3><p>Scale your meal to feed 10. Which packets won’t split evenly, and what does it really cost at the checkout?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>What is the meal? List every ingredient</li><li>What fraction of each packet will you use?</li><li>We have: $10 for 4 people</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate: about $2.50 each</li><li>Cost of each ingredient = fraction × packet price</li><li>Add them up, then ÷ 4 for the cost per serve</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is the total under $10?</li><li>Is it enough food for 4 people?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: the meal, the total and the cost per serve</li></ul></div></div>
+<div class="tq"><p class="q">What would you buy to cook a dinner for you and 3 friends?</p><p class="q">Find the total cost and the cost per person.</p><div class="ext"><h3>Extension</h3><p>Scale your meal to feed 10. Which packets won’t split evenly, and what does it really cost at the checkout?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>4 people, and everyone gets a full serve</li><li>The most you can spend is $10</li><li>Estimate first, then use real supermarket prices</li><li>If you use part of a packet, only count that fraction of its price</li><li><span class="fr"><span>1</span><span>4</span></span> of a $6 packet is (1 ÷ 4) × 6 = $1.50</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Check: fractions of packets costed correctly, total $10 or less, and at the checkout you pay for whole packets.</p>
 </section>
@@ -606,8 +612,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L9 · 1C problem e (p. 7) · Fermi problem</p>
 <h2>How long would it take you to walk 10 km?</h2>
 <div class="task">
-<div class="tq"><p class="q">No searching yet. Time yourself walking 20 m, then scale it up.</p><p class="q">When would you ever need to walk that far?</p><div class="ext"><h3>Extension</h3><p>A marathon is 42.195 km. What average speed finishes it in 5 hours, in km/h and in m/s?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>Find: the time to walk 10 km</li><li>10 km = 10,000 m</li><li>We need: your time for 20 m</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate first: 1 hour? 2 hours? 5 hours?</li><li>How many lots of 20 m are in 10,000 m?</li><li>Change seconds to minutes, then to hours</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Is it close to your estimate?</li><li>Would you slow down? Check a real 10 km route on a map app</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>One sentence: your time in hours and minutes, and your speed in km/h</li></ul></div></div>
+<div class="tq"><p class="q">a) How long would it take you?</p><p class="q">b) When would you ever need to walk that far?</p><div class="ext"><h3>Extension</h3><p>A marathon is 42.195 km. What average speed finishes it in 5 hours, in km/h and in m/s?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>10 km = 10,000 m</li><li>Time yourself walking 20 m at your normal speed</li><li>Assume you keep that speed the whole way, with no breaks</li><li>No searching until you have an answer. Then check with a map app</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Answers: 10,000 ÷ 20 = 500 lots. At 18 seconds per 20 m: 500 × 18 = 9000 s = 2.5 hours, which is 4 km/h. Extension: 42.195 ÷ 5 = 8.4 km/h, or 2.3 m/s.</p>
 </section>
@@ -615,8 +622,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L10 · Example 3 (p. 18) · Problem-solving task</p>
 <h2>Sami’s pies: mini or maxi?</h2>
 <div class="task">
-<div class="tq"><p class="q">Use the pie facts in Example 3 on page 18.</p><p class="q">a) For each pie, find the ratio of meat and gravy to total weight.</p><p class="q">b) For each pie, find the ratio of meat and gravy cost to selling price.</p><p class="q">c) Which pie should Sami push?</p><p class="q">d) How many of each would he need to sell to make $220?</p><div class="ext"><h3>Extension</h3><p>Sami has 10 kg of filling and must make at least 10 of each pie. What mix makes the most profit?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>What does each question ask for?</li><li>List the weight, filling, price and cost for each pie</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>Estimate: which pie looks better value?</li><li>Simplify each ratio</li><li>Profit on one pie = price − filling cost</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>Do your ratios agree with your estimate?</li><li>What other costs does Sami have?</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>Recommend one pie to Sami, using your numbers</li></ul></div></div>
+<div class="tq"><p class="q">a) For each pie, find the ratio of meat and gravy weight to total weight.</p><p class="q">b) For each pie, find the ratio of meat and gravy cost to selling price.</p><p class="q">c) Which pie is better for Sami to sell? What else would you need to know?</p><p class="q">d) How many of each pie would he need to sell to make $220 profit?</p><div class="ext"><h3>Extension</h3><p>Sami has 10 kg of meat and gravy, sells every pie, and must make at least 10 of each. What mix makes the most profit?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><table class="ft"><tr><th></th><th>Mini</th><th>Maxi</th></tr><tr><td>Selling price</td><td>$2</td><td>$5</td></tr><tr><td>Total weight</td><td>200 g</td><td>500 g</td></tr><tr><td>Meat and gravy</td><td>150 g</td><td>350 g</td></tr></table><ul><li>Meat and gravy costs Sami 40c for every 50 g</li><li>Profit = selling price − meat and gravy cost</li><li>Ignore all other costs for now</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Answers: a) Mini 150 : 200 = 3 : 4, Maxi 350 : 500 = 7 : 10. b) Mini $1.20 : $2 = 3 : 5, Maxi $2.80 : $5 = 14 : 25. c) Maxi: $2.20 profit, not 80c. d) 275 minis or 100 maxis. Extension: 13 minis and 23 maxis, $61.</p>
 </section>
@@ -679,8 +687,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L11 · Keep this for AT1 · Fermi problem</p>
 <h2>Who is coming to your party?</h2>
 <div class="task">
-<div class="tq"><p class="q">You invite 50 people to a party. No searching.</p><p class="q">How many will actually come? How many of them will be vegetarian?</p><div class="ext"><h3>Extension</h3><p>Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>I know …</li><li>I need to guess …</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is … because …</li><li>I think … % will come. … % of 50 = …</li><li>About 1 in 8 people is vegetarian, so …</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>You can’t invite part of a person, so I rounded …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>At my party there will be about … guests, and … of them are vegetarian.</li></ul></div></div>
+<div class="tq"><p class="q">a) How many people will actually come?</p><p class="q">b) How many of them will be vegetarian?</p><div class="ext"><h3>Extension</h3><p>Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You invite 50 people</li><li>Not everyone will come. Choose a percentage and say why</li><li>Assume about 1 in 8 people is vegetarian</li><li>Round to whole people</li><li>No searching</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.</p>
 </section>
@@ -756,8 +765,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L12 · 1C problems c and d (p. 7) · Research question</p>
 <h2>How long to save for a car?</h2>
 <div class="task">
-<div class="tq"><p class="q">Find a car you would buy and its price. Find the hourly rate for a job you could get now.</p><p class="q">You work three 4-hour shifts a week. How long until you can buy it?</p><div class="ext"><h3>Extension</h3><p>The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car.</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>The car costs … and the pay is … an hour</li><li>I will save … % of my pay</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is … weeks because …</li><li>Pay each week = 12 × …</li><li>Savings each week = … % of …</li><li>Weeks = price ÷ savings each week</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>Things I forgot to include are …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>It would take me … weeks to save for a …</li><li>The days I would work are … because …</li></ul></div></div>
+<div class="tq"><p class="q">a) How many weeks would it take you to save for the car?</p><p class="q">b) What changes would you need to make?</p><p class="q">c) Which days and times would you work, and why?</p><div class="ext"><h3>Extension</h3><p>The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car.</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You work three 4-hour shifts a week</li><li>Find a real hourly rate for a job you could get now</li><li>Find the real price of a car you would buy</li><li>Choose what percentage of your pay you will save</li><li>Ignore tax, and assume your pay and the price stay the same</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no, it is 90% × 110% = 99% of the first price.</p>
 </section>
@@ -765,8 +775,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L13 · Practice for AT1 · Problem-solving task</p>
 <h2>BBQ for 100</h2>
 <div class="task">
-<div class="tq"><p class="q">You are feeding 100 people. 10% of them are vegetarian.</p><p class="q">a) Choose one meat recipe and one vegetarian recipe, each with at least five ingredients.</p><p class="q">b) Scale both recipes up.</p><p class="q">c) Write a shopping list with real prices.</p><p class="q">d) Find the total cost and the cost per head.</p><div class="ext"><h3>Extension</h3><p>The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><ul><li>I need to find …</li><li>I know …</li><li>My two recipes are …</li></ul></div><div class="st"><h3>2 Act on and use maths</h3><ul><li>My estimate is $ … a head, so $ … in total</li><li>10% of 100 = …, so … people eat meat</li><li>I scale the recipe by …</li></ul></div><div class="st"><h3>3 Evaluate and reflect</h3><ul><li>My answer is close to / not close to my estimate because …</li><li>I can’t buy part of a packet, so …</li></ul></div><div class="st"><h3>4 Communicate &amp; report</h3><ul><li>The BBQ costs $ … in total, or $ … a head.</li></ul></div></div>
+<div class="tq"><p class="q">a) How many meat and how many vegetarian meals do you need?</p><p class="q">b) Scale both recipes up to feed everyone.</p><p class="q">c) Write a shopping list with prices.</p><p class="q">d) Find the total cost and the cost per head.</p><div class="ext"><h3>Extension</h3><p>The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You are feeding 100 people, one meal each</li><li>10% of them are vegetarian</li><li>Choose one meat recipe and one vegetarian recipe</li><li>Each recipe has at least five ingredients</li><li>Use real prices from a local store, and buy whole packets</li><li>For sauces and pickles, estimate how many bottles you need</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Check: 10 vegetarian and 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.</p>
 </section>
@@ -832,10 +843,11 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L14 · Applied (p. 25) · Fermi problem</p>
 <h2>Uncle Elmer’s free petrol</h2>
 <div class="task">
-<div class="tq"><p class="q">Read the Applied question on page 25.</p><p class="q">a) Is Uncle Elmer right all, some or none of the time?</p><p class="q">b) How much could he save in a year?</p><div class="ext"><h3>Extension</h3><p>Which cents amounts would save him the most?</p><p>If every cash customer did this, how much would one servo lose in a year?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
+<div class="tq"><p class="q">a) Elmer says the extra 2 cents of petrol is free. Is he right all, some or none of the time?</p><p class="q">b) How much could he save in a year?</p><div class="ext"><h3>Extension</h3><p>Which cents amounts would save him the most?</p><p>If 100 cash customers a day did this, how much would one servo lose in a year?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>Elmer always adds 2 cents past an even amount, such as $40.02</li><li>Cash totals are rounded to the nearest 5 cents</li><li>Card payments are charged the exact amount</li><li>Assume he fills up once a week</li><li>1 year = 52 weeks</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
-<p class="yt-ans">Answers: a) Some of the time: only when he pays cash. $40.02 rounds down to $40.00, but a card is charged $40.02. b) One fill a week: 52 × 2c = $1.04. Extension: totals ending in 2 or 7 save 2c.</p>
+<p class="yt-ans">Answers: a) Some of the time: only when he pays cash. $40.02 rounds down to $40.00, but a card is charged $40.02. b) One fill a week: 52 × 2c = $1.04. Extension: totals ending in 2 or 7 save 2c. 100 × 2c × 365 = $730.</p>
 </section>
 <section id="s6-we3" class="slide" data-n="41">
 <p class="eyebrow">L15 · Powers, roots and Pythagoras</p>
@@ -917,17 +929,19 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L15 · 1C problem h (p. 7) · Research question</p>
 <h2>The roof timber</h2>
 <div class="task">
-<div class="tq"><p class="q">Read problem h on page 7. Sketch it first.</p><p class="q">a) What shape does it make, and how long is the timber?</p><p class="q">b) What lengths does a hardware store sell, and what would it cost?</p><div class="ext"><h3>Extension</h3><p>The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
+<div class="tq"><p class="q">Sketch it first.</p><p class="q">a) What shape does the timber make with the upright?</p><p class="q">b) How long does the timber need to be?</p><p class="q">c) What length would you buy, and what would it cost?</p><div class="ext"><h3>Extension</h3><p>The longest timber you can get is 2.4 m. The upright is still 1.5 m. How far out can the roof go now?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>The upright is 1.5 m tall and totally straight</li><li>The edge of the roof is 2 m away from the upright</li><li>One straight piece of timber joins the upright to the edge of the roof</li><li>You can cut a piece shorter, but you can’t join two pieces</li><li>Use real lengths and prices from a hardware store</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
-<p class="yt-ans">Answers: a) a right-angled triangle; √(1.5² + 2²) = √6.25 = 2.5 m. b) Buy the next length up and say what is left over. Extension: √(2.4² − 1.5²) = √3.51 = 1.87 m.</p>
+<p class="yt-ans">Answers: a) a right-angled triangle. b) √(1.5² + 2²) = √6.25 = 2.5 m. c) Buy the next length up and say what is left over. Extension: √(2.4² − 1.5²) = √3.51 = 1.87 m.</p>
 </section>
 <section id="l16-task" class="slide" data-n="45">
 <p class="eyebrow">L16 · Applied (p. 27) · Problem-solving task</p>
 <h2>Jum’s kitchen doors</h2>
 <div class="task">
-<div class="tq"><p class="q">Read Jum’s job on page 27.</p><p class="q">a) Sketch each door and find its dimensions.</p><p class="q">b) Fit all four doors onto one 1200 mm × 900 mm sheet. Draw your layout.</p><p class="q">c) What percentage of the sheet is wasted? Ignore the saw cuts.</p><div class="ext"><h3>Extension</h3><p>Jum’s boss adds a fifth door: a square with a 60 cm diagonal. How long is each side?</p></div></div>
-<div class="sts"><div class="st"><h3>1 Identify the maths</h3><span class="blank"></span></div><div class="st"><h3>2 Act on and use maths</h3><span class="blank"></span></div><div class="st"><h3>3 Evaluate and reflect</h3><span class="blank"></span></div><div class="st"><h3>4 Communicate &amp; report</h3><span class="blank"></span></div></div>
+<div class="tq"><p class="q">Jum is an apprentice cabinet maker. He has to cut four doors.</p><p class="q">a) Sketch each door and find its dimensions.</p><p class="q">b) Fit all four doors onto one sheet. Draw your layout.</p><p class="q">c) What percentage of the sheet is wasted?</p><div class="ext"><h3>Extension</h3><p>Jum’s boss adds a fifth door: a square with a 60 cm diagonal. How long is each side?</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><table class="ft"><tr><th>Door</th><th>Shape</th><th>Size</th></tr><tr><td>1</td><td>Square</td><td>Area 2,500 cm²</td></tr><tr><td>2</td><td>Square</td><td>Area 1,600 cm²</td></tr><tr><td>3</td><td>Square</td><td>Area 1,200 cm²</td></tr><tr><td>4</td><td>Right-angled triangle</td><td>50 cm high, 35 cm wide</td></tr></table><ul><li>The sheet is 1,200 mm × 900 mm</li><li>1 cm = 10 mm</li><li>Ignore the width of the saw cuts</li></ul></div>
+<div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
 <p class="yt-ans">Answers: a) squares with sides 50 cm, 40 cm and 34.6 cm; triangle 50 cm by 35 cm with a long side of 61.0 cm. b) 50 + 34.6 + 35 = 119.6 cm across, with the 40 cm door underneath. c) 6175 ÷ 10,800 = 57% used, 43% wasted. Extension: 60 ÷ √2 = 42.4 cm.</p>
 </section>
