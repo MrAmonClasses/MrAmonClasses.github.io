@@ -90,6 +90,7 @@ body.answers .yt-ans{display:block}
 .fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
 
 
+
 /* ch1-2027 start */
 .we.wk{flex:1.1;padding:36px 44px;position:relative}
 .yt{flex:1}
@@ -138,6 +139,11 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 #l10-charts .facts{padding-top:20px}#l10-charts .facts li{font-size:29px;margin-bottom:6px}#l10-charts .tq .q{font-size:34px}
 #l10-charts>.yt-ans{top:190px;padding:16px 24px;z-index:2}
 .slide.sa#l10-charts .psc,body.answers #l10-charts .psc{visibility:hidden}
+.rule{background:var(--orange);color:var(--ink);border-radius:14px;padding:12px 28px;margin:0 0 18px;font-size:34px;align-self:flex-start}
+.gfile{display:flex;flex-direction:column;gap:2px;background:#e7f2ef;border:4px solid var(--teal);border-radius:14px;padding:14px 28px;color:var(--ink);text-decoration:none}
+.gfile b{font-size:32px;color:var(--teal)}.gfile span{font-size:28px;text-decoration:underline}
+.gfile:hover{background:#d3e8e2}.gfile:focus-visible{outline:6px solid var(--orange);outline-offset:3px}
+.opentask{margin:26px 0 0}.opentask .gfile{display:inline-flex}.opentask .gfile span{text-decoration:none}
 .psc{background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:2px}
 .psc b{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:38px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
 .psc span{font-size:29px}
@@ -647,7 +653,7 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <h1>Percentages</h1>
 <div class="row" style="margin-top:56px;">
 <div class="box rise"><h3>Learning intention</h3><p>We are learning to calculate percentages of amounts and percentage change.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can match a percentage to its fraction and decimal</li><li>I can use the 10% rule to work out other percentages</li><li>I can use percentages with BODMAS</li><li>I can calculate a percentage increase or decrease</li></ul></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can match a percentage to its fraction and decimal</li><li>I can turn a percentage into a decimal, then multiply</li><li>I can use percentages with BODMAS</li><li>I can use difference ÷ start to find a percentage change</li></ul></div>
 </div>
 <p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
@@ -676,18 +682,19 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 </section>
 <section id="s5-we2" class="slide" data-n="31">
 <p class="eyebrow">L11 · Percentages of amounts</p>
-<h2>The 10% rule</h2>
+<h2>Percentage of an amount</h2>
+<p class="rule"><b>“Of” means ×.</b> Turn the percentage into a decimal, then multiply.</p>
 <div class="pair">
 <div class="we wk" style="--wfs:42px">
 <p class="tag">Worked example 2<span class="bk">Fill in 1K Q2, the 250 row, p.&nbsp;21</span></p>
-<p class="q">10%, 20%, 5%, 2.5% and 7.5% of 250</p>
-<p class="step">10%: 250 ÷ 10 = 25</p>
-<p class="step">20%: 25 × 2 = 50</p>
-<p class="step">5%: 25 ÷ 2 = 12.5</p>
-<p class="step">2.5%: 12.5 ÷ 2 = 6.25</p>
-<p class="step">7.5%: 12.5 + 6.25 = 18.75</p>
+<p class="q">10% of 250</p>
+<p class="q">7.5% of 250</p>
+<p class="step">10 ÷ 100 = 0.1</p>
+<p class="step">0.1 × 250 = 25</p>
+<p class="step">7.5 ÷ 100 = 0.075</p>
+<p class="step">0.075 × 250 = 18.75</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">25, 50, 12.5, 6.25 and 18.75</p>
+<p class="ans">25 and 18.75</p>
 </div>
 <div class="yt">
 <p class="tag">Your turn 2<span class="bk">Fill in 1K Q2, the 500 row, p.&nbsp;21</span></p>
@@ -702,19 +709,21 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <h2>Who is coming to your party?</h2>
 <div class="task">
 <div class="tq"><p class="q">a) How many people will actually come?</p><p class="q">b) How many of them will be vegetarian?</p><div class="ext"><h3>Extension</h3><p>Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?</p></div></div>
-<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You invite 50 people</li><li>Not everyone will come. Choose a percentage and say why</li><li>Assume about 1 in 8 people is vegetarian</li><li>Round to whole people</li><li>No searching</li></ul></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You invite 50 people</li><li>Not everyone will come. Choose a percentage and say why</li><li>Assume about 1 in 8 people is vegetarian</li><li>“Of” means ×. 60% of 50 is 0.6 × 50</li><li>Round to whole people</li><li>No searching</li></ul></div>
 <div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
-<p class="yt-ans">One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.</p>
+<p class="yt-ans">One good answer: 0.8 × 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 0.6 × 50 = 30 and 30 × $25 = $750. 0.9 × 50 = 45 and 45 × $25 = $1,125.</p>
 </section>
 <section id="s5-we3" class="slide" data-n="33">
 <p class="eyebrow">L12 · Percentage change</p>
 <h2>Percentage off and percentage on</h2>
+<p class="rule"><b>“Of” means ×.</b> Turn the percentage into a decimal, then multiply.</p>
 <div class="pair">
 <div class="we wk" style="--wfs:44px">
 <p class="tag">Worked example 1<span class="bk">Fill in 1L Q1 c, p.&nbsp;23</span></p>
 <p class="q">c) $40,000 − 25%</p>
-<p class="step">25% of 40,000 = 10,000</p>
+<p class="step">25 ÷ 100 = 0.25</p>
+<p class="step">0.25 × 40,000 = 10,000</p>
 <p class="step">40,000 − 10,000</p>
 <p class="step">= 30,000</p>
 <p class="cue">Click or press → for the next step</p>
@@ -732,11 +741,14 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <section id="s5-we4" class="slide" data-n="34">
 <p class="eyebrow">L12 · Percentage change</p>
 <h2>Percentages with BODMAS</h2>
+<p class="rule"><b>“Of” means ×.</b> Turn the percentage into a decimal, then multiply.</p>
 <div class="pair">
-<div class="we wk" style="--wfs:44px">
+<div class="we wk" style="--wfs:42px">
 <p class="tag">Worked example 2<span class="bk">Fill in 1L Q1 e, p.&nbsp;23</span></p>
 <p class="q">e) $6,000 ÷ 50 + 22.5% of $1,000</p>
-<p class="step">= 120 + 22.5% of 1,000</p>
+<p class="step">22.5 ÷ 100 = 0.225</p>
+<p class="step">6,000 ÷ 50 + 0.225 × 1,000</p>
+<p class="step">= 120 + 0.225 × 1,000</p>
 <p class="step">= 120 + 225</p>
 <p class="step">= 345</p>
 <p class="cue">Click or press → for the next step</p>
@@ -754,17 +766,18 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <section id="s5-we5" class="slide" data-n="35">
 <p class="eyebrow">L12 · Percentage change</p>
 <h2>Percentage change</h2>
+<p class="rule"><b>Percentage change = difference ÷ start × 100.</b> Difference = highest − lowest. Start = the first amount.</p>
 <div class="pair">
-<div class="we wk" style="--wfs:42px">
+<div class="we wk" style="--wfs:40px">
 <p class="tag">Worked example 3<span class="bk">Fill in 1L Q2 b, p.&nbsp;23</span></p>
 <p class="q">b) A wage was $12 an hour in 2023 and $18 in 2024</p>
-<p class="step">(end − start) ÷ start × 100</p>
-<p class="step">= (18 − 12) ÷ 12 × 100</p>
-<p class="step">= 6 ÷ 12 × 100</p>
+<p class="step">Difference = 18 − 12 = 6</p>
+<p class="step">Start = 12</p>
+<p class="step">6 ÷ 12 × 100</p>
 <p class="step">= 0.5 × 100</p>
 <p class="step">= 50</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">50% increase</p>
+<p class="ans">It went up: 50% increase</p>
 </div>
 <div class="yt">
 <p class="tag">Your turn 3<span class="bk">Fill in 1L Q2 c, e, p.&nbsp;23</span></p>
@@ -780,20 +793,21 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <h2>How long to save for a car?</h2>
 <div class="task">
 <div class="tq"><p class="q">a) How many weeks would it take you to save for the car?</p><p class="q">b) What changes would you need to make?</p><p class="q">c) Which days and times would you work, and why?</p><div class="ext"><h3>Extension</h3><p>The price drops 10%, then rises 10%. Is it back where it started? Prove it with your car.</p></div></div>
-<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You work three 4-hour shifts a week</li><li>Find a real hourly rate for a job you could get now</li><li>Find the real price of a car you would buy</li><li>Choose what percentage of your pay you will save</li><li>Ignore tax, and assume your pay and the price stay the same</li></ul></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You work three 4-hour shifts a week</li><li>Find a real hourly rate for a job you could get now</li><li>Find the real price of a car you would buy</li><li>Choose what percentage of your pay you will save. “Of” means ×</li><li>Ignore tax, and assume your pay and the price stay the same</li></ul></div>
 <div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
-<p class="yt-ans">Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no, it is 90% × 110% = 99% of the first price.</p>
+<p class="yt-ans">Check: 12 hours × the hourly rate, a sensible savings percentage, and weeks = price ÷ weekly savings. Extension: no. A $10,000 car drops 0.1 × 10,000 = 1,000 to $9,000, then rises 0.1 × 9,000 = 900 to $9,900. That is 100 ÷ 10,000 × 100 = 1% less than the start.</p>
 </section>
 <section id="l13-task" class="slide" data-n="37">
 <p class="eyebrow">L13 · Practice for AT1 · Problem-solving task</p>
 <h2>BBQ for 100</h2>
 <div class="task">
-<div class="tq"><p class="q">a) How many meat and how many vegetarian meals do you need?</p><p class="q">b) Scale both recipes up to feed everyone.</p><p class="q">c) Write a shopping list with prices.</p><p class="q">d) Find the total cost and the cost per head.</p><div class="ext"><h3>Extension</h3><p>The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost?</p></div></div>
-<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You are feeding 100 people, one meal each</li><li>10% of them are vegetarian</li><li>Choose one meat recipe and one vegetarian recipe</li><li>Each recipe has at least five ingredients</li><li>Use real prices from a local store, and buy whole packets</li><li>For sauces and pickles, estimate how many bottles you need</li></ul></div>
+<div class="tq"><p class="q">a) How many meat and how many vegetarian meals do you need?</p><p class="q">b) Scale both recipes up to feed everyone.</p><p class="q">c) Write a shopping list with prices.</p><p class="q">d) Find the total cost and the cost per head.</p><div class="ext"><h3>Extension</h3><p>The number of vegetarians goes from 10% to 15%. What is the percentage change in the total cost? Use difference ÷ start × 100.</p></div></div>
+<div class="tf"><div class="facts"><h3>What you need to know</h3><ul><li>You are feeding 100 people, one meal each</li><li>10% of them are vegetarian. “Of” means ×</li><li>Choose one meat recipe and one vegetarian recipe</li><li>Each recipe has at least five ingredients</li><li>Use real prices from a local store, and buy whole packets</li><li>For sauces and pickles, estimate how many bottles you need</li></ul></div>
+<a class="gfile" href="https://docs.google.com/spreadsheets/d/1VUnpUdRXWQ0S95s_GBr507wObgXANXjN7uisGiYY7Ew/copy" target="_blank" rel="noopener"><b>We’re making this in Google Sheets</b><span>Get your own copy of the costing sheet ↗</span></a>
 <div class="psc"><b>Use the problem-solving cycle</b><span>Work on your double-page printout</span></div></div>
 </div>
-<p class="yt-ans">Check: 10 vegetarian and 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.</p>
+<p class="yt-ans">Check: 0.1 × 100 = 10 vegetarian and 100 − 10 = 90 meat serves, whole packets on the shopping list, cost per head = total ÷ 100.</p>
 </section>
 <section id="s6-li" class="slide dark" data-n="38">
 <p class="eyebrow">L14 to L16 · Book pp. 24–27 · Activities 1M, 1N</p>
@@ -962,12 +976,13 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <section id="at1" class="slide dark" data-n="47">
 <p class="eyebrow">L17 to L19 · Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
 <h1>Party by the Numbers</h1>
-<div class="row" style="margin-top:48px;">
+<div class="row" style="margin-top:24px;">
 <div class="box"><h3>What you will do</h3><ul>
-<li><b>Part A:</b> predict your guests and their dietary needs, then estimate</li>
-<li><b>Part B:</b> calculate food, drinks and other items, per person and in total</li>
-<li><b>Part C:</b> plan cupcakes, pass the parcel, the dance-off and one activity of your own</li>
-<li><b>Part D:</b> get three quotes (catering, drinks, entertainment) and compare them with doing it yourself</li></ul></div>
+<li><b>Part A:</b> predict your guests, then estimate</li>
+<li><b>Part B:</b> work out the food, drinks and total cost</li>
+<li><b>Part C:</b> plan four party activities</li>
+<li><b>Part D:</b> get three quotes and compare them with doing it yourself</li></ul>
+<p class="opentask"><a class="gfile" href="https://docs.google.com/document/d/1OPHjTy639-ADEdSDriSvuEtW4mMeE7WrzHPgaDKYOPc/edit" target="_blank" rel="noopener"><b>Open the AT1 task sheet ↗</b><span>Everything to do, hand in and how you are marked</span></a></p></div>
 <div class="box"><h3>Hand in</h3><ul>
 <li>Your costing spreadsheet</li><li>A point-form summary with all working</li><li>The four stages of the problem-solving cycle</li><li>The Problem-Solving &amp; Toolkit page (p. 32)</li></ul>
 <h3 style="margin-top:26px">Before L17</h3><ul><li>Have your L11 guest numbers ready</li><li>Ask for emailed quotes by L16. Say it is a school project and don’t book anything</li></ul></div>
@@ -992,7 +1007,7 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 <script>
 {
 const S=[...document.querySelectorAll('.slide')],N=S.length,stage=document.getElementById('stage');
-const SECS={"sec-1": 2, "sec-2": 9, "sec-3": 12, "sec-4": 17, "sec-5": 29, "sec-6": 38, "at1": 47},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "BODMAS: \u00d7 and \u00f7 before + and \u2212", "sec": null, "li": false}, {"n": 4, "t": "BODMAS with money", "sec": null, "li": false}, {"n": 5, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 6, "t": "The 4-stage problem-solving cycle", "sec": null, "li": false}, {"n": 7, "t": "L7 Research question, solved together: fish and chips dinner", "sec": null, "li": false}, {"n": 8, "t": "L7 Research question: Your turn: your family\u2019s order", "sec": null, "li": false}, {"n": 9, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 10, "t": "Adding: line up the decimal points", "sec": null, "li": false}, {"n": 11, "t": "Adding and subtracting together", "sec": null, "li": false}, {"n": 12, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 13, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 14, "t": "Multiplying negatives and decimals", "sec": null, "li": false}, {"n": 15, "t": "Dividing with a carry", "sec": null, "li": false}, {"n": 16, "t": "Dividing negatives and decimals", "sec": null, "li": false}, {"n": 17, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 18, "t": "A fraction is a division: top \u00f7 bottom", "sec": null, "li": false}, {"n": 19, "t": "Multiplying fractions", "sec": null, "li": false}, {"n": 20, "t": "Dividing fractions", "sec": null, "li": false}, {"n": 21, "t": "Fractions, decimals and percentages together", "sec": null, "li": false}, {"n": 22, "t": "L8 Research question: Dinner for 4 with $10", "sec": null, "li": false}, {"n": 23, "t": "Big amounts of money", "sec": null, "li": false}, {"n": 24, "t": "Ratios and percentages", "sec": null, "li": false}, {"n": 25, "t": "Rates", "sec": null, "li": false}, {"n": 26, "t": "L9 Fermi problem: How long would it take you to walk 10 km?", "sec": null, "li": false}, {"n": 27, "t": "L10 Problem-solving task: Sami\u2019s pies: mini or maxi?", "sec": null, "li": false}, {"n": 28, "t": "L10 Part 2: make the charts: Show Sami the numbers", "sec": null, "li": false}, {"n": 29, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 30, "t": "Percentages as parts of a shape", "sec": null, "li": false}, {"n": 31, "t": "The 10% rule", "sec": null, "li": false}, {"n": 32, "t": "L11 Fermi problem: Who is coming to your party?", "sec": null, "li": false}, {"n": 33, "t": "Percentage off and percentage on", "sec": null, "li": false}, {"n": 34, "t": "Percentages with BODMAS", "sec": null, "li": false}, {"n": 35, "t": "Percentage change", "sec": null, "li": false}, {"n": 36, "t": "L12 Research question: How long to save for a car?", "sec": null, "li": false}, {"n": 37, "t": "L13 Problem-solving task: BBQ for 100", "sec": null, "li": false}, {"n": 38, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 39, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 40, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 41, "t": "L14 Fermi problem: Uncle Elmer\u2019s free petrol", "sec": null, "li": false}, {"n": 42, "t": "Powers", "sec": null, "li": false}, {"n": 43, "t": "Square roots", "sec": null, "li": false}, {"n": 44, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 45, "t": "L15 Research question: The roof timber", "sec": null, "li": false}, {"n": 46, "t": "L16 Problem-solving task: Jum\u2019s kitchen doors", "sec": null, "li": false}, {"n": 47, "t": "Party by the Numbers", "sec": "at1", "li": true}];
+const SECS={"sec-1": 2, "sec-2": 9, "sec-3": 12, "sec-4": 17, "sec-5": 29, "sec-6": 38, "at1": 47},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "BODMAS: \u00d7 and \u00f7 before + and \u2212", "sec": null, "li": false}, {"n": 4, "t": "BODMAS with money", "sec": null, "li": false}, {"n": 5, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 6, "t": "The 4-stage problem-solving cycle", "sec": null, "li": false}, {"n": 7, "t": "L7 Research question, solved together: fish and chips dinner", "sec": null, "li": false}, {"n": 8, "t": "L7 Research question: Your turn: your family\u2019s order", "sec": null, "li": false}, {"n": 9, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 10, "t": "Adding: line up the decimal points", "sec": null, "li": false}, {"n": 11, "t": "Adding and subtracting together", "sec": null, "li": false}, {"n": 12, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 13, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 14, "t": "Multiplying negatives and decimals", "sec": null, "li": false}, {"n": 15, "t": "Dividing with a carry", "sec": null, "li": false}, {"n": 16, "t": "Dividing negatives and decimals", "sec": null, "li": false}, {"n": 17, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 18, "t": "A fraction is a division: top \u00f7 bottom", "sec": null, "li": false}, {"n": 19, "t": "Multiplying fractions", "sec": null, "li": false}, {"n": 20, "t": "Dividing fractions", "sec": null, "li": false}, {"n": 21, "t": "Fractions, decimals and percentages together", "sec": null, "li": false}, {"n": 22, "t": "L8 Research question: Dinner for 4 with $10", "sec": null, "li": false}, {"n": 23, "t": "Big amounts of money", "sec": null, "li": false}, {"n": 24, "t": "Ratios and percentages", "sec": null, "li": false}, {"n": 25, "t": "Rates", "sec": null, "li": false}, {"n": 26, "t": "L9 Fermi problem: How long would it take you to walk 10 km?", "sec": null, "li": false}, {"n": 27, "t": "L10 Problem-solving task: Sami\u2019s pies: mini or maxi?", "sec": null, "li": false}, {"n": 28, "t": "L10 Part 2: make the charts: Show Sami the numbers", "sec": null, "li": false}, {"n": 29, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 30, "t": "Percentages as parts of a shape", "sec": null, "li": false}, {"n": 31, "t": "Percentage of an amount", "sec": null, "li": false}, {"n": 32, "t": "L11 Fermi problem: Who is coming to your party?", "sec": null, "li": false}, {"n": 33, "t": "Percentage off and percentage on", "sec": null, "li": false}, {"n": 34, "t": "Percentages with BODMAS", "sec": null, "li": false}, {"n": 35, "t": "Percentage change", "sec": null, "li": false}, {"n": 36, "t": "L12 Research question: How long to save for a car?", "sec": null, "li": false}, {"n": 37, "t": "L13 Problem-solving task: BBQ for 100", "sec": null, "li": false}, {"n": 38, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 39, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 40, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 41, "t": "L14 Fermi problem: Uncle Elmer\u2019s free petrol", "sec": null, "li": false}, {"n": 42, "t": "Powers", "sec": null, "li": false}, {"n": 43, "t": "Square roots", "sec": null, "li": false}, {"n": 44, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 45, "t": "L15 Research question: The roof timber", "sec": null, "li": false}, {"n": 46, "t": "L16 Problem-solving task: Jum\u2019s kitchen doors", "sec": null, "li": false}, {"n": 47, "t": "Party by the Numbers", "sec": "at1", "li": true}];
 let cur=0,buf='',bt=0;
 const fit=()=>{const s=Math.min(innerWidth/1920,(innerHeight-64)/1080);stage.style.transform=`translate(-50%,calc(-50% - 26px)) scale(${s})`};
 const B=i=>[...S[i].querySelectorAll('.we .step,.we .ans')];
