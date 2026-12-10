@@ -1,4 +1,6 @@
-"""Writes the Chapter 1 worked examples from ch1_we.py into the slides
+"""PARKED FOR 2028. Do not run in 2027: it would overwrite the 2027 deck built by build_ch1.py.
+
+Writes the Chapter 1 worked examples from ch1_we.py into the slides
 (vm-numeracy/chapter-1.html) and into ch1_content.py (worksheets), and turns
 every typed fraction on the slides into a stacked fraction.
 
