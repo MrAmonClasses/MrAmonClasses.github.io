@@ -90,7 +90,6 @@ body.answers .yt-ans{display:block}
 .fr>span:first-child{border-bottom:.09em solid currentColor;padding:0 .12em}
 
 
-
 /* ch1-2027 start */
 .we.wk{flex:1.1;padding:36px 44px;position:relative}
 .yt{flex:1}
@@ -102,6 +101,10 @@ body.answers .yt-ans{display:block}
 .we.wk .ans{margin-top:14px}
 .we.wk .tag,.yt .tag{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .bk{font:700 25px/1.25 'Nunito Sans',Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:#ecebe4;border-radius:10px;padding:6px 16px}
+.nofr{background:#e7f2ef;border-radius:14px;padding:16px 24px 10px;margin:8px 0 10px;align-self:stretch}
+.nofr:has(.nh.hid){visibility:hidden}
+.we.wk .nofr .step{font-size:34px;margin:0 0 6px}
+.we.wk .nofr .nh{font-size:28px;font-weight:800;color:var(--teal)}
 .youdo{margin:auto 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 24px;font-size:32px;line-height:1.3}
 .youdo b{color:var(--orange);font-family:'Oswald',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:12px}
 .yt-ans{font-size:30px;line-height:1.4}
@@ -221,7 +224,7 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="tag">Your turn 3<span class="bk">Fill in 1D Q1 k, p.&nbsp;9</span></p>
 <p class="q">k) 24 hours at $15</p>
 <div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span>$360</span></p></div>
-<p class="youdo"><b>Continue with</b> The rest of 1D: Q1 a, c, n–r and Q2. Leave Q1 d, h, i, j for L8 and L12</p>
+<p class="youdo"><b>Continue with</b> The rest of 1D: Q1 a, c, d, h, i, j, n–r and Q2</p>
 </div>
 </div>
 </section>
@@ -287,10 +290,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="ans">= 2,747.5</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 1<span class="bk">Fill in 1E Q1 and the ? in the Addition box, p.&nbsp;11</span></p>
+<p class="tag">Your turn 1<span class="bk">Fill in 1E Q1, p.&nbsp;11</span></p>
 <p class="q">Q1) 53 + 556 + 3,500 + 11.55</p>
-<p class="q">Addition box) 90 + 125 + 57 + 350</p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>Q1) 4,120.55</span><span>Addition box) 622</span></p></div>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span>4,120.55</span></p></div>
 </div>
 </div>
 </section>
@@ -308,10 +310,9 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="ans">= 137</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 2<span class="bk">Fill in 1E Q2 and the ? in the Subtraction box, p.&nbsp;11</span></p>
+<p class="tag">Your turn 2<span class="bk">Fill in 1E Q2, p.&nbsp;11</span></p>
 <p class="q">Q2) 1,000 − 520 + 48.5 − 125 − 90</p>
-<p class="q">Subtraction box) −250 + 125 − 72.5 − 10</p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>Q2) 313.5</span><span>Subtraction box) −207.5</span></p></div>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span>313.5</span></p></div>
 </div>
 </div>
 </section>
@@ -418,23 +419,24 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="eyebrow">L8 to L10 · Book pp. 16–19 · Activities 1H, 1I, 1J</p>
 <h1>Fractions and ratios</h1>
 <div class="row" style="margin-top:56px;">
-<div class="box rise"><h3>Learning intention</h3><p>We are learning to calculate with fractions and decimals, and to use ratios and rates in real situations.</p></div>
-<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can change fractions to decimals and back</li><li>I can add, multiply and divide fractions</li><li>I can write a ratio as a percentage</li><li>I can work out a rate with its units</li></ul></div>
+<div class="box rise"><h3>Learning intention</h3><p>We are learning to calculate with fractions, with or without a fraction button, and to use ratios and rates in real situations.</p></div>
+<div class="box rise d1"><h3>Success criteria</h3><ul><li>I can change fractions to decimals and back</li><li>I can multiply, divide and add fractions</li><li>I can type a fraction as a division in brackets</li><li>I can write a ratio as a percentage</li><li>I can work out a rate with its units</li></ul></div>
 </div>
 <p class="backlink"><a href="#1">← Chapter 1 contents</a></p>
 </section>
 <section id="s4-we1" class="slide" data-n="18">
 <p class="eyebrow">L8 · Fractions and decimals</p>
-<h2>Fractions to decimals and back</h2>
+<h2>A fraction is a division: top ÷ bottom</h2>
 <div class="pair">
-<div class="we wk" style="--wfs:42px">
+<div class="we wk" style="--wfs:35px">
 <p class="tag">Worked example 1<span class="bk">Fill in 1H columns 2 and 3, p.&nbsp;16</span></p>
 <p class="q"><span class="fr"><span>11</span><span>3</span></span> as a decimal, and 2.50 as a fraction</p>
-<p class="step">11 ÷ 3 = 3.666…</p>
+<p class="step"><span class="fr"><span>11</span><span>3</span></span> = 11 ÷ 3</p>
 <p class="step">= 3.67</p>
 <p class="step">2.50 = 2 <span class="fr"><span>50</span><span>100</span></span></p>
 <p class="step">= 2 <span class="fr"><span>1</span><span>2</span></span></p>
 <p class="step">= <span class="fr"><span>5</span><span>2</span></span></p>
+<p class="step">Check: 5 ÷ 2 = 2.5</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">3.67 and <span class="fr"><span>5</span><span>2</span></span></p>
 </div>
@@ -449,61 +451,76 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 </section>
 <section id="s4-we2" class="slide" data-n="19">
 <p class="eyebrow">L8 · Fractions and decimals</p>
-<h2>Adding fractions: different denominators</h2>
+<h2>Multiplying fractions</h2>
 <div class="pair">
 <div class="we wk" style="--wfs:44px">
-<p class="tag">Worked example 2<span class="bk">Fill in 1D Q1 j, p.&nbsp;9</span></p>
-<p class="q">j) <span class="fr"><span>3</span><span>4</span></span> + <span class="fr"><span>2</span><span>8</span></span> + <span class="fr"><span>5</span><span>16</span></span></p>
-<p class="step">= <span class="fr"><span>12</span><span>16</span></span> + <span class="fr"><span>4</span><span>16</span></span> + <span class="fr"><span>5</span><span>16</span></span></p>
-<p class="step">= <span class="fr"><span>21</span><span>16</span></span></p>
-<p class="step">= 1 <span class="fr"><span>5</span><span>16</span></span></p>
+<p class="tag">Worked example 2<span class="bk">Fill in 1I b, p.&nbsp;17</span></p>
+<p class="q">b) <span class="fr"><span>3</span><span>7</span></span> × <span class="fr"><span>9</span><span>7</span></span></p>
+<p class="step">= <span class="fr"><span>27</span><span>49</span></span></p>
+<div class="nofr"><p class="step nh">If your calculator doesn’t have a fraction option</p>
+<p class="step">(3 ÷ 7) × (9 ÷ 7)</p>
+<p class="step">= 0.55</p>
+<p class="step">Check: 27 ÷ 49 = 0.55</p>
+</div>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= 1 <span class="fr"><span>5</span><span>16</span></span></p>
+<p class="ans">= <span class="fr"><span>27</span><span>49</span></span> or 0.55</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 2<span class="bk">Fill in 1I a, p.&nbsp;17</span></p>
-<p class="q">a) <span class="fr"><span>1</span><span>2</span></span> + 0.5 + 50%</p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span>1 <span class="fr"><span>1</span><span>2</span></span></span></p></div>
+<p class="tag">Your turn 2<span class="bk">Fill in 1I c, d, p.&nbsp;17</span></p>
+<p class="q">c) 0.25 × <span class="fr"><span>3</span><span>2</span></span></p>
+<p class="q">d) <span class="fr"><span>1</span><span>4</span></span> × 0.75</p>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>c) <span class="fr"><span>3</span><span>8</span></span> or 0.375</span><span>d) <span class="fr"><span>3</span><span>16</span></span> or 0.1875</span></p></div>
 </div>
 </div>
 </section>
 <section id="s4-we3" class="slide" data-n="20">
 <p class="eyebrow">L8 · Fractions and decimals</p>
-<h2>Multiplying fractions</h2>
+<h2>Dividing fractions</h2>
 <div class="pair">
-<div class="we wk" style="--wfs:44px">
-<p class="tag">Worked example 3<span class="bk">Fill in 1D Q1 i, p.&nbsp;9</span></p>
-<p class="q">i) <span class="fr"><span>3</span><span>2</span></span> × <span class="fr"><span>4</span><span>2</span></span></p>
-<p class="step">= <span class="fr"><span>12</span><span>4</span></span></p>
-<p class="step">= 3</p>
+<div class="we wk" style="--wfs:40px">
+<p class="tag">Worked example 3<span class="bk">Fill in 1I e, p.&nbsp;17</span></p>
+<p class="q">e) <span class="fr"><span>4</span><span>5</span></span> ÷ <span class="fr"><span>5</span><span>4</span></span></p>
+<p class="step">= <span class="fr"><span>4</span><span>5</span></span> × <span class="fr"><span>4</span><span>5</span></span></p>
+<p class="step">= <span class="fr"><span>16</span><span>25</span></span></p>
+<div class="nofr"><p class="step nh">If your calculator doesn’t have a fraction option</p>
+<p class="step">(4 ÷ 5) ÷ (5 ÷ 4)</p>
+<p class="step">= 0.8 ÷ 1.25</p>
+<p class="step">= 0.64</p>
+<p class="step">No brackets gives 0.04, which is wrong</p>
+</div>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= 3</p>
+<p class="ans">= <span class="fr"><span>16</span><span>25</span></span> or 0.64</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 3<span class="bk">Fill in 1I b, c, p.&nbsp;17</span></p>
-<p class="q">b) <span class="fr"><span>3</span><span>7</span></span> × <span class="fr"><span>9</span><span>7</span></span></p>
-<p class="q">c) 0.25 × <span class="fr"><span>3</span><span>2</span></span></p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>b) <span class="fr"><span>27</span><span>49</span></span></span><span>c) <span class="fr"><span>3</span><span>8</span></span></span></p></div>
+<p class="tag">Your turn 3<span class="bk">Fill in 1I h, p.&nbsp;17</span></p>
+<p class="q">h) 0.5 ÷ 1.5 × <span class="fr"><span>5</span><span>2</span></span></p>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span><span class="fr"><span>5</span><span>6</span></span> or 0.83</span></p></div>
 </div>
 </div>
 </section>
 <section id="s4-we4" class="slide" data-n="21">
 <p class="eyebrow">L8 · Fractions and decimals</p>
-<h2>Dividing fractions</h2>
+<h2>Fractions, decimals and percentages together</h2>
 <div class="pair">
-<div class="we wk" style="--wfs:44px">
-<p class="tag">Worked example 4<span class="bk">Fill in 1I e, p.&nbsp;17</span></p>
-<p class="q">e) <span class="fr"><span>4</span><span>5</span></span> ÷ <span class="fr"><span>5</span><span>4</span></span></p>
-<p class="step">= <span class="fr"><span>4</span><span>5</span></span> × <span class="fr"><span>4</span><span>5</span></span></p>
-<p class="step">= <span class="fr"><span>16</span><span>25</span></span></p>
+<div class="we wk" style="--wfs:33px">
+<p class="tag">Worked example 4<span class="bk">Fill in 1I a, p.&nbsp;17</span></p>
+<p class="q">a) <span class="fr"><span>1</span><span>2</span></span> + 0.5 + 50%</p>
+<p class="step">= <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span> + <span class="fr"><span>1</span><span>2</span></span></p>
+<p class="step">= <span class="fr"><span>3</span><span>2</span></span></p>
+<p class="step">= 1 <span class="fr"><span>1</span><span>2</span></span></p>
+<div class="nofr"><p class="step nh">If your calculator doesn’t have a fraction option</p>
+<p class="step">(1 ÷ 2) + 0.5 + (50 ÷ 100)</p>
+<p class="step">= 0.5 + 0.5 + 0.5</p>
+<p class="step">= 1.5</p>
+</div>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= <span class="fr"><span>16</span><span>25</span></span></p>
+<p class="ans">= 1 <span class="fr"><span>1</span><span>2</span></span> or 1.5</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 4<span class="bk">Fill in 1I h, p.&nbsp;17</span></p>
-<p class="q">h) 0.5 ÷ 1.5 × <span class="fr"><span>5</span><span>2</span></span></p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span><span class="fr"><span>5</span><span>6</span></span></span></p></div>
-<p class="youdo"><b>Continue with</b> The rest of 1I: d, f, g</p>
+<p class="tag">Your turn 4<span class="bk">Fill in 1I g, p.&nbsp;17</span></p>
+<p class="q">g) 46.5 × <span class="fr"><span>7</span><span>4</span></span> − <span class="fr"><span>20</span><span>2</span></span></p>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answer</button><p class="yt-ans"><span>71.375</span></p></div>
+<p class="youdo"><b>Continue with</b> The rest of 1I: f</p>
 </div>
 </div>
 </section>
@@ -525,7 +542,7 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="q">b) $250,000 in words and as a fraction of a million</p>
 <p class="step">Two hundred and fifty thousand dollars</p>
 <p class="step">250,000 ÷ 1,000,000 = 0.25</p>
-<p class="step">0.25 = <span class="fr"><span>1</span><span>4</span></span></p>
+<p class="step"><span class="fr"><span>1</span><span>4</span></span> = 1 ÷ 4 = 0.25</p>
 <p class="cue">Click or press → for the next step</p>
 <p class="ans">A quarter of a million dollars</p>
 </div>
@@ -569,8 +586,8 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="q">b) 60 km at 90 km/h. How long?</p>
 <p class="q">e) 712 hot dogs in 16 hours. How many per hour?</p>
 <p class="step">b) 60 ÷ 90 = <span class="fr"><span>2</span><span>3</span></span> hour</p>
-<p class="step"><span class="fr"><span>2</span><span>3</span></span> × 60 = 40</p>
-<p class="step">40 minutes</p>
+<p class="step"><span class="fr"><span>2</span><span>3</span></span> × 60 = (2 ÷ 3) × 60</p>
+<p class="step">= 40 minutes</p>
 <p class="step">e) 712 ÷ 16 = 44.5</p>
 <p class="step">44.5 per hour</p>
 <p class="cue">Click or press → for the next step</p>
@@ -620,7 +637,7 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <p class="tag">Worked example 1<span class="bk">Fill in 1K Q1 d, p.&nbsp;21</span></p>
 <p class="q">d) Colour 12.5% of the circle</p>
 <p class="step">12.5 ÷ 100 = 0.125</p>
-<p class="step">0.125 = <span class="fr"><span>1</span><span>8</span></span></p>
+<p class="step"><span class="fr"><span>1</span><span>8</span></span> = 1 ÷ 8 = 0.125</p>
 <p class="step">Cut it into 8 equal parts</p>
 <p class="step">Colour 1 part<svg aria-label="A circle cut into 8 equal parts with 1 part coloured" width="290" height="290" viewBox="-105 -105 210 210" style="position:absolute;right:50px;bottom:170px"><circle r="100" fill="#fffdf8" stroke="#1f2326" stroke-width="3"/><path d="M0 0 L0 -100 A100 100 0 0 1 70.7 -70.7 Z" fill="#1f7a6e"/><path d="M0 -100V100M-100 0H100M-70.7 -70.7L70.7 70.7M-70.7 70.7L70.7 -70.7" stroke="#1f2326" stroke-width="3"/></svg></p>
 <p class="cue">Click or press → for the next step</p>
@@ -672,22 +689,20 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <h2>Percentage off and percentage on</h2>
 <div class="pair">
 <div class="we wk" style="--wfs:44px">
-<p class="tag">Worked example 1<span class="bk">Fill in 1D Q1 d, p.&nbsp;9</span></p>
-<p class="q">d) 1,000 − 17% + 50</p>
-<p class="step">17% of 1,000 = 170</p>
-<p class="step">1,000 − 170 + 50</p>
-<p class="step">= 830 + 50</p>
-<p class="step">= 880</p>
+<p class="tag">Worked example 1<span class="bk">Fill in 1L Q1 c, p.&nbsp;23</span></p>
+<p class="q">c) $40,000 − 25%</p>
+<p class="step">25% of 40,000 = 10,000</p>
+<p class="step">40,000 − 10,000</p>
+<p class="step">= 30,000</p>
 <p class="cue">Click or press → for the next step</p>
-<p class="ans">= 880</p>
+<p class="ans">= $30,000</p>
 </div>
 <div class="yt">
-<p class="tag">Your turn 1<span class="bk">Fill in 1L Q1 a, c, p.&nbsp;23 and 1D Q1 h, p.&nbsp;9</span></p>
-<p class="q">1L a) 75% of $500</p>
-<p class="q">1L c) $40,000 − 25%</p>
-<p class="q">1D h) 4 at $16.50 and 3 at $19.95, less 10%</p>
-<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>1L a) $375</span><span>1L c) $30,000</span><span>1D h) $113.27</span></p></div>
-<p class="youdo"><b>Continue with</b> 1L Q1 b, j, k, l, m</p>
+<p class="tag">Your turn 1<span class="bk">Fill in 1L Q1 a, k, p.&nbsp;23</span></p>
+<p class="q">a) 75% of $500</p>
+<p class="q">k) $100 + 100%</p>
+<div class="av"><button type="button" class="abtn" aria-expanded="false">Show answers</button><p class="yt-ans"><span>a) $375</span><span>k) $200</span></p></div>
+<p class="youdo"><b>Continue with</b> 1L Q1 b, j, l, m</p>
 </div>
 </div>
 </section>
@@ -949,7 +964,7 @@ body.answers .slide:has(.task) .sts,.slide.sa:has(.task) .sts{visibility:hidden}
 <script>
 {
 const S=[...document.querySelectorAll('.slide')],N=S.length,stage=document.getElementById('stage');
-const SECS={"sec-1": 2, "sec-2": 9, "sec-3": 12, "sec-4": 17, "sec-5": 28, "sec-6": 37, "at1": 46},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "BODMAS: \u00d7 and \u00f7 before + and \u2212", "sec": null, "li": false}, {"n": 4, "t": "BODMAS with money", "sec": null, "li": false}, {"n": 5, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 6, "t": "The 4-stage problem-solving cycle", "sec": null, "li": false}, {"n": 7, "t": "L7 Research question, solved together: fish and chips dinner", "sec": null, "li": false}, {"n": 8, "t": "L7 Research question: Your turn: your family\u2019s order", "sec": null, "li": false}, {"n": 9, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 10, "t": "Adding: line up the decimal points", "sec": null, "li": false}, {"n": 11, "t": "Adding and subtracting together", "sec": null, "li": false}, {"n": 12, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 13, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 14, "t": "Multiplying negatives and decimals", "sec": null, "li": false}, {"n": 15, "t": "Dividing with a carry", "sec": null, "li": false}, {"n": 16, "t": "Dividing negatives and decimals", "sec": null, "li": false}, {"n": 17, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 18, "t": "Fractions to decimals and back", "sec": null, "li": false}, {"n": 19, "t": "Adding fractions: different denominators", "sec": null, "li": false}, {"n": 20, "t": "Multiplying fractions", "sec": null, "li": false}, {"n": 21, "t": "Dividing fractions", "sec": null, "li": false}, {"n": 22, "t": "L8 Research question: Dinner for 4 with $10", "sec": null, "li": false}, {"n": 23, "t": "Big amounts of money", "sec": null, "li": false}, {"n": 24, "t": "Ratios and percentages", "sec": null, "li": false}, {"n": 25, "t": "Rates", "sec": null, "li": false}, {"n": 26, "t": "L9 Fermi problem: How long would it take you to walk 10 km?", "sec": null, "li": false}, {"n": 27, "t": "L10 Problem-solving task: Sami\u2019s pies: mini or maxi?", "sec": null, "li": false}, {"n": 28, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 29, "t": "Percentages as parts of a shape", "sec": null, "li": false}, {"n": 30, "t": "The 10% rule", "sec": null, "li": false}, {"n": 31, "t": "L11 Fermi problem: Who is coming to your party?", "sec": null, "li": false}, {"n": 32, "t": "Percentage off and percentage on", "sec": null, "li": false}, {"n": 33, "t": "Percentages with BODMAS", "sec": null, "li": false}, {"n": 34, "t": "Percentage change", "sec": null, "li": false}, {"n": 35, "t": "L12 Research question: How long to save for a car?", "sec": null, "li": false}, {"n": 36, "t": "L13 Problem-solving task: BBQ for 100", "sec": null, "li": false}, {"n": 37, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 38, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 39, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 40, "t": "L14 Fermi problem: Uncle Elmer\u2019s free petrol", "sec": null, "li": false}, {"n": 41, "t": "Powers", "sec": null, "li": false}, {"n": 42, "t": "Square roots", "sec": null, "li": false}, {"n": 43, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 44, "t": "L15 Research question: The roof timber", "sec": null, "li": false}, {"n": 45, "t": "L16 Problem-solving task: Jum\u2019s kitchen doors", "sec": null, "li": false}, {"n": 46, "t": "Party by the Numbers", "sec": "at1", "li": true}];
+const SECS={"sec-1": 2, "sec-2": 9, "sec-3": 12, "sec-4": 17, "sec-5": 28, "sec-6": 37, "at1": 46},TOC=[{"n": 1, "t": "Doing the Numbers", "sec": null, "li": true}, {"n": 2, "t": "Solving problems", "sec": "sec-1", "li": true}, {"n": 3, "t": "BODMAS: \u00d7 and \u00f7 before + and \u2212", "sec": null, "li": false}, {"n": 4, "t": "BODMAS with money", "sec": null, "li": false}, {"n": 5, "t": "Pay with overtime", "sec": null, "li": false}, {"n": 6, "t": "The 4-stage problem-solving cycle", "sec": null, "li": false}, {"n": 7, "t": "L7 Research question, solved together: fish and chips dinner", "sec": null, "li": false}, {"n": 8, "t": "L7 Research question: Your turn: your family\u2019s order", "sec": null, "li": false}, {"n": 9, "t": "Addition and subtraction", "sec": "sec-2", "li": true}, {"n": 10, "t": "Adding: line up the decimal points", "sec": null, "li": false}, {"n": 11, "t": "Adding and subtracting together", "sec": null, "li": false}, {"n": 12, "t": "Multiplying and dividing", "sec": "sec-3", "li": true}, {"n": 13, "t": "Multiplying larger numbers", "sec": null, "li": false}, {"n": 14, "t": "Multiplying negatives and decimals", "sec": null, "li": false}, {"n": 15, "t": "Dividing with a carry", "sec": null, "li": false}, {"n": 16, "t": "Dividing negatives and decimals", "sec": null, "li": false}, {"n": 17, "t": "Fractions and ratios", "sec": "sec-4", "li": true}, {"n": 18, "t": "A fraction is a division: top \u00f7 bottom", "sec": null, "li": false}, {"n": 19, "t": "Multiplying fractions", "sec": null, "li": false}, {"n": 20, "t": "Dividing fractions", "sec": null, "li": false}, {"n": 21, "t": "Fractions, decimals and percentages together", "sec": null, "li": false}, {"n": 22, "t": "L8 Research question: Dinner for 4 with $10", "sec": null, "li": false}, {"n": 23, "t": "Big amounts of money", "sec": null, "li": false}, {"n": 24, "t": "Ratios and percentages", "sec": null, "li": false}, {"n": 25, "t": "Rates", "sec": null, "li": false}, {"n": 26, "t": "L9 Fermi problem: How long would it take you to walk 10 km?", "sec": null, "li": false}, {"n": 27, "t": "L10 Problem-solving task: Sami\u2019s pies: mini or maxi?", "sec": null, "li": false}, {"n": 28, "t": "Percentages", "sec": "sec-5", "li": true}, {"n": 29, "t": "Percentages as parts of a shape", "sec": null, "li": false}, {"n": 30, "t": "The 10% rule", "sec": null, "li": false}, {"n": 31, "t": "L11 Fermi problem: Who is coming to your party?", "sec": null, "li": false}, {"n": 32, "t": "Percentage off and percentage on", "sec": null, "li": false}, {"n": 33, "t": "Percentages with BODMAS", "sec": null, "li": false}, {"n": 34, "t": "Percentage change", "sec": null, "li": false}, {"n": 35, "t": "L12 Research question: How long to save for a car?", "sec": null, "li": false}, {"n": 36, "t": "L13 Problem-solving task: BBQ for 100", "sec": null, "li": false}, {"n": 37, "t": "Rounding and powers", "sec": "sec-6", "li": true}, {"n": 38, "t": "Rounding to decimal places", "sec": null, "li": false}, {"n": 39, "t": "Cash rounding to 5 cents", "sec": null, "li": false}, {"n": 40, "t": "L14 Fermi problem: Uncle Elmer\u2019s free petrol", "sec": null, "li": false}, {"n": 41, "t": "Powers", "sec": null, "li": false}, {"n": 42, "t": "Square roots", "sec": null, "li": false}, {"n": 43, "t": "Pythagoras\u2019 theorem", "sec": null, "li": false}, {"n": 44, "t": "L15 Research question: The roof timber", "sec": null, "li": false}, {"n": 45, "t": "L16 Problem-solving task: Jum\u2019s kitchen doors", "sec": null, "li": false}, {"n": 46, "t": "Party by the Numbers", "sec": "at1", "li": true}];
 let cur=0,buf='',bt=0;
 const fit=()=>{const s=Math.min(innerWidth/1920,(innerHeight-64)/1080);stage.style.transform=`translate(-50%,calc(-50% - 26px)) scale(${s})`};
 const B=i=>[...S[i].querySelectorAll('.we .step,.we .ans')];

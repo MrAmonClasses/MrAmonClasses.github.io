@@ -8,9 +8,12 @@
   the answers with |. The A key does the same, and also works on task slides.
 - 2027 uses the coursebook, and students fill it in. Worked examples and Your turn
   questions ARE coursebook questions, keep the book's letters, and show where to
-  write. "Continue with" is the rest of that section. Between them, every question in
+  write. "Continue with" is the rest of that section. All three on a slide must come
+  from the same activity on the same page. Between them, every question in
   1D to 1N is used once. Never list the leftover questions: this site is public and
   the book is copyright. Worksheets are parked for 2028, so nothing links to them.
+- Fractions are taught as division too: each fraction slide shows the fraction method,
+  then the same question typed in brackets, e.g. (3 ÷ 2) × (4 ÷ 2) (the calc argument).
 - The four-stage cycle is used only on Fermi, research and problem slides.
   Support fades: L7-L10 modelled prompts, L11-L13 sentence starters, L14-L16 blank.
 - Every Fermi, research question and problem has an extension.
@@ -53,12 +56,16 @@ def li_slide(sid, sec, eyebrow, title, intention, criteria):
 <p class="backlink"><a href="#1">← Chapter 1 contents</a></p>''', title, sec=sec, li=True, dark=True)
 
 
-def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", fs=38, svg=""):
-    """ref / yref: where students write it in the coursebook. rest: what is left of that section ("" = no bar)."""
+def we(sid, eyebrow, title, n, ref, q, steps, ans, yref, nyt, answers, rest="", fs=38, svg="", calc=()):
+    """ref / yref: where students write it in the coursebook. rest: what is left of that section ("" = no bar).
+    calc: the same question typed as divisions in brackets, for calculators with no fraction option."""
     bar = f'<p class="youdo"><b>Continue with</b> {rest}</p>\n' if rest else ""
     qs = "".join(f'<p class="q">{fx(x)}</p>\n' for x in q)
     st = "".join(f'<div class="step">{col(*x)}</div>\n' if isinstance(x, tuple) else f'<p class="step">{fx(x)}</p>\n' for x in steps)
     ys = "".join(f'<p class="q">{fx(x)}</p>\n' for x in nyt)
+    if calc:
+        st += ('<div class="nofr"><p class="step nh">If your calculator doesn’t have a fraction option</p>\n'
+               + "".join(f'<p class="step">{fx(x)}</p>\n' for x in calc) + "</div>\n")
     al = "".join(f"<span>{fx(x.strip())}</span>" for x in answers.split("|"))
     many = "s" if "|" in answers else ""
     add(sid, f'''<p class="eyebrow">{eyebrow}</p>
@@ -116,7 +123,7 @@ we("s1-we2", E, "BODMAS with money", 2, "1D Q1 g, p. 9", ["g) Change from $100 f
 we("s1-we3", E, "Pay with overtime", 3, "1D Q1 l, p. 9", ["l) 16 hours at $18, plus 4 hours at time and a half"],
    ["16 × 18 + 4 × 18 × 1.5", "= 288 + 4 × 18 × 1.5", "= 288 + 72 × 1.5", "= 288 + 108", "= 396"], "$396",
    "1D Q1 k, p. 9", ["k) 24 hours at $15"],
-   "$360", "The rest of 1D: Q1 a, c, n–r and Q2. Leave Q1 d, h, i, j for L8 and L12", 42)
+   "$360", "The rest of 1D: Q1 a, c, d, h, i, j, n–r and Q2", 42)
 
 CYC = [("1. Identify the maths", "#1f7a6e", "Find, identify and interpret the numerical information. Look for:",
         "numbers · words · images · quantities · symbols · measures · dimensions · shapes · sizes · directions · angles · times · patterns · sequences · ratios · questions · problems · data · proportions · formulae"),
@@ -173,12 +180,12 @@ li_slide("s2-li", "sec-2", "Step Up revision · Book pp. 10–11 · Activity 1E"
          ["I can line up the decimal points", "I can set out a sum that adds and subtracts", "I can add and subtract with negative numbers"])
 we("s2-we1", E, "Adding: line up the decimal points", 1, "1E first example, p. 11", ["55 + 667.5 + 2,000 + 25"],
    [("+", ["55.0", "667.5", "2,000.0", "25.0"], "2,747.5")], "= 2,747.5",
-   "1E Q1 and the ? in the Addition box, p. 11", ["Q1) 53 + 556 + 3,500 + 11.55", "Addition box) 90 + 125 + 57 + 350"],
-   "Q1) 4,120.55 | Addition box) 622", "", 44)
+   "1E Q1, p. 11", ["Q1) 53 + 556 + 3,500 + 11.55"],
+   "4,120.55", "", 44)
 we("s2-we2", E, "Adding and subtracting together", 2, "1E second example, p. 11", ["145 − 56 + 258 − 210"],
    [("+", ["145", "258"], "403"), ("+", ["56", "210"], "266"), ("−", ["403", "266"], "137")], "= 137",
-   "1E Q2 and the ? in the Subtraction box, p. 11", ["Q2) 1,000 − 520 + 48.5 − 125 − 90", "Subtraction box) −250 + 125 − 72.5 − 10"],
-   "Q2) 313.5 | Subtraction box) −207.5", "", 34)
+   "1E Q2, p. 11", ["Q2) 1,000 − 520 + 48.5 − 125 − 90"],
+   "313.5", "", 34)
 
 # ------------------------------------------------------------------ section 3 (Step Up)
 E = "Step Up revision · Multiplication and division"
@@ -205,25 +212,28 @@ we("s3-we4", E, "Dividing negatives and decimals", 4, "1G k, p. 15", ["k) −75 
 # ------------------------------------------------------------------ section 4 (L8-L10)
 E = "L8 · Fractions and decimals"
 li_slide("s4-li", "sec-4", "L8 to L10 · Book pp. 16–19 · Activities 1H, 1I, 1J", "Fractions and ratios",
-         "We are learning to calculate with fractions and decimals, and to use ratios and rates in real situations.",
-         ["I can change fractions to decimals and back", "I can add, multiply and divide fractions",
+         "We are learning to calculate with fractions, with or without a fraction button, and to use ratios and rates in real situations.",
+         ["I can change fractions to decimals and back", "I can multiply, divide and add fractions", "I can type a fraction as a division in brackets",
           "I can write a ratio as a percentage", "I can work out a rate with its units"])
-we("s4-we1", E, "Fractions to decimals and back", 1, "1H columns 2 and 3, p. 16", ["{11/3} as a decimal, and 2.50 as a fraction"],
-   ["11 ÷ 3 = 3.666…", "= 3.67", "2.50 = 2 {50/100}", "= 2 {1/2}", "= {5/2}"], "3.67 and {5/2}",
+we("s4-we1", E, "A fraction is a division: top ÷ bottom", 1, "1H columns 2 and 3, p. 16", ["{11/3} as a decimal, and 2.50 as a fraction"],
+   ["{11/3} = 11 ÷ 3", "= 3.67", "2.50 = 2 {50/100}", "= 2 {1/2}", "= {5/2}", "Check: 5 ÷ 2 = 2.5"], "3.67 and {5/2}",
    "1H columns 4 and 5, p. 16", ["{9/10} as a decimal", "0.50 as a fraction"],
-   "{9/10} = 0.9 | 0.50 = {1/2}", "The rest of the 1H table", 42)
-we("s4-we2", E, "Adding fractions: different denominators", 2, "1D Q1 j, p. 9", ["j) {3/4} + {2/8} + {5/16}"],
-   ["= {12/16} + {4/16} + {5/16}", "= {21/16}", "= 1 {5/16}"], "= 1 {5/16}",
-   "1I a, p. 17", ["a) {1/2} + 0.5 + 50%"],
-   "1 {1/2}", "", 44)
-we("s4-we3", E, "Multiplying fractions", 3, "1D Q1 i, p. 9", ["i) {3/2} × {4/2}"],
-   ["= {12/4}", "= 3"], "= 3",
-   "1I b, c, p. 17", ["b) {3/7} × {9/7}", "c) 0.25 × {3/2}"],
-   "b) {27/49} | c) {3/8}", "", 44)
-we("s4-we4", E, "Dividing fractions", 4, "1I e, p. 17", ["e) {4/5} ÷ {5/4}"],
-   ["= {4/5} × {4/5}", "= {16/25}"], "= {16/25}",
+   "{9/10} = 0.9 | 0.50 = {1/2}", "The rest of the 1H table", 35)
+we("s4-we2", E, "Multiplying fractions", 2, "1I b, p. 17", ["b) {3/7} × {9/7}"],
+   ["= {27/49}"], "= {27/49} or 0.55",
+   "1I c, d, p. 17", ["c) 0.25 × {3/2}", "d) {1/4} × 0.75"],
+   "c) {3/8} or 0.375 | d) {3/16} or 0.1875", "", 44,
+   calc=["(3 ÷ 7) × (9 ÷ 7)", "= 0.55", "Check: 27 ÷ 49 = 0.55"])
+we("s4-we3", E, "Dividing fractions", 3, "1I e, p. 17", ["e) {4/5} ÷ {5/4}"],
+   ["= {4/5} × {4/5}", "= {16/25}"], "= {16/25} or 0.64",
    "1I h, p. 17", ["h) 0.5 ÷ 1.5 × {5/2}"],
-   "{5/6}", "The rest of 1I: d, f, g", 44)
+   "{5/6} or 0.83", "", 40,
+   calc=["(4 ÷ 5) ÷ (5 ÷ 4)", "= 0.8 ÷ 1.25", "= 0.64", "No brackets gives 0.04, which is wrong"])
+we("s4-we4", E, "Fractions, decimals and percentages together", 4, "1I a, p. 17", ["a) {1/2} + 0.5 + 50%"],
+   ["= {1/2} + {1/2} + {1/2}", "= {3/2}", "= 1 {1/2}"], "= 1 {1/2} or 1.5",
+   "1I g, p. 17", ["g) 46.5 × {7/4} − {20/2}"],
+   "71.375", "The rest of 1I: f", 33,
+   calc=["(1 ÷ 2) + 0.5 + (50 ÷ 100)", "= 0.5 + 0.5 + 0.5", "= 1.5"])
 task("l8-task", "L8 · 1C problem b (p. 7)", "Research question", "Dinner for 4 with $10",
      ["What would you cook for you and 3 friends with only $10?", "Use real supermarket prices. If you only use part of a packet, cost that fraction of it."],
      [["What is the meal? List every ingredient", "What fraction of each packet will you use?", "We have: $10 for 4 people"],
@@ -234,7 +244,7 @@ task("l8-task", "L8 · 1C problem b (p. 7)", "Research question", "Dinner for 4 
      "Check: fractions of packets costed correctly, total $10 or less, and at the checkout you pay for whole packets.")
 E = "L9 · Ratios and rates"
 we("s4-we5", E, "Big amounts of money", 1, "1J Q1 b, p. 19", ["b) $250,000 in words and as a fraction of a million"],
-   ["Two hundred and fifty thousand dollars", "250,000 ÷ 1,000,000 = 0.25", "0.25 = {1/4}"], "A quarter of a million dollars",
+   ["Two hundred and fifty thousand dollars", "250,000 ÷ 1,000,000 = 0.25", "{1/4} = 1 ÷ 4 = 0.25"], "A quarter of a million dollars",
    "1J Q1 a, c, p. 19", ["a) $7 {1/2} million", "c) $125,000"],
    "a) Seven and a half million dollars | c) One eighth of a million dollars", "The rest of 1J Q1: d, e, f", 40)
 we("s4-we6", E, "Ratios and percentages", 2, "1J Q2 c, p. 19", ["c) $7 out of every $20"],
@@ -242,7 +252,7 @@ we("s4-we6", E, "Ratios and percentages", 2, "1J Q2 c, p. 19", ["c) $7 out of ev
    "1J Q2 a, b, p. 19", ["a) A 10th of every dollar", "b) One in four dollars"],
    "a) 1 : 10 and 10% | b) 1 : 4 and 25%", "The rest of 1J Q2: d, e, f", 44)
 we("s4-we7", E, "Rates", 3, "1J Q3 b, e, p. 19", ["b) 60 km at 90 km/h. How long?", "e) 712 hot dogs in 16 hours. How many per hour?"],
-   ["b) 60 ÷ 90 = {2/3} hour", "{2/3} × 60 = 40", "40 minutes", "e) 712 ÷ 16 = 44.5", "44.5 per hour"], "b) 40 minutes &nbsp;&nbsp; e) 44.5 per hour",
+   ["b) 60 ÷ 90 = {2/3} hour", "{2/3} × 60 = (2 ÷ 3) × 60", "= 40 minutes", "e) 712 ÷ 16 = 44.5", "44.5 per hour"], "b) 40 minutes &nbsp;&nbsp; e) 44.5 per hour",
    "1J Q3 a, f, p. 19", ["a) 100 km at 50 km/h. How long?", "f) 54 coffees in 150 minutes. How many per hour?"],
    "a) 2 hours | f) 21.6 per hour", "The rest of 1J Q3: c, d, g, h, i", 40)
 task("l9-task", "L9 · 1C problem e (p. 7)", "Fermi problem", "How long would it take you to walk 10 km?",
@@ -271,7 +281,7 @@ li_slide("s5-li", "sec-5", "L11 to L13 · Book pp. 20–23 · Activities 1K, 1L"
           "I can use percentages with BODMAS", "I can calculate a percentage increase or decrease"])
 PIE = '''<svg aria-label="A circle cut into 8 equal parts with 1 part coloured" width="290" height="290" viewBox="-105 -105 210 210" style="position:absolute;right:50px;bottom:170px"><circle r="100" fill="#fffdf8" stroke="#1f2326" stroke-width="3"/><path d="M0 0 L0 -100 A100 100 0 0 1 70.7 -70.7 Z" fill="#1f7a6e"/><path d="M0 -100V100M-100 0H100M-70.7 -70.7L70.7 70.7M-70.7 70.7L70.7 -70.7" stroke="#1f2326" stroke-width="3"/></svg>'''
 we("s5-we1", E, "Percentages as parts of a shape", 1, "1K Q1 d, p. 21", ["d) Colour 12.5% of the circle"],
-   ["12.5 ÷ 100 = 0.125", "0.125 = {1/8}", "Cut it into 8 equal parts", "Colour 1 part" + PIE], "12.5% = 1 part out of 8",
+   ["12.5 ÷ 100 = 0.125", "{1/8} = 1 ÷ 8 = 0.125", "Cut it into 8 equal parts", "Colour 1 part" + PIE], "12.5% = 1 part out of 8",
    "1K Q1 a, e, p. 21", ["a) Colour 25% of the square", "e) Colour 40% of the rectangle"],
    "a) 1 part out of 4 | e) 2 parts out of 5", "The rest of 1K Q1: b, c, f", 40)
 we("s5-we2", E, "The 10% rule", 2, "1K Q2, the 250 row, p. 21", ["10%, 20%, 5%, 2.5% and 7.5% of 250"],
@@ -287,10 +297,10 @@ task("l11-task", "L11 · Keep this for AT1", "Fermi problem", "Who is coming to 
      ["Anywhere from 60% to 90% of people might come. At $25 a head, what is the smallest and largest amount the party could cost?"],
      "One good answer: 80% of 50 = 40 guests, and 40 ÷ 8 = 5 vegetarians. Extension: 30 × $25 = $750, and 45 × $25 = $1,125.")
 E = "L12 · Percentage change"
-we("s5-we3", E, "Percentage off and percentage on", 1, "1D Q1 d, p. 9", ["d) 1,000 − 17% + 50"],
-   ["17% of 1,000 = 170", "1,000 − 170 + 50", "= 830 + 50", "= 880"], "= 880",
-   "1L Q1 a, c, p. 23 and 1D Q1 h, p. 9", ["1L a) 75% of $500", "1L c) $40,000 − 25%", "1D h) 4 at $16.50 and 3 at $19.95, less 10%"],
-   "1L a) $375 | 1L c) $30,000 | 1D h) $113.27", "1L Q1 b, j, k, l, m", 44)
+we("s5-we3", E, "Percentage off and percentage on", 1, "1L Q1 c, p. 23", ["c) $40,000 − 25%"],
+   ["25% of 40,000 = 10,000", "40,000 − 10,000", "= 30,000"], "= $30,000",
+   "1L Q1 a, k, p. 23", ["a) 75% of $500", "k) $100 + 100%"],
+   "a) $375 | k) $200", "1L Q1 b, j, l, m", 44)
 we("s5-we4", E, "Percentages with BODMAS", 2, "1L Q1 e, p. 23", ["e) $6,000 ÷ 50 + 22.5% of $1,000"],
    ["= 120 + 22.5% of 1,000", "= 120 + 225", "= 345"], "= $345",
    "1L Q1 d, g, p. 23", ["d) 10 × $50 + 20% of $150", "g) $75 × 15% × 25"],
@@ -407,6 +417,10 @@ CSS = """
 .we.wk .ans{margin-top:14px}
 .we.wk .tag,.yt .tag{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .bk{font:700 25px/1.25 'Nunito Sans',Arial,sans-serif;text-transform:none;letter-spacing:0;color:var(--ink);background:#ecebe4;border-radius:10px;padding:6px 16px}
+.nofr{background:#e7f2ef;border-radius:14px;padding:16px 24px 10px;margin:8px 0 10px;align-self:stretch}
+.nofr:has(.nh.hid){visibility:hidden}
+.we.wk .nofr .step{font-size:34px;margin:0 0 6px}
+.we.wk .nofr .nh{font-size:28px;font-weight:800;color:var(--teal)}
 .youdo{margin:auto 0 0;background:var(--ink);color:var(--paper);border-radius:12px;padding:18px 24px;font-size:32px;line-height:1.3}
 .youdo b{color:var(--orange);font-family:'Oswald',Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-right:12px}
 .yt-ans{font-size:30px;line-height:1.4}
