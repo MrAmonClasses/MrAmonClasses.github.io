@@ -23,7 +23,7 @@ Run from tools/:  python3 build_ch1.py
 The viewer (navigation script) is kept from the existing chapter-1.html.
 Markup: {3/8} = stacked fraction; ("+", [..], "total") = stacked column sum.
 """
-import json, re, pathlib
+import json, math, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DECK = ROOT / "vm-numeracy" / "chapter-1.html"
@@ -268,6 +268,53 @@ task("l10-task", "L10 · Example 3 (p. 18)", "Problem-solving task", "Sami’s p
      "Answers: a) Mini 150 : 200 = 3 : 4, Maxi 350 : 500 = 7 : 10. b) Mini $1.20 : $2 = 3 : 5, Maxi $2.80 : $5 = 14 : 25. c) Maxi: $2.20 profit, not 80c. d) 275 minis or 100 maxis. Extension: 13 minis and 23 maxis, $61.",
      table=[["", "Mini", "Maxi"], ["Selling price", "$2", "$5"], ["Total weight", "200 g", "500 g"], ["Meat and gravy", "150 g", "350 g"]])
 
+def pie_svg(cx, cy, r, deg, big, small, name):
+    """Two-part pie chart. deg = angle of the first part, clockwise from 12 o'clock."""
+    def pt(a, k=1.0):
+        a = math.radians(a - 90)
+        return cx + k * r * math.cos(a), cy + k * r * math.sin(a)
+    x, y = pt(deg)
+    (bx, by), (sx, sy) = pt(deg / 2, .48), pt(deg + (360 - deg) / 2, .6)
+    txt = lambda X, Y, rows, c: "".join(
+        f'<text x="{X:.0f}" y="{Y + (i - (len(rows) - 1) / 2) * 27 + 8:.0f}" text-anchor="middle" font-size="23" font-weight="700" fill="{c}">{t}</text>' for i, t in enumerate(rows))
+    return (f'<path d="M{cx} {cy}L{cx} {cy - r}A{r} {r} 0 {int(deg > 180)} 1 {x:.1f} {y:.1f}Z" fill="#1f7a6e" stroke="#fffdf8" stroke-width="4"/>'
+            f'<path d="M{cx} {cy}L{x:.1f} {y:.1f}A{r} {r} 0 {int(deg <= 180)} 1 {cx} {cy - r}Z" fill="#f6c21a" stroke="#fffdf8" stroke-width="4"/>'
+            + txt(bx, by, big, "#fffdf8") + txt(sx, sy, small, "#1f2326")
+            + f'<text x="{cx}" y="{cy + r + 36}" text-anchor="middle" font-size="28" font-weight="800" fill="#1f2326">{name}</text>')
+
+
+def pies_answer():
+    """Finished charts for L10 Part 2, shown with the A key."""
+    g, base, top = [], 590, 340
+    px = (base - top) / 5  # pixels per dollar
+    for d in range(6):
+        y = base - d * px
+        g.append(f'<line x1="90" x2="640" y1="{y:.0f}" y2="{y:.0f}" stroke="{"#1f2326" if d == 0 else "#d9c98a"}" stroke-width="{3 if d == 0 else 2}"/>'
+                 f'<text x="78" y="{y + 8:.0f}" text-anchor="end" font-size="23" fill="#1f2326">${d}</text>')
+    for x, name, cost, profit in ((170, "Mini", 1.2, .8), (410, "Maxi", 2.8, 2.2)):
+        for lo, hi, c, t, lab in ((0, cost, "#1f7a6e", "#fffdf8", f"Cost ${cost:.2f}"), (cost, cost + profit, "#f6c21a", "#1f2326", f"Profit ${profit:.2f}")):
+            g.append(f'<rect x="{x}" y="{base - hi * px:.1f}" width="170" height="{(hi - lo) * px:.1f}" fill="{c}" stroke="#fffdf8" stroke-width="3"/>'
+                     f'<text x="{x + 85}" y="{base - (hi + lo) / 2 * px + 8:.0f}" text-anchor="middle" font-size="22" font-weight="700" fill="{t}">{lab}</text>')
+        g.append(f'<text x="{x + 85}" y="{base + 34}" text-anchor="middle" font-size="28" font-weight="800" fill="#1f2326">{name}</text>')
+    return ('<svg role="img" aria-label="Pie charts. Mini: meat and gravy 270 degrees, pastry 90 degrees. Maxi: meat and gravy 252 degrees, pastry 108 degrees. '
+            'Bar chart. Mini: cost $1.20, profit $0.80. Maxi: cost $2.80, profit $2.20." viewBox="0 0 800 640" width="800" height="640" '
+            'font-family="Nunito Sans, Arial, sans-serif" style="display:block;margin:0 auto">'
+            + pie_svg(200, 135, 125, 270, ["Meat and", "gravy", "75%", "270°"], ["Pastry", "25%", "90°"], "Mini")
+            + pie_svg(590, 135, 125, 252, ["Meat and", "gravy", "70%", "252°"], ["Pastry", "30%", "108°"], "Maxi")
+            + "".join(g) + "</svg>")
+
+
+task("l10-charts", "L10 · Example 3 (p. 18)", "Part 2: make the charts", "Show Sami the numbers",
+     ["e) Copy the table and fill in the gaps.", "f) Draw a pie chart for each pie, showing meat and gravy, and pastry.",
+      "g) Draw a bar chart with one bar for each pie. Split each bar into cost and profit.",
+      "h) Which pie has the bigger share of filling? Which makes more profit? Which chart would you show Sami, and why?"],
+     ["Pastry is everything that isn’t meat and gravy", "Pie chart angle = part ÷ total × 360°", "Bar chart: start at $0 and go up in $1 steps",
+      "Use a compass, protractor and grid paper, or a spreadsheet"],
+     ["Draw a line graph of profit for 0 to 300 of each pie. Where does each line reach $220?"],
+     pies_answer() + '<span style="display:block;font-size:27px;line-height:1.35">e) Pastry is 50 g and 150 g. Costs and profits are on the bar chart. h) Mini has the bigger share of filling. Maxi makes more profit. Extension: mini at 275 pies, maxi at 100.</span>',
+     table=[["", "Mini", "Maxi"], ["Total weight", "200 g", "500 g"], ["Meat and gravy", "150 g", "350 g"], ["Pastry", "?", "?"],
+            ["Selling price", "$2", "$5"], ["Meat and gravy cost", "?", "?"], ["Profit", "?", "?"]])
+
 # ------------------------------------------------------------------ section 5 (L11-L13)
 E = "L11 · Percentages of amounts"
 li_slide("s5-li", "sec-5", "L11 to L13 · Book pp. 20–23 · Activities 1K, 1L", "Percentages",
@@ -444,6 +491,10 @@ body.answers .slide:has(.task) .facts,.slide.sa:has(.task) .facts{visibility:hid
 .ft{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:32px}
 .ft th{font-weight:800;text-align:left;border-bottom:4px solid var(--ink);padding:6px 14px 8px 0}
 .ft td{border-bottom:2px solid #d9d6cb;padding:8px 14px 8px 0}.ft td:first-child{font-weight:700}
+#l10-charts .ft{font-size:28px;margin-bottom:12px}#l10-charts .ft th,#l10-charts .ft td{padding-top:4px;padding-bottom:4px}
+#l10-charts .facts{padding-top:20px}#l10-charts .facts li{font-size:29px;margin-bottom:6px}#l10-charts .tq .q{font-size:34px}
+#l10-charts>.yt-ans{top:190px;padding:16px 24px;z-index:2}
+.slide.sa#l10-charts .psc,body.answers #l10-charts .psc{visibility:hidden}
 .psc{background:var(--ink);color:var(--paper);border-radius:14px;padding:20px 32px;display:flex;flex-direction:column;gap:2px}
 .psc b{font-family:'Oswald',Arial,sans-serif;font-weight:600;font-size:38px;color:var(--orange);text-transform:uppercase;letter-spacing:.03em}
 .psc span{font-size:29px}
