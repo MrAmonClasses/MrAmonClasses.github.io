@@ -423,17 +423,18 @@ task("l16-task", "L16 · Applied (p. 27)", "Problem-solving task", "Jum’s kitc
      table=[["Door", "Shape", "Size"], ["1", "Square", "Area 2,500 cm²"], ["2", "Square", "Area 1,600 cm²"], ["3", "Square", "Area 1,200 cm²"], ["4", "Right-angled triangle", "50 cm high, 35 cm wide"]])
 
 # ------------------------------------------------------------------ AT1
-add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Book pp. 28–31 · Work in pairs</p>
+add("at1", '''<p class="eyebrow">L17 to L19 · Assessment task 1 · Work in pairs</p>
 <h1>Party by the Numbers</h1>
 <div class="row" style="margin-top:24px;">
 <div class="box"><h3>What you will do</h3><ul>
-<li><b>Part A:</b> predict your guests, then estimate</li>
-<li><b>Part B:</b> work out the food, drinks and total cost</li>
-<li><b>Part C:</b> plan four party activities</li>
-<li><b>Part D:</b> get three quotes and compare them with doing it yourself</li></ul>
+<li><b>Food:</b> choose it and cost it</li>
+<li><b>Drinks:</b> work out the litres and the cost</li>
+<li><b>Entertainment:</b> cost it and size the dance floor</li>
+<li><b>Practical:</b> security, toilets and rubbish</li>
+<li><b>Compare:</b> get three quotes</li></ul>
 <p class="opentask"><a class="gfile" href="''' + AT1_DOC + '''" target="_blank" rel="noopener"><b>Open the AT1 task sheet ↗</b><span>Everything to do, hand in and how you are marked</span></a></p></div>
 <div class="box"><h3>Hand in</h3><ul>
-<li>Your costing spreadsheet</li><li>A point-form summary with all working</li><li>The four stages of the problem-solving cycle</li><li>The Problem-Solving &amp; Toolkit page (p. 32)</li></ul>
+<li>Your costing spreadsheet</li><li>Your dance floor plan</li><li>A report with all working</li><li>Your problem-solving cycle and toolkit pages</li></ul>
 <h3 style="margin-top:26px">Before L17</h3><ul><li>Have your L11 guest numbers ready</li><li>Ask for emailed quotes by L16. Say it is a school project and don’t book anything</li></ul></div>
 </div>
 <p class="backlink"><a href="#1">← Chapter 1 contents</a> &nbsp;&nbsp; <a href="index.html">← All chapters</a></p>''', "Party by the Numbers", sec="at1", li=True, dark=True)
